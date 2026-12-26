@@ -227,6 +227,9 @@ const steps = {
     await page.getByRole("menuitemcheckbox", { name: "Keyframe editor" }).or(page.getByRole("menuitem", { name: /Keyframe editor/ })).click();
     await press("Escape");
     await page.getByRole("region", { name: "Keyframe editor" }).waitFor();
+    await clip("Dawn").click();
+    await page.getByLabel("Curve of Scale").waitFor();
+    for (const x of await page.getByRole("button", { name: /^(Close|Dismiss)( the message)?$/ }).all()) await x.click().catch(() => undefined);
     await shot("keyframes");
     await press("Mod+4");
     await page.getByRole("region", { name: "Keyframe editor" }).waitFor({ state: "detached" });

@@ -38,9 +38,15 @@ pub fn watch(app: &AppHandle) {
         let ns: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication];
         let delegate: *mut AnyObject = msg_send![ns, delegate];
         !delegate.is_null() && {
-            let f: extern "C-unwind" fn(*mut AnyObject, Sel, *mut AnyObject) -> usize = should_terminate;
+            type Answer = extern "C-unwind" fn(*mut AnyObject, Sel, *mut AnyObject) -> usize;
             let class = ffi::object_getClass(delegate).cast_mut();
-            ffi::class_addMethod(class, sel!(applicationShouldTerminate:), std::mem::transmute::<_, Imp>(f), c"Q@:@".as_ptr()).as_bool()
+            ffi::class_addMethod(
+                class,
+                sel!(applicationShouldTerminate:),
+                std::mem::transmute::<Answer, Imp>(should_terminate),
+                c"Q@:@".as_ptr(),
+            )
+            .as_bool()
         }
     };
     if !added {
