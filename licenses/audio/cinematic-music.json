@@ -1,0 +1,441 @@
+{
+  "pack": "cinematic-music",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "music-the-last-ascent.ogg",
+      "id": "music-the-last-ascent",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "The Last Ascent",
+      "sha256": "321f29ba8be339de41ef927ad39d2603c612d640160cd3006cb0bb7e51bcd3ce",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-the-last-ascent”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-ember-throne.ogg",
+      "id": "music-ember-throne",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Ember Throne",
+      "sha256": "811be3e6c5a873f5de5fcd302a151ae9492801028ba8a95a291f819c246669c9",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-ember-throne”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-storm-over-aldermoor.ogg",
+      "id": "music-storm-over-aldermoor",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Storm Over Aldermoor",
+      "sha256": "cf676b8bd02b624f2a3858686748441f8db5a6a8f0a97c4bf95bc7d7c34d8bef",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-storm-over-aldermoor”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-hollow-crown.ogg",
+      "id": "music-hollow-crown",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Hollow Crown",
+      "sha256": "b7f81405e14535d04fdac0b69ee98a24e674de163b071b68e8713819f180140f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-hollow-crown”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-thousand-sails.ogg",
+      "id": "music-thousand-sails",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Thousand Sails",
+      "sha256": "c918d30cb4a665c4b6fe1c7c734159750f52d196b4f237bee152ba6483243342",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-thousand-sails”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-slow-weather.ogg",
+      "id": "music-slow-weather",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Slow Weather",
+      "sha256": "b881c4062218f6535a54185e2a9904169ba124cb388bd15369921d458d2aa74f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-slow-weather”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-salt-lamp.ogg",
+      "id": "music-salt-lamp",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Salt Lamp",
+      "sha256": "0655ea5a3ee4a8e5baf6d281f5465151775a31b799fedcd12c28085ef57c5d56",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-salt-lamp”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-drift-glass.ogg",
+      "id": "music-drift-glass",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Drift Glass",
+      "sha256": "e778948ec20306f488bb391ee99f50cf67e75efed12aa3a07c45f75eea15f832",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-drift-glass”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-above-the-fog.ogg",
+      "id": "music-above-the-fog",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Above the Fog",
+      "sha256": "48d67ee12b43f19c5bde0ce189be1e823bf98018270c0f1246822fe4d152bcf3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-above-the-fog”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-paper-moons.ogg",
+      "id": "music-paper-moons",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Paper Moons",
+      "sha256": "d2160a1d7c0f22da1af89642f69e4241dbc7cd8394866dbb9b7d80b00b4fddb3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-paper-moons”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-still-water-far-light.ogg",
+      "id": "music-still-water-far-light",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Still Water, Far Light",
+      "sha256": "bf250aee567ea2039d9a5ae840b1d73ac5b8657f33c616ddf3ac46d6e04942b1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-still-water-far-light”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-the-third-door.ogg",
+      "id": "music-the-third-door",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "The Third Door",
+      "sha256": "a43d90f08e377a97a137ac3f7fbb448ea6ca5d21670ca51974589957ef7e8f0b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-the-third-door”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-cold-archive.ogg",
+      "id": "music-cold-archive",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Cold Archive",
+      "sha256": "71fc2ba3abfa52f50a71ae801711f8d77daad1e85e384f1de33e271b08be13ad",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-cold-archive”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-someone-was-here.ogg",
+      "id": "music-someone-was-here",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Someone Was Here",
+      "sha256": "3e6eb3b87f19d7df9faa2845c7ed68f0df28ff83182b7630f2ad528331ed3ebd",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-someone-was-here”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-under-the-floorboards.ogg",
+      "id": "music-under-the-floorboards",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Under the Floorboards",
+      "sha256": "cc5893d8b6694f014bfe55c58a8cbfb42a5d385dfe0626df2fa1561a33c8c1e1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-under-the-floorboards”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-unmarked-van.ogg",
+      "id": "music-unmarked-van",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Unmarked Van",
+      "sha256": "c04d29d783fc379826395e18cc05de247720a5cd93b664fbb938a323dcc936a5",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-unmarked-van”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-seven-missed-calls.ogg",
+      "id": "music-seven-missed-calls",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Seven Missed Calls",
+      "sha256": "91a02483516cc4cd4272c883b914e97f2bb094fc63ac8e464fa2fad09c5662ef",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-seven-missed-calls”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-field-notes.ogg",
+      "id": "music-field-notes",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Field Notes",
+      "sha256": "eb505ac6a7d828379c84182ee055b8be3c86aa6b3e0e79473910f818bc53fc36",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-field-notes”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-archive-of-rivers.ogg",
+      "id": "music-archive-of-rivers",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Archive of Rivers",
+      "sha256": "26f3de30d16606e1bec086c731808cfd471c2c520663c66f8b46c63472d42d03",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-archive-of-rivers”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-what-the-map-left-out.ogg",
+      "id": "music-what-the-map-left-out",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "What the Map Left Out",
+      "sha256": "819a1c3f8cc4f01d09f19dee457b89f8f36b876f33d34e4049c174d517d740ff",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-what-the-map-left-out”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-slow-migration.ogg",
+      "id": "music-slow-migration",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Slow Migration",
+      "sha256": "8c9974059146d7cfb91cc33951cd4009fbbaa8d5c8abb333339d6a2c52f029c0",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-slow-migration”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-glass-laboratory.ogg",
+      "id": "music-glass-laboratory",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Glass Laboratory",
+      "sha256": "435e48a3c5d6141d9ecf551c82879a4aafa1b5d471b9ba60c532f47061e5b539",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-glass-laboratory”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-the-long-study.ogg",
+      "id": "music-the-long-study",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "The Long Study",
+      "sha256": "b274c92f8fe55d61a6d844089714b50f2d31080f912c5b485bcf271681aeee43",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-the-long-study”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-the-empty-chair.ogg",
+      "id": "music-the-empty-chair",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "The Empty Chair",
+      "sha256": "5bb2d81d88a209820d332bc05cc166e0da0e0fab13e2a60f7870f0e8bdf7e07e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-the-empty-chair”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-before-you-go.ogg",
+      "id": "music-before-you-go",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Before You Go",
+      "sha256": "d984781fdfc0b9ce9ef2a4deb545294bbfc8c0bc4230915729e902bafa6170c8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-before-you-go”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-unsent.ogg",
+      "id": "music-unsent",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Unsent",
+      "sha256": "e23a01d02e35776bff471dc74cbf27234ebe9c28abbc4ce23a60927a208efb69",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-unsent”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-old-photographs.ogg",
+      "id": "music-old-photographs",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Old Photographs",
+      "sha256": "fd6749b1ec13c9872a127da38afb6fcf3b641aaf6393e4b76277c165d9f29d6a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-old-photographs”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-where-we-left-it.ogg",
+      "id": "music-where-we-left-it",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Where We Left It",
+      "sha256": "f03aa68e8142823880fca4fa071bdb26adddb56b0c76cfb670738f513e600532",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-where-we-left-it”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-smaller-rooms.ogg",
+      "id": "music-smaller-rooms",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Smaller Rooms",
+      "sha256": "4f14b8ad57c5626deeaf48c5689b2a5031620c0b2632dbb5197ab8da320dd9be",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-smaller-rooms”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

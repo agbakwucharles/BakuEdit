@@ -1,0 +1,291 @@
+{
+  "pack": "technology-effects",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "sfx-electronic-pulse.ogg",
+      "id": "sfx-electronic-pulse",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Electronic Pulse",
+      "sha256": "2a45665fb4cb1bf767451da6572b91c49347df764a632b4b05d22b862a74729d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-electronic-pulse”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-fast-pulse.ogg",
+      "id": "sfx-fast-pulse",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Fast Pulse",
+      "sha256": "e5989d171707d7a54e8e995e9bed2babc0f84d1d53d37bacaaa978841ea8dd27",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-fast-pulse”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-deep-pulse.ogg",
+      "id": "sfx-deep-pulse",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Deep Pulse",
+      "sha256": "cc8768d95e8c902181abb984a3ea2b04cd6cd11a05e78de3c29b53255174c716",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-deep-pulse”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-charging-pulse.ogg",
+      "id": "sfx-charging-pulse",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Charging Pulse",
+      "sha256": "c8c607e4a62c5b7c5f1702595c7711bbc881cdd168e2a7cf1d86dfe716118a08",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-charging-pulse”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-sonar-pulse.ogg",
+      "id": "sfx-sonar-pulse",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Sonar Pulse",
+      "sha256": "5510740603b495198966620ac3c8e5298fdfec8a2ae3bbaacc27a8527dacf510",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-sonar-pulse”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-servo-move.ogg",
+      "id": "sfx-servo-move",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Servo Move",
+      "sha256": "c3fc2b1f8ca72363faa9bb57dce7eb1c413643f99fe472458198a092c24ed410",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-servo-move”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-gear-turn.ogg",
+      "id": "sfx-gear-turn",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Gear Turn",
+      "sha256": "fcd0be29b397fb0471172bad857b125ac7be0a02d9ac23e2b863a816ad8f612f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-gear-turn”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-ratchet.ogg",
+      "id": "sfx-ratchet",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Ratchet",
+      "sha256": "bfc8bb7fd7826fe032d744549b1fe0870f7c3ca704f23dfa7aac92881cd9406d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-ratchet”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-hydraulic-release.ogg",
+      "id": "sfx-hydraulic-release",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Hydraulic Release",
+      "sha256": "413bcbf20aa13db2f53c3e919a6eeee0fa9c276279540bff2b090a6ed90570e8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-hydraulic-release”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-printer-feed.ogg",
+      "id": "sfx-printer-feed",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Printer Feed",
+      "sha256": "944b4a1da9bf92babbe87c9de86c23ae1ea945214928a30608946eac4ff1d130",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-printer-feed”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-robot-arm.ogg",
+      "id": "sfx-robot-arm",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Robot Arm",
+      "sha256": "73bbfe78cade0dfc530c3fba6eeffd641bb5188a3edb4840e2cbbcc3ac616636",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-robot-arm”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-locking-bolt.ogg",
+      "id": "sfx-locking-bolt",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Locking Bolt",
+      "sha256": "af5ec7204e15f47a377b10cdf250413dd3e5f1b3381ff63436ad13b30333b8c2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-locking-bolt”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-force-field.ogg",
+      "id": "sfx-force-field",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Force Field",
+      "sha256": "aa997558c7168b529085395ab6608e06503002a5a0ac6f721ddf55482a02211f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-force-field”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-energy-charge.ogg",
+      "id": "sfx-energy-charge",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Energy Charge",
+      "sha256": "369718bfb9825c3395f77d5c8a8127adddcfa825092133ce677ce9a152f137ae",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-energy-charge”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-laser-shot.ogg",
+      "id": "sfx-laser-shot",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Laser Shot",
+      "sha256": "7abf5bf1573fe61713aa8447f90004e990b01f3031074e8168c448cb57116293",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-laser-shot”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-teleport.ogg",
+      "id": "sfx-teleport",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Teleport",
+      "sha256": "8c64d2e8ab619f43f94132d12abc9de60172bf180fb8a310f038c01b04412bd8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-teleport”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-hover-engine.ogg",
+      "id": "sfx-hover-engine",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Hover Engine",
+      "sha256": "865faad392bec0009f1844f1a2b1955d84987836592401d2fa7909bfccf1bc8f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-hover-engine”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-alien-signal.ogg",
+      "id": "sfx-alien-signal",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Alien Signal",
+      "sha256": "46b0298dff59b254a7f3fd994098da83c808be219cc2c5bdbc01bccc64e676dd",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-alien-signal”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-plasma-discharge.ogg",
+      "id": "sfx-plasma-discharge",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Plasma Discharge",
+      "sha256": "cf0e79e1f6f0866c38ddf8b0fe8c9b0d73017b5f47ac6e733217bc543a6e3f46",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-plasma-discharge”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

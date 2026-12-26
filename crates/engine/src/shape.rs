@@ -141,7 +141,16 @@ pub fn render(s: &Shape, unit: f32) -> Result<(Frame, f32)> {
     Ok((Frame { w: pw, h: ph, data: p.take() }, m))
 }
 
-static SVG_FONTS: LazyLock<resvg::usvg::FontdbResolver> = LazyLock::new(resvg::usvg::FontdbResolver::system);
+static SVG_FONTS: LazyLock<resvg::usvg::FontdbResolver> = LazyLock::new(|| {
+    resvg::usvg::FontdbResolver::new(|| {
+        let mut db = resvg::usvg::fontdb::Database::new();
+        db.load_system_fonts();
+        for f in crate::text::FONTS {
+            db.load_font_data(f.to_vec());
+        }
+        db
+    })
+});
 
 fn load_svg(path: &Path) -> Result<resvg::usvg::Tree> {
     if std::fs::metadata(path)?.len() > 20 << 20 {

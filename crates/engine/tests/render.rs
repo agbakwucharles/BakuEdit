@@ -206,7 +206,7 @@ fn text_presets_and_reveals() {
     let mut g = renderer();
     let mut lit = |c: Clip, t: Ticks| {
         let b = g.pixels(&project(640, 360, rate(30, 1), &[], vec![track("t", TrackKind::Text, vec![c])]), "main", t, 640, 360, &O).unwrap();
-        b.chunks_exact(4).filter(|p| p[0].max(p[1]).max(p[2]) > 60).count()
+        b.as_chunks::<4>().0.iter().filter(|p| p[0].max(p[1]).max(p[2]) > 60).count()
     };
     for e in presets("text") {
         let text: Text = serde_json::from_value(e["text"].clone()).unwrap_or_else(|x| panic!("{}: {x}", e["id"]));

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-strong: var(--strong);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Cantarell, "Noto Sans", Ubuntu, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* Text pairs meet WCAG AA (4.5:1) on background, surface and raised in both themes. */
+:root {
+  color-scheme: light;
+  --background: #f4f4f5;
+  --surface: #ffffff;
+  --raised: #ececee;
+  --foreground: #18181b;
+  --muted: #55555e;
+  --faint: #65656e;
+  --border: #dcdce0;
+  --strong: #a5a5ae;
+  --accent: #c81e1e;
+  --accent-solid: #cf2222;
+  --ok: #15803d;
+  --warn: #8f5a00;
+  --bad: #b91c1c;
+  --clip-video: #c9d6ea;
+  --clip-audio: #c5e4d3;
+  --clip-text: #ead3e6;
+  --clip-caption: #f0e0bf;
+  --clip-overlay: #d9d2f0;
+  --clip-adjustment: #d6d9dd;
+  --clip-sequence: #cfe3e6;
+  --clip-text-color: #18181b;
+  --wave: #2f7d57;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0b0b0c;
+  --surface: #121214;
+  --raised: #1c1c1f;
+  --foreground: #ececef;
+  --muted: #a3a3ad;
+  --faint: #8c8c97;
+  --border: #28282c;
+  --strong: #47474f;
+  --accent: #ff5c5c;
+  --accent-solid: #cf2222;
+  --ok: #3fcf78;
+  --warn: #eab308;
+  --bad: #ff6b6b;
+  --clip-video: #26344a;
+  --clip-audio: #1d3b2c;
+  --clip-text: #43293f;
+  --clip-caption: #44371b;
+  --clip-overlay: #322b50;
+  --clip-adjustment: #33363b;
+  --clip-sequence: #1f3d42;
+  --clip-text-color: #ececef;
+  --wave: #5fc592;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    font-size: calc(16px * var(--text-scale, 1));
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    overflow: hidden;
+    user-select: none;
+    cursor: default;
+  }
+  input,
+  textarea,
+  .selectable {
+    user-select: text;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--strong);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+.checker {
+  background: repeating-conic-gradient(#2a2a2e 0 25%, #1f1f22 0 50%) 0 0 / 16px 16px;
+}
+input[type="range"] {
+  accent-color: var(--accent-solid);
+}
+.contrast-more {
+  --muted: var(--foreground);
+  --faint: var(--foreground);
+  --border: var(--strong);
+}
+
+.calm *,
+.calm *::before,
+.calm *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

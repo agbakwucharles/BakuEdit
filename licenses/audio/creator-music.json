@@ -1,0 +1,501 @@
+{
+  "pack": "creator-music",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "music-concrete-bloom.ogg",
+      "id": "music-concrete-bloom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Concrete Bloom",
+      "sha256": "5548e16904e8ebf9337c86e75aaf2d0782dd93043279457796eb4c227e45d5ab",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-concrete-bloom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-late-shift.ogg",
+      "id": "music-late-shift",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Late Shift",
+      "sha256": "0a97f82d795e4f0ca554904f34cd9a2ebc08105605313a5be593750bb7732053",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-late-shift”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-copper-chain.ogg",
+      "id": "music-copper-chain",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Copper Chain",
+      "sha256": "606a7e9e1198dff4e35484c84789451fef9078736a2db9006a84eaa762f46f56",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-copper-chain”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-corner-seat.ogg",
+      "id": "music-corner-seat",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Corner Seat",
+      "sha256": "df0d06007325dcbbca4f5d3593cc93712faeb6824cf3aed7853d312160e69221",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-corner-seat”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-night-receipts.ogg",
+      "id": "music-night-receipts",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Night Receipts",
+      "sha256": "fde68990635807bee9c7888cf1dbaa44f61feebf4a900f7150910dc293425994",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-night-receipts”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-two-trains.ogg",
+      "id": "music-two-trains",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Two Trains",
+      "sha256": "a426e0a019c3e4a3b547beafdc37b2d64f5ce0a36b5e0dd239c5f28258f6c8ce",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-two-trains”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-second-cup.ogg",
+      "id": "music-second-cup",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Second Cup",
+      "sha256": "c013e5578c2b578b784d96e611ae1d66ba51742dbf635a3014af14eaf4d70c1f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-second-cup”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-window-seat.ogg",
+      "id": "music-window-seat",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Window Seat",
+      "sha256": "25d96d83587dfceb408d233d846bf3471053a609e7978ffb3ae49ac44e71741f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-window-seat”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-quiet-commute.ogg",
+      "id": "music-quiet-commute",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Quiet Commute",
+      "sha256": "c26836208db3f12c526795e75521ca17abd27882191ca34dbd9a54e9d9f7f4f8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-quiet-commute”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-library-hours.ogg",
+      "id": "music-library-hours",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Library Hours",
+      "sha256": "49dbd33c60f6533f4611f1bcffc3572a58e05d344852061dd91702407ef917bb",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-library-hours”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-orange-peel.ogg",
+      "id": "music-orange-peel",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Orange Peel",
+      "sha256": "70484b645c700b42d743552a8ae7642e436ad2de1f86b4d81425b0c0d28ff430",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-orange-peel”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-mapleside.ogg",
+      "id": "music-mapleside",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Mapleside",
+      "sha256": "adfb88bf86d9e6999ce4797400f9de81e9bd0fe9492797c7ab6df9414b037840",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-mapleside”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-letters-from-home.ogg",
+      "id": "music-letters-from-home",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Letters from Home",
+      "sha256": "be59621e45ac48ead7ea30e2961267253ec63d3a031d9c84d2c895059635f670",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-letters-from-home”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-barefoot-june.ogg",
+      "id": "music-barefoot-june",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Barefoot June",
+      "sha256": "43d3764d52c9663281b39ece935251a405d1ecd0fb3f4d4d93101ae82436fc7f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-barefoot-june”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-wooden-boats.ogg",
+      "id": "music-wooden-boats",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Wooden Boats",
+      "sha256": "707cdcb3230cada4cbfedac10b22183549f0e59206c7c398bd550e4dc32ec4ed",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-wooden-boats”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-honey-and-thyme.ogg",
+      "id": "music-honey-and-thyme",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Honey and Thyme",
+      "sha256": "d034d3389eb6fd6c7505299c7144bb8a50f68cd93af822e130c464dc402f1568",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-honey-and-thyme”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-hop-skip.ogg",
+      "id": "music-hop-skip",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Hop, Skip",
+      "sha256": "7dc89f240889f12b3c57e360defe5044ad30046e75decab65d1d477b3e476d6f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-hop-skip”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-picnic-rules.ogg",
+      "id": "music-picnic-rules",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Picnic Rules",
+      "sha256": "ccb8aff526ee33c839d33d73cc5ad7cbfeef78cfea702353c5ce4042c1698c4c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-picnic-rules”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-polka-dot-sky.ogg",
+      "id": "music-polka-dot-sky",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Polka Dot Sky",
+      "sha256": "2b1fccf7e44108df54ae7cfa75829aea272a9db78df90f9a6bdaf95fbe07c42d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-polka-dot-sky”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-best-foot.ogg",
+      "id": "music-best-foot",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Best Foot",
+      "sha256": "086ff7060b91cd6f9c80cdeae78bcef58c616a65ea4366f5f8c9a37abdfcfde3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-best-foot”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-sunday-parade.ogg",
+      "id": "music-sunday-parade",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Sunday Parade",
+      "sha256": "6a6dd2fb39b61036971510d30896831f93ea254be9d76a6eff178af199c682ee",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-sunday-parade”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-window-over-the-wing.ogg",
+      "id": "music-window-over-the-wing",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Window Over the Wing",
+      "sha256": "852746354cdad3cdfb4ba39d7b8cbbacbb306e8e96920c47d482797120154f22",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-window-over-the-wing”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-coastline-postcard.ogg",
+      "id": "music-coastline-postcard",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Coastline Postcard",
+      "sha256": "28047fe3db5406d1d322cac451ca7d12e71cacb5e6837dd9d12201967133e153",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-coastline-postcard”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-night-bus-south.ogg",
+      "id": "music-night-bus-south",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Night Bus South",
+      "sha256": "92fcede7fca5f07b55ab818c99fdb5c7e653cec9625ed2731db50b16faaae1d3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-night-bus-south”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-passport-stamps.ogg",
+      "id": "music-passport-stamps",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Passport Stamps",
+      "sha256": "3bbaf47259582638975731f620ccd71b8972eb1a635010ed841622a2b5202455",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-passport-stamps”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-red-dirt-road.ogg",
+      "id": "music-red-dirt-road",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Red Dirt Road",
+      "sha256": "cb780143531c547bb106f0987cb713da0af78b50bf7aa476dde8e07229651cc4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-red-dirt-road”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-harbor-morning.ogg",
+      "id": "music-harbor-morning",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Harbor Morning",
+      "sha256": "5062767e91901565e5a86711093698244847ed83a900ad184b27fe63a5b2dfcf",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-harbor-morning”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-warm-stones.ogg",
+      "id": "music-warm-stones",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Warm Stones",
+      "sha256": "0f8331a94420654d8746f9f003b49921e2ac7aa7d4723de7220206b02d118bc1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-warm-stones”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-lavender-field.ogg",
+      "id": "music-lavender-field",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Lavender Field",
+      "sha256": "f15df7a264eb4a32aba807a90f480850a7abb78ee8fdfc7c6ee6eef83787469a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-lavender-field”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-tidepool.ogg",
+      "id": "music-tidepool",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Tidepool",
+      "sha256": "7f8dac2492104984508b8347e70f1db27fe2a97e9610e537fc95a5cb4c21335f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-tidepool”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-slow-breath.ogg",
+      "id": "music-slow-breath",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Slow Breath",
+      "sha256": "d62a557c632c743872ddcd7ae581d45ef1440624f90ebea2e93102d95d8d4f0a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-slow-breath”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-afternoon-hammock.ogg",
+      "id": "music-afternoon-hammock",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Afternoon Hammock",
+      "sha256": "f7a3b50d5859039dd8c1eda27c5713bbdd676e4a6ca8a72e930a50e99474074e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-afternoon-hammock”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-candle-hour.ogg",
+      "id": "music-candle-hour",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Candle Hour",
+      "sha256": "d9a93781c8748881ac46ac35e58c74602a48b2677d06b634008a41c6424b378d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-candle-hour”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

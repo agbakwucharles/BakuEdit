@@ -96,6 +96,28 @@ fn removes_a_background() {
     if let Ok(o) = std::env::var("BAKUEDIT_TEST_OUT") {
         bakuedit_engine::media::derived::save_png(std::path::Path::new(&o), m.width, m.height, &b).unwrap();
     }
-    let green = b.chunks_exact(4).filter(|p| p[1] > 240 && p[0] < 20).count() as f64 / (b.len() / 4) as f64;
+    let green = b.as_chunks::<4>().0.iter().filter(|p| p[1] > 240 && p[0] < 20).count() as f64 / (b.len() / 4) as f64;
     assert!((0.03..0.9).contains(&green), "{green}");
+}
+
+/// Needs whisper.cpp: BAKUEDIT_TEST_WHISPER=<whisper-cli>, BAKUEDIT_TEST_MODELS=<folder with ggml-tiny.bin>, BAKUEDIT_TEST_SPEECH=<recording>
+#[test]
+fn writes_captions() {
+    let (Some(cli), Some(models), Ok(speech)) = (std::env::var_os("BAKUEDIT_TEST_WHISPER"), std::env::var_os("BAKUEDIT_TEST_MODELS"), std::env::var("BAKUEDIT_TEST_SPEECH")) else {
+        println!("skipped, no speech engine");
+        return;
+    };
+    let m = media(std::path::Path::new(&speech));
+    let d = m.duration;
+    let v = job(move |h| Ok(serde_json::to_value(ai::transcribe::transcribe(cli.as_ref(), &std::path::PathBuf::from(models).join("ggml-tiny.bin"), &m, 0, d, &serde_json::from_str(r#"{"language":"en"}"#)?, h)?)?));
+    println!("{}", serde_json::to_string(&v).unwrap());
+    let l = v.as_array().or(v["cues"].as_array()).unwrap();
+    let all = l.iter().map(|c| c["text"].as_str().unwrap()).collect::<Vec<_>>().join(" ").to_lowercase();
+    assert!(all.contains("short film") && all.contains("captions"), "{all}");
+    let mut last = 0;
+    for c in l {
+        let (a, b) = (c["start"].as_i64().unwrap(), c["end"].as_i64().unwrap());
+        assert!(a >= last && b > a && b <= d + SEC / 2, "{c}");
+        last = a;
+    }
 }

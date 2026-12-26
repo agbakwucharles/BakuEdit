@@ -1,0 +1,621 @@
+{
+  "pack": "cinematic-transitions",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "sfx-deep-impact.ogg",
+      "id": "sfx-deep-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Deep Impact",
+      "sha256": "f11a220d84efde64399cce61f80b6836b86d736da896d8380accf1220cd4b2d9",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-deep-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-colossal-impact.ogg",
+      "id": "sfx-colossal-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Colossal Impact",
+      "sha256": "2f665f5d059a8d749a825723f3f8caa21193430af5348bb887da3620f739a6a2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-colossal-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-tight-impact.ogg",
+      "id": "sfx-tight-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Tight Impact",
+      "sha256": "b806acfe51d4c3685cc0de7425e78e718db0386c61adf1a46fd6b0f4f3231afa",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-tight-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-metal-edged-impact.ogg",
+      "id": "sfx-metal-edged-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Metal-edged Impact",
+      "sha256": "7d9aad6d1b926e921aa8f8025d86fba272e64379810747c75be160baf9396436",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-metal-edged-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-distant-impact.ogg",
+      "id": "sfx-distant-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Distant Impact",
+      "sha256": "725e89854251d37bcaade568bc64173e4366def4e41bb35312ded069df71b370",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-distant-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-bunker-impact.ogg",
+      "id": "sfx-bunker-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bunker Impact",
+      "sha256": "1088910096d7c4c86d80c8a27a0b6014ae4f5642b3783a2b619421afb9c2bf6c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-bunker-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-short-riser.ogg",
+      "id": "sfx-short-riser",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Short Riser",
+      "sha256": "e76eea0c4c1f9c3eb410cd27d95187ded19ecfaba280373d41353592b9d6ebab",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-short-riser”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-long-riser.ogg",
+      "id": "sfx-long-riser",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Long Riser",
+      "sha256": "6920aef28bf46cd8ab3264f85ca6957cd1d80e664acce9d1efcb40bae8fc0891",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-long-riser”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-noise-riser.ogg",
+      "id": "sfx-noise-riser",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Noise Riser",
+      "sha256": "0497cb82e793933ce81fa7defa7a17bb966eecfb96253c94d2b4591746b06c68",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-noise-riser”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-tonal-riser.ogg",
+      "id": "sfx-tonal-riser",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Tonal Riser",
+      "sha256": "dfefe0ff07e7f0dcf4533898ba282d8e9d7b0334cb49a31a37188ffaf9161326",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-tonal-riser”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-trembling-riser.ogg",
+      "id": "sfx-trembling-riser",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Trembling Riser",
+      "sha256": "3692bc996ba8270f802a1097fa48922345f49114e4523b2d7bb9cf4cc18558ee",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-trembling-riser”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-dark-riser.ogg",
+      "id": "sfx-dark-riser",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Dark Riser",
+      "sha256": "e3ab0883dafe0ae014cfec94aca25e3fa50707ddcf62bc27ce04be337342a02b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-dark-riser”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-dramatic-hit.ogg",
+      "id": "sfx-dramatic-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Dramatic Hit",
+      "sha256": "2e3071a2f2fe059291cc944d548a2c5c01980a228d6a95ffc93628e215084b80",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-dramatic-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-orchestral-stab-hit.ogg",
+      "id": "sfx-orchestral-stab-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Orchestral Stab Hit",
+      "sha256": "19d8f0d0332a34b6ca3024f6a58e6f41aa7f27303873b5cbde5ae9af4b7827b4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-orchestral-stab-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-dark-piano-hit.ogg",
+      "id": "sfx-dark-piano-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Dark Piano Hit",
+      "sha256": "5f040105edf076175e4f581178c448840fee97e483060faee7b34fa60393eb81",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-dark-piano-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-courtroom-hit.ogg",
+      "id": "sfx-courtroom-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Courtroom Hit",
+      "sha256": "feb515ff5df9ada8952bb71ef0d0815768a2c71fe9b29e39df88c449cf6562f4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-courtroom-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-revelation-hit.ogg",
+      "id": "sfx-revelation-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Revelation Hit",
+      "sha256": "1b8a97edcd73f58e8f8267f0396e212090b44dce75f779d45b8e053c01100c34",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-revelation-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-final-hit.ogg",
+      "id": "sfx-final-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Final Hit",
+      "sha256": "ace89389bb3ffadf5b1637d6d88bb18af42ddd229c46b9f6fc8ade3f5ca1bbc3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-final-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-low-sweep.ogg",
+      "id": "sfx-low-sweep",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Low Sweep",
+      "sha256": "2feec07ddb9671b3faa6d19a69e3b976a7ff600672496ff56a30bf621734c7a3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-low-sweep”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-bright-sweep.ogg",
+      "id": "sfx-bright-sweep",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bright Sweep",
+      "sha256": "bda6cb57f7b5b998441dcba672eb3a2b5bce675c063e37e8ad132a1610384da2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-bright-sweep”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-metallic-sweep.ogg",
+      "id": "sfx-metallic-sweep",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Metallic Sweep",
+      "sha256": "4460feab83454499b74e3426fe1da1b9de702be7d2f016ca1780e33d89dde636",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-metallic-sweep”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-slow-dark-sweep.ogg",
+      "id": "sfx-slow-dark-sweep",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Slow Dark Sweep",
+      "sha256": "f41ad44147b64b0c3186fccc1f1a767078982fe93ddd857520a6cf2aead044c8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-slow-dark-sweep”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-airy-sweep.ogg",
+      "id": "sfx-airy-sweep",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Airy Sweep",
+      "sha256": "d1286495481994359c1c686d67f21ff9b76d65a6d0c45e1b735f351bd2864f17",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-airy-sweep”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-sub-boom.ogg",
+      "id": "sfx-sub-boom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Sub Boom",
+      "sha256": "a693c53a320bed25571a468538d15f5c4feeb8f92dfe59020ae84c1bf8d0cc19",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-sub-boom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-rolling-boom.ogg",
+      "id": "sfx-rolling-boom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rolling Boom",
+      "sha256": "13496ebc109d1ed7fab3f17d06ea2f376afd7ae932954c8c8b1c161a50576666",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-rolling-boom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-falling-boom.ogg",
+      "id": "sfx-falling-boom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Falling Boom",
+      "sha256": "6f942722988d9dec291fd27e69cfc6d6e059fe52592a7f8cb47e61a66c524d3a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-falling-boom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-canyon-boom.ogg",
+      "id": "sfx-canyon-boom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Canyon Boom",
+      "sha256": "773b562ef93978383f230e81617e3c5fe8f4e9e103192b3418eac40e1a530975",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-canyon-boom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-muffled-boom.ogg",
+      "id": "sfx-muffled-boom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Muffled Boom",
+      "sha256": "72eb1cf0988cdb3063aee98835b92369b47f306c470197ca78113c88b8b19c6e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-muffled-boom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-tension-drone.ogg",
+      "id": "sfx-tension-drone",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Tension Drone",
+      "sha256": "a4618cd12d42325b3a84bba4d8a256432de2eb32949857d9dd6c3ae62fa4a18e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-tension-drone”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-nervous-strings.ogg",
+      "id": "sfx-nervous-strings",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Nervous Strings",
+      "sha256": "d6b61c6c4bdfeb62356fcd4ef88efb261c6ce7cd303ec119b2508b2f898ec6af",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-nervous-strings”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-heartbeat-tension.ogg",
+      "id": "sfx-heartbeat-tension",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Heartbeat Tension",
+      "sha256": "371ec1ba28ef1c12a3a2ac7897cefcd344cea79856f4e92f494e96034798e19c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-heartbeat-tension”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-ticking-tension.ogg",
+      "id": "sfx-ticking-tension",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Ticking Tension",
+      "sha256": "8c8e7fe4053b38e82b0b77b8f613428d6cc3180e9b8db607d76ecf91354b6af3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-ticking-tension”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-scraping-tension.ogg",
+      "id": "sfx-scraping-tension",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Scraping Tension",
+      "sha256": "76f1ddf74f68c20c9aa4c52a4a1770bcf9dac44955f2a26553d89280434f2067",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-scraping-tension”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-rising-dread.ogg",
+      "id": "sfx-rising-dread",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rising Dread",
+      "sha256": "7226ed1944aa95d63384df243fd63c3fde17517e20095b0dc2fb2f8b355a27f1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-rising-dread”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-soft-whoosh-long.ogg",
+      "id": "transition-soft-whoosh-long",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Soft Whoosh, Long",
+      "sha256": "d4712d59e2cb148dbbb0555faad69b06fc0e158c4cdf9bef6193742025399f09",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-soft-whoosh-long”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-fast-whoosh-bright.ogg",
+      "id": "transition-fast-whoosh-bright",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Fast Whoosh, Bright",
+      "sha256": "2f1287d7104177ab6eff378ba835b4f489810cbf4337aa30cd05579d6738fae7",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-fast-whoosh-bright”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-heavy-whoosh-slow.ogg",
+      "id": "transition-heavy-whoosh-slow",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Heavy Whoosh, Slow",
+      "sha256": "b00f6300b9534af24f8ae7f153280e02727f61a55727239c54868d13241a220d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-heavy-whoosh-slow”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-glitch-transition-hard.ogg",
+      "id": "transition-glitch-transition-hard",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Glitch Transition, Hard",
+      "sha256": "711053fb03e2e6580a3fb83ffda9f173176d52b00dfe6ef5374c61f8266d131b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-glitch-transition-hard”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-digital-sweep-down.ogg",
+      "id": "transition-digital-sweep-down",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Digital Sweep, Down",
+      "sha256": "196b90ebb4446da008a36a82b2b2f02651700578cabbce50907d23c73f067742",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-digital-sweep-down”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-atmospheric-swell-warm.ogg",
+      "id": "transition-atmospheric-swell-warm",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Atmospheric Swell, Warm",
+      "sha256": "59a1110d3ab0aac27b6a13ba5c15b5132b34d83f90fbddfa08c413b301fecec2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-atmospheric-swell-warm”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "transition-filter-sweep-down.ogg",
+      "id": "transition-filter-sweep-down",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Filter Sweep Down",
+      "sha256": "003aee3c2e87ac9e4d9769ca731da8e0817847a8d88756ee56a64afd8b704ae4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “transition-filter-sweep-down”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

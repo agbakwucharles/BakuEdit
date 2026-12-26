@@ -146,6 +146,7 @@ pub enum Request {
     PackBuild { pack: Pack, files: Vec<String>, path: String },
     LibraryRemove { pack: Option<String>, asset: Option<String>, force: bool },
     LibraryMedia { id: String },
+    Sticker { id: String },
     Favorites,
     Favorite { kind: String, id: String, on: bool },
     Used { kind: String },
@@ -582,6 +583,16 @@ impl Engine {
                 m.name = a.name.clone();
                 m.asset = Some(crate::model::AssetRef { id: a.id.clone(), pack: a.pack.clone(), sha256: a.sha256.clone(), license: a.license.id.clone(), author: a.author.clone(), attribution: a.license.attribution.clone(), redistribution: a.license.redistribution });
                 self.db.touch("asset", &a.id)?;
+                to(m)
+            }
+            R::Sticker { id } => {
+                let s = crate::defs::STICKERS.iter().find(|s| s.id == id).ok_or_else(|| Error::NotFound(format!("The sticker {id}")))?;
+                let f = self.data.join("stickers").join(format!("{}.svg", s.id));
+                std::fs::create_dir_all(f.parent().expect("in the data folder"))?;
+                std::fs::write(&f, &s.svg)?;
+                let mut m = probe::probe(&f)?;
+                m.name = s.name.clone();
+                m.asset = Some(crate::model::AssetRef { id: format!("sticker-{}", s.id), pack: "stickers".into(), sha256: String::new(), license: "MIT".into(), author: "BakuEdit".into(), attribution: String::new(), redistribution: true });
                 to(m)
             }
             R::Favorites => to(self.db.favorites()?),

@@ -1,0 +1,18 @@
+[package]
+name = "bakuedit-synth"
+description = "Composes and synthesizes the audio library of BakuEdit. A tool for maintainers, not part of the app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+bakuedit-engine = { path = "../engine" }
+serde_json = "1"
+tempfile = "3"
+
+[lints]
+workspace = true

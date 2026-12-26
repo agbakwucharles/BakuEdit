@@ -243,7 +243,7 @@ impl Sources {
 }
 
 pub fn premultiply(b: &mut [u8]) {
-    for p in b.chunks_exact_mut(4) {
+    for p in b.as_chunks_mut::<4>().0 {
         let a = p[3] as u32;
         if a < 255 {
             for c in &mut p[..3] {

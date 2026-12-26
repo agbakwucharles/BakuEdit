@@ -1,0 +1,261 @@
+{
+  "pack": "business-music",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "music-good-quarter.ogg",
+      "id": "music-good-quarter",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Good Quarter",
+      "sha256": "3b515f6b98991dad7be39a3c3d34a01787daecdfb9d956bd384bb46ebf8b3656",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-good-quarter”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-common-ground.ogg",
+      "id": "music-common-ground",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Common Ground",
+      "sha256": "8ebfa952fbb919106b81429b4d046bae67c7321dc4df852472ffaf29d3a6f0c6",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-common-ground”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-first-principles.ogg",
+      "id": "music-first-principles",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "First Principles",
+      "sha256": "7668b54a833aedb6da3dc6f0ae8bc4ec1190d94bd367d59f359238d6d9233401",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-first-principles”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-open-office.ogg",
+      "id": "music-open-office",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Open Office",
+      "sha256": "83e29b3df6ad44ae6ecd9a120a3c9856297856189801e33f419ac0e26e9ebd60",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-open-office”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-steady-hands.ogg",
+      "id": "music-steady-hands",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Steady Hands",
+      "sha256": "b21bcd4eb0ce1386ed0df9d22a1d544eb7d7b429ee3ea6ec3b189888ce73e4bb",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-steady-hands”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-compile-time.ogg",
+      "id": "music-compile-time",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Compile Time",
+      "sha256": "66368e52c290d68a39ae4f901529b36a8bc475f208c8c53bbb899cefd614558a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-compile-time”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-soft-launch.ogg",
+      "id": "music-soft-launch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Soft Launch",
+      "sha256": "50238e7be697466821c3a28fb0d0b36b6c51a5340c58194d2019b74770c7685b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-soft-launch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-latency-zero.ogg",
+      "id": "music-latency-zero",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Latency Zero",
+      "sha256": "298c2905fae17feee1673a786e172989c274f04bf9bcd99ec96731fd894d1311",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-latency-zero”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-blue-diode.ogg",
+      "id": "music-blue-diode",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Blue Diode",
+      "sha256": "1835fdcc985d5c71d5cfd50da83ca6ca5c92d3f9bbe50c7691bc70248bfa1e28",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-blue-diode”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-logic-garden.ogg",
+      "id": "music-logic-garden",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Logic Garden",
+      "sha256": "41f1442cbe32e394628b74945521620fc170c2fc09ed6d75fbb66f4869280199",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-logic-garden”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-vector-field.ogg",
+      "id": "music-vector-field",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Vector Field",
+      "sha256": "9735bb3f64d5a86b28c483499301318d895bb5dc4f6f6e8afd63be622c1b4a74",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-vector-field”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-first-light-climb.ogg",
+      "id": "music-first-light-climb",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "First Light Climb",
+      "sha256": "c3b1e5c220fe453d48ae8b34c8b87d526f3501d2f91cf876025ea9a839d0556e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-first-light-climb”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-begin-again.ogg",
+      "id": "music-begin-again",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Begin Again",
+      "sha256": "315612cb4deb055026889afc3d1fdc8d355eee89657af4c2b40c2319b22438ec",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-begin-again”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-taller-than-yesterday.ogg",
+      "id": "music-taller-than-yesterday",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Taller Than Yesterday",
+      "sha256": "0c808fed7cf71a34e7faa1fd178e1326075588c7bddc8155eff5c6cd4c02b990",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-taller-than-yesterday”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-open-sky-promise.ogg",
+      "id": "music-open-sky-promise",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Open Sky Promise",
+      "sha256": "233fb944d4e50e9053406e3fcafb8d9d200956d10104b385eb7069256f5c9df7",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-open-sky-promise”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-carry-the-torch.ogg",
+      "id": "music-carry-the-torch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Carry the Torch",
+      "sha256": "2d4c0f76b4444cd4920efc1a08ceb9b2d24a05c2eccf96f266b1b288b7c4c046",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-carry-the-torch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-what-we-build.ogg",
+      "id": "music-what-we-build",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "What We Build",
+      "sha256": "3443a22f18e7726e072035e68193d7c044768d41723f06b891b12ca601d4c7a1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-what-we-build”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

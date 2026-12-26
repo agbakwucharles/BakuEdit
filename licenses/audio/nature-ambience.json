@@ -1,0 +1,816 @@
+{
+  "pack": "nature-ambience",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "sfx-rain-shower.ogg",
+      "id": "sfx-rain-shower",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rain Shower",
+      "sha256": "16683bf69db53bdeb984c31411565b4130c0a2f655c5bcac1f63a25cdb916de7",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-rain-shower”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-heavy-rain-burst.ogg",
+      "id": "sfx-heavy-rain-burst",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Heavy Rain Burst",
+      "sha256": "372526c1b10fbc479ba7a4a270629a19d862112ef9dba678395740dcff058aa8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-heavy-rain-burst”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-rain-on-window.ogg",
+      "id": "sfx-rain-on-window",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rain on Window",
+      "sha256": "3303001cffafc0a887ae517ccee712b83300ee2d9adace001f1155bda309359c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-rain-on-window”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-wind-gust.ogg",
+      "id": "sfx-wind-gust",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Wind Gust",
+      "sha256": "300d027d9b37fa7896130ce92e908e1fe4a5d30faa28637d16f87e96ae5ebb32",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-wind-gust”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-howling-wind.ogg",
+      "id": "sfx-howling-wind",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Howling Wind",
+      "sha256": "d556591722da540f935574b449e592cb802ba3732981b8018645ed2d934b91c4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-howling-wind”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-leaves-in-the-wind.ogg",
+      "id": "sfx-leaves-in-the-wind",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Leaves in the Wind",
+      "sha256": "f6f6c0471c9653452b04a4dd8672914953367729c902a5c9c319d732432d518b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-leaves-in-the-wind”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-thunder-clap.ogg",
+      "id": "sfx-thunder-clap",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Thunder Clap",
+      "sha256": "b79776cc49ac94629742178c89b9e3f7beb42c7570a40c48e066311ff5deb7ff",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-thunder-clap”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-distant-thunder.ogg",
+      "id": "sfx-distant-thunder",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Distant Thunder",
+      "sha256": "8b46f02e1cd198b0418ec5e46b7a900315553176b6d8755acd3eb96a35d39ca0",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-distant-thunder”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-rolling-thunder.ogg",
+      "id": "sfx-rolling-thunder",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rolling Thunder",
+      "sha256": "533470b7e9d1dbb090684e8ec3cc8fa57853e27ec6909c1ff0f8784f2630c4b1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-rolling-thunder”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-bird-chirp.ogg",
+      "id": "sfx-bird-chirp",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bird Chirp",
+      "sha256": "6fbed58bc9d7bcbfc0d5501d241d9a3d109801ea919850663b79a7ed4cdb802d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-bird-chirp”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-bird-song.ogg",
+      "id": "sfx-bird-song",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bird Song",
+      "sha256": "c9a1836d515b45eb102f89238e0edc34cc8124ce5957b6d2623d94834398e8fd",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-bird-song”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-birds-at-dawn.ogg",
+      "id": "sfx-birds-at-dawn",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Birds at Dawn",
+      "sha256": "d402ed76e7af802d01fea04f46536b4a513932779af435769fc97716d8a19d2c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-birds-at-dawn”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-wave-crash.ogg",
+      "id": "sfx-wave-crash",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Wave Crash",
+      "sha256": "1f4077c33256f090302624419aa6cd381d38d35d6e162f4208f442584ab6255d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-wave-crash”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-gentle-wave.ogg",
+      "id": "sfx-gentle-wave",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Gentle Wave",
+      "sha256": "18458d888015fb2de095e471c18b4c95c5bcbbd496e055327802de8ec9c2eba2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-gentle-wave”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-shoreline-wash.ogg",
+      "id": "sfx-shoreline-wash",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Shoreline Wash",
+      "sha256": "e2928b1b25185daa96c513c5fb4a6e42da2d8b70bd3c47af3d79d79238854b70",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-shoreline-wash”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-forest-birds.ogg",
+      "id": "sfx-forest-birds",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Forest Birds",
+      "sha256": "371e725a201b8bdfa70285e6cfe90bef29ed9b3ea356c6e6ca93427747255639",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-forest-birds”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-branch-snap.ogg",
+      "id": "sfx-branch-snap",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Branch Snap",
+      "sha256": "29f80b169dab0d5081e75ca6f348312f9d144179e04bcc64c18435722ef6644a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-branch-snap”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-owl-like-call.ogg",
+      "id": "sfx-owl-like-call",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Owl-like Call",
+      "sha256": "80454d412466f5c439f17c6d1899d6eed3b5167928e1f7478a0830b3cbe4c4a8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-owl-like-call”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-stream-trickle.ogg",
+      "id": "sfx-stream-trickle",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Stream Trickle",
+      "sha256": "61f01fbd9502d34a3e4a015506bb07be8741bd25ac09239291affdcd22f3ee3f",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-stream-trickle”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-water-splash.ogg",
+      "id": "sfx-water-splash",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Water Splash",
+      "sha256": "8b31d68848ee4d2cda25b2b12fe30466cbcb29b0850a5696f133f1449d4e4434",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-water-splash”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-water-drops.ogg",
+      "id": "sfx-water-drops",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Water Drops",
+      "sha256": "585ec13420ba52372e8e8e2fed4652b47b1199791dd03c4be33edb948e77c021",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-water-drops”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-frog-like-croak.ogg",
+      "id": "sfx-frog-like-croak",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Frog-like Croak",
+      "sha256": "8ac86556427fa89c1f2443a0f6f1bc0f3ce28aa2d3a882c133a83fab7e992c28",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-frog-like-croak”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-cricket-chirp.ogg",
+      "id": "sfx-cricket-chirp",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Cricket Chirp",
+      "sha256": "69c23ec89ff5ac0e0d91eef0be0a40b02516712aa4979da9ffc36bc7d9270faf",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-cricket-chirp”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-waterfall-close.ogg",
+      "id": "sfx-waterfall-close",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Waterfall Close",
+      "sha256": "ed9a5be08df088fade923b16e172cb66e6a365a35eaa7267cda32a2b3bb0fd3d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-waterfall-close”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-steady-rainfall.ogg",
+      "id": "ambience-steady-rainfall",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Steady Rainfall",
+      "sha256": "52b2d88ab49b5ee5dbed118ccb23fe76316b72bb5b06e01916436f53a650fe87",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-steady-rainfall”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-rain-on-leaves.ogg",
+      "id": "ambience-rain-on-leaves",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rain on Leaves",
+      "sha256": "8054b7943c5f6568160b3c40e7029d0c89ff33e4ad4ed3d38c6d528aa3169669",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-rain-on-leaves”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-summer-forest.ogg",
+      "id": "ambience-summer-forest",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Summer Forest",
+      "sha256": "c7185c036985bf2e90079ab6492355650dd73fab3bc7aad6bc20020057ebecbc",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-summer-forest”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-forest-edge-at-dawn.ogg",
+      "id": "ambience-forest-edge-at-dawn",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Forest Edge at Dawn",
+      "sha256": "2541f2fecee0cdd7fea88db97fe6f396418c58d61e060167422f26563e0cc260",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-forest-edge-at-dawn”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-ocean-shore.ogg",
+      "id": "ambience-ocean-shore",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Ocean Shore",
+      "sha256": "62dc71ea334619cbfc444ac4b422f169c529594be84f3e0bb984c229fd38ebdc",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-ocean-shore”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-calm-bay.ogg",
+      "id": "ambience-calm-bay",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Calm Bay",
+      "sha256": "fcea243f555d96349a864904d2ec14a7e676e474f6138b06d11a7c856928548b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-calm-bay”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-wide-river.ogg",
+      "id": "ambience-wide-river",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Wide River",
+      "sha256": "2566acb26bd06fbffe17b9d78bbf7f7bd146beb66b6f62959468a33408ed40c0",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-wide-river”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-mountain-creek.ogg",
+      "id": "ambience-mountain-creek",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Mountain Creek",
+      "sha256": "0380c4b6dfb1efe6c7c55ac556cd3edfb5b6712567acaac984574cd87735a427",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-mountain-creek”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-fireplace.ogg",
+      "id": "ambience-fireplace",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Fireplace",
+      "sha256": "6e0393b5b807cf3ad35fcf4377b3da884c20e514310204cf1b766a3280748b56",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-fireplace”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-campfire-at-night.ogg",
+      "id": "ambience-campfire-at-night",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Campfire at Night",
+      "sha256": "6856f1398b16d802085ecdd4ad37d2cc25fba6a5b32e6321cfdc8f969bb63aca",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-campfire-at-night”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-city-street.ogg",
+      "id": "ambience-city-street",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "City Street",
+      "sha256": "53bdf47f16c6239e309fc31cec3f62299fb71888b8a348b643cfd2b319f23a34",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-city-street”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-city-at-night.ogg",
+      "id": "ambience-city-at-night",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "City at Night",
+      "sha256": "d416d7ee572a0a42dc3ac350e4a8fbcbeb310ef22e614040b99f582c558721e3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-city-at-night”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-coffee-shop.ogg",
+      "id": "ambience-coffee-shop",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Coffee Shop",
+      "sha256": "f54e7ac1be76ee7d31497ac3d642fba6a2dd30e3c4ffdb71d5ad49bd530512d6",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-coffee-shop”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-busy-cafe.ogg",
+      "id": "ambience-busy-cafe",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Busy Cafe",
+      "sha256": "a0701255bf3794ec29e1226959a55ceac8f897687c3c239aabc6f63390cd405a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-busy-cafe”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-quiet-office.ogg",
+      "id": "ambience-quiet-office",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Quiet Office",
+      "sha256": "be8b1a3fa6d74925839cc7a043a91c0e4731f2d1e4499fd0a523c52f559a9d00",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-quiet-office”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-open-office.ogg",
+      "id": "ambience-open-office",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Open Office",
+      "sha256": "fef13e0a5b80f77b3cf15c48102a6e0150f1230365b65b5ac6e023dbcf1457ba",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-open-office”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-soft-wind.ogg",
+      "id": "ambience-soft-wind",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Soft Wind",
+      "sha256": "c3db41d16259efadef12245e721fdaa6d490928c5d9c013f4b71a4a6ff5b9cb3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-soft-wind”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-cold-wind.ogg",
+      "id": "ambience-cold-wind",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Cold Wind",
+      "sha256": "12fcbfa3b21e41a228d6fef568460fee48b829d1f94f34dff494286458b5fb45",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-cold-wind”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-summer-night.ogg",
+      "id": "ambience-summer-night",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Summer Night",
+      "sha256": "34847005ea0fa01dc3945e5631c68d9d408602b73affff6127808735aee8a456",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-summer-night”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-night-by-the-lake.ogg",
+      "id": "ambience-night-by-the-lake",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Night by the Lake",
+      "sha256": "69b6dd0d5d8f708e7eacd023de212f2a3be4661b7b41b51cb38ca0e97d2a2edc",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-night-by-the-lake”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-mountain-ridge.ogg",
+      "id": "ambience-mountain-ridge",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Mountain Ridge",
+      "sha256": "250f8014d294e63a81db65eae26d750eb031dbad61e37fef6f872d601c75b304",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-mountain-ridge”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-high-meadow.ogg",
+      "id": "ambience-high-meadow",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "High Meadow",
+      "sha256": "47abdb9a87e21c28ef6da458aa6e1b377aae65b3623ff55e857650a318001a0c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-high-meadow”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-white-noise.ogg",
+      "id": "ambience-white-noise",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "White Noise",
+      "sha256": "f6f9069f6724d625152cd6a19a29bcc9ac920d4d804951581beceb1211e2cdc2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-white-noise”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-bright-white-noise.ogg",
+      "id": "ambience-bright-white-noise",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bright White Noise",
+      "sha256": "e43f49d56793e7d3c7c69e61a13bfcaebdbe39f80588482532cfa40c5ed4847c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-bright-white-noise”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-brown-noise.ogg",
+      "id": "ambience-brown-noise",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Brown Noise",
+      "sha256": "5a1b62af93bd6e5d39eff5a665471b693ecffa969614befb70d236c99d60bdcc",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-brown-noise”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-deep-brown-noise.ogg",
+      "id": "ambience-deep-brown-noise",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Deep Brown Noise",
+      "sha256": "f4d2aa7c390d6863da5aa1eb49f84d2b651c0c115716fd29e464dabedffd8bab",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-deep-brown-noise”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-living-room-tone.ogg",
+      "id": "ambience-living-room-tone",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Living Room Tone",
+      "sha256": "771454203a95c7c6cd00a8bedaf04d09d523a7c353278dd3cdf96c93b1e4a809",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-living-room-tone”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-studio-room-tone.ogg",
+      "id": "ambience-studio-room-tone",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Studio Room Tone",
+      "sha256": "a8b951dc48436bfcad9d0994ddfaf1ccd4891f44e7c8e11b77d678fdad3e3c66",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-studio-room-tone”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-underwater.ogg",
+      "id": "ambience-underwater",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Underwater",
+      "sha256": "f4351aec849ef4d6c7c979db9cba017732fc5492f380de42a7bd837c62f5ce8b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-underwater”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "ambience-deep-sea.ogg",
+      "id": "ambience-deep-sea",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Deep Sea",
+      "sha256": "5c6e928c364d7db02b83ef34358f0ed86e6956550dd31ea0aed9bc5c2a6488c1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “ambience-deep-sea”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

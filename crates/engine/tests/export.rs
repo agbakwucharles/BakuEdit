@@ -136,7 +136,7 @@ fn captions_embedded_beside_and_burned() {
     let words = |id: &str, s: &str, from: Ticks| Clip { kind: ClipKind::Caption, ..title(id, Text { content: s.into(), ..Default::default() }, from, SEC) };
     let p = project(320, 180, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("b", "#202020", 0, 2 * SEC)]), track("c", TrackKind::Caption, vec![words("x", "Hello there", 0), words("y", "Second line", SEC)])]);
     let lab = lab();
-    let bright = |path: &str| decode(path, 320, 180)[10].chunks_exact(4).filter(|p| p[0] > 200).count();
+    let bright = |path: &str| decode(path, 320, 180)[10].as_chunks::<4>().0.iter().filter(|p| p[0] > 200).count();
     let r = lab.export(&p, export::Settings { captions: "burn".into(), ..settings("cb.mp4", 320, 180, rate(30, 1)) }).unwrap();
     assert!(bright(&r.path) > 50);
     let r = lab.export(&p, export::Settings { captions: "sidecar".into(), ..settings("cs.mp4", 320, 180, rate(30, 1)) }).unwrap();

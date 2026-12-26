@@ -1,0 +1,561 @@
+{
+  "pack": "fitness-music",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "music-voltage-garden.ogg",
+      "id": "music-voltage-garden",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Voltage Garden",
+      "sha256": "becb43b808d8a0c5e6031d29b9be4767781398b16ec95dfa25aaac5f3803ceb4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-voltage-garden”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-prism-line.ogg",
+      "id": "music-prism-line",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Prism Line",
+      "sha256": "840b2befdd2207323604b7fbc05ae70b71f2023036f46765480171a8f7b11c11",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-prism-line”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-after-the-signal.ogg",
+      "id": "music-after-the-signal",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "After the Signal",
+      "sha256": "8b4aab7bbfb8decd67528edb909f839d830babc2d636133aab884c0ce654d9d1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-after-the-signal”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-neon-tides.ogg",
+      "id": "music-neon-tides",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Neon Tides",
+      "sha256": "7c709943f4e45612f486adc2690c819604edc6d71492137a1f45e0a210b8108a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-neon-tides”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-parallel-lights.ogg",
+      "id": "music-parallel-lights",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Parallel Lights",
+      "sha256": "c5002b3a87cc073f9392113d8e02033de9dad64c7aea1578c773b4444822b239",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-parallel-lights”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-kinetic-bloom.ogg",
+      "id": "music-kinetic-bloom",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Kinetic Bloom",
+      "sha256": "95ab383c12e1d433dd3cda91d274d1176ccd28c2780a2d652ceb4ad54a0ea8fa",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-kinetic-bloom”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-iron-hour.ogg",
+      "id": "music-iron-hour",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Iron Hour",
+      "sha256": "dcbe55759be67145b0f515b680a4c16425766a6f5d5cb6230164c65c6b517596",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-iron-hour”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-personal-best.ogg",
+      "id": "music-personal-best",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Personal Best",
+      "sha256": "0c38e880aa0fb9e8e336d7c284482ed7210ec546c600208996cd2cd2220fe5e7",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-personal-best”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-no-days-off.ogg",
+      "id": "music-no-days-off",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "No Days Off",
+      "sha256": "6f7a555c43ff72c6d75f018d449e692b32641c8a793523506855174fd13f4a44",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-no-days-off”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-heavy-weather.ogg",
+      "id": "music-heavy-weather",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Heavy Weather",
+      "sha256": "5aa5470d4ec41dd82d74b387d97f7b6207362ac46c1832e746c1ccf250324807",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-heavy-weather”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-redline-heart.ogg",
+      "id": "music-redline-heart",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Redline Heart",
+      "sha256": "8d2b0774b8be04c66a69da6bdad94fdcdd95662451b615d0402c91a67f0ca469",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-redline-heart”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-broken-speedometer.ogg",
+      "id": "music-broken-speedometer",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Broken Speedometer",
+      "sha256": "1f717ce29934d4d2737a4d1c7ba8f08489185beaa3485a2025fa15afae9b9c8e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-broken-speedometer”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-gravel-road.ogg",
+      "id": "music-gravel-road",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Gravel Road",
+      "sha256": "6c03ee7225e89cc16997f41d73f3ac3f992c0912585df51ffb5a7cc12061bf53",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-gravel-road”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-static-and-chrome.ogg",
+      "id": "music-static-and-chrome",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Static and Chrome",
+      "sha256": "8fe6f4efdb1f31753120cd8180bcb90abfc0eb5b84ea8ed20eab1a8b329e026b",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-static-and-chrome”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-loud-neighbors.ogg",
+      "id": "music-loud-neighbors",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Loud Neighbors",
+      "sha256": "5426e687a45dc17e673a336f4a438a6b16b5e3c10576445dc3f6c22f483251b8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-loud-neighbors”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-rust-belt-radio.ogg",
+      "id": "music-rust-belt-radio",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Rust Belt Radio",
+      "sha256": "8c9c6e2a9c38ef66271a5790aec9502e808819169aa5ee978b412574d58a85c8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-rust-belt-radio”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-second-encore.ogg",
+      "id": "music-second-encore",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Second Encore",
+      "sha256": "93da4e106be681ca66d69b878fdc1589d013898d738db323529db8567d9005b8",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-second-encore”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-gym-room.ogg",
+      "id": "sfx-gym-room",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Gym Room",
+      "sha256": "00ad045f23412d0e3a479c5e373912f02cbc14e51d3bf8199ceec4f2204564ad",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-gym-room”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-weight-plate-drop.ogg",
+      "id": "sfx-weight-plate-drop",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Weight Plate Drop",
+      "sha256": "bb4e6e9e2c3d6b14cfae61540dae49ba375d440b4b42903f405dae7109ffc7c0",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-weight-plate-drop”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-barbell-rack.ogg",
+      "id": "sfx-barbell-rack",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Barbell Rack",
+      "sha256": "c3fa2200b6a04f56175bbb971dc5950a32fed1e08f4edf5301a4bace804f6f8c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-barbell-rack”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-plate-slide.ogg",
+      "id": "sfx-plate-slide",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Plate Slide",
+      "sha256": "2c57770168a2234a1ed852a7081eb6dfdb414c4f4a9740d720d6c097e9933455",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-plate-slide”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-dumbbell-set-down.ogg",
+      "id": "sfx-dumbbell-set-down",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Dumbbell Set Down",
+      "sha256": "eb7ec22999455cdbfdbbaccc9261e851205d915f03dcef6f5f0382d4eb5825ba",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-dumbbell-set-down”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-jump-rope.ogg",
+      "id": "sfx-jump-rope",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Jump Rope",
+      "sha256": "a38846ed2d2a14694094c1e181c6fc9ec3ffe641fdcbe0072209d265e05b1a42",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-jump-rope”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-punching-bag-hit.ogg",
+      "id": "sfx-punching-bag-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Punching Bag Hit",
+      "sha256": "fe7885a440c47b998eeb0d9024ce54e141d263b3ddd81e6890a3848fa691a39a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-punching-bag-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-punching-bag-combo.ogg",
+      "id": "sfx-punching-bag-combo",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Punching Bag Combo",
+      "sha256": "2c6e6c75ee72bb70ebb37b3250e40e305005893492b0f1229f54c3fbcd7b41f2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-punching-bag-combo”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-whistle.ogg",
+      "id": "sfx-whistle",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Whistle",
+      "sha256": "9eb1412442569cf44046b3602fbb8d75cefc7bd8c22c7a2be7575b96857ff375",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-whistle”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-buzzer.ogg",
+      "id": "sfx-buzzer",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Buzzer",
+      "sha256": "3ea095e5fe01f75b0823306b68e232186e352272fd76f7d685b46afbc0905318",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-buzzer”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-basketball-bounce.ogg",
+      "id": "sfx-basketball-bounce",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Basketball Bounce",
+      "sha256": "ea46e3da88b90cf0fae0301ee8edfe850f0ec29b89024b93f5e52089de5f80e6",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-basketball-bounce”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-basketball-swish.ogg",
+      "id": "sfx-basketball-swish",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Basketball Swish",
+      "sha256": "7e4fba3536f7afdf4a4ad8a39f3001b74cf61c0307c7f8a4377e689c9ba9773a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-basketball-swish”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-crowd-cheer.ogg",
+      "id": "sfx-crowd-cheer",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Crowd Cheer",
+      "sha256": "db703cfff2a26a0a4fd238b5622de17221b6fb56375119337be6dc2385196501",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-crowd-cheer”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-crowd-murmur.ogg",
+      "id": "sfx-crowd-murmur",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Crowd Murmur",
+      "sha256": "7261c0898dce99dc9f590ba4886aa7689b69a5d0eb3d9ca3fec853a6957a6279",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-crowd-murmur”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-bat-hit.ogg",
+      "id": "sfx-bat-hit",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bat Hit",
+      "sha256": "4bdb3870126c65bc224705a3dc738181cc4b7fa4192c612d5ccc5e398cca5f00",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-bat-hit”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-fast-swing.ogg",
+      "id": "sfx-fast-swing",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Fast Swing",
+      "sha256": "cf459ea27a57a8f35b01a01d0f8d502564922c7e182d15ac8bb317ab246847fc",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-fast-swing”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-heavy-swing.ogg",
+      "id": "sfx-heavy-swing",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Heavy Swing",
+      "sha256": "e8e8b43b6e44092a62c7952522f806616e2155c77a90c3ff70189bc2b4db822c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-heavy-swing”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-body-impact.ogg",
+      "id": "sfx-body-impact",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Body Impact",
+      "sha256": "dbcc43cf90673eb7d3c850005f21bad64f7445dec951ff6c6fb22f8c8cb256b6",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-body-impact”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-boxing-bell.ogg",
+      "id": "sfx-boxing-bell",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Boxing Bell",
+      "sha256": "c5e5cdb88d39541d8cf0e861e5c39783cf18dc4271f3626d4064807559c0d56d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-boxing-bell”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-stadium-clap.ogg",
+      "id": "sfx-stadium-clap",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Stadium Clap",
+      "sha256": "fe8ec459c86c28269086ad313e4ea24e03563f344ccff0254175feec1db4e64c",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-stadium-clap”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

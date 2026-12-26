@@ -286,7 +286,7 @@ impl Library<'_> {
     /// The checksum is part of the name, so an update never changes a file that a project uses.
     fn place(&self, a: &Asset) -> PathBuf {
         let ext = a.file.rsplit_once('.').map_or("bin", |x| x.1);
-        self.dir.join("assets").join(format!("{}-{}.{ext}", a.id, &a.sha256[..8].to_ascii_lowercase()))
+        self.dir.join("assets").join(format!("{}-{}.{ext}", a.id, a.sha256[..8].to_ascii_lowercase()))
     }
 
     /// A temporary file to listen to before downloading. Small, checked, and removed with the cache.

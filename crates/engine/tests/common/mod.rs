@@ -150,7 +150,7 @@ pub fn decode(path: &str, w: u32, h: u32) -> Vec<Vec<u8>> {
 pub fn sound(path: &str) -> Vec<[f32; 2]> {
     let o = ffmpeg::command(&ffmpeg::ffmpeg().unwrap()).args(["-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", "48000", "-"]).output().unwrap();
     assert!(o.status.success());
-    o.stdout.chunks_exact(8).map(|b| [f32::from_le_bytes(b[..4].try_into().unwrap()), f32::from_le_bytes(b[4..].try_into().unwrap())]).collect()
+    o.stdout.as_chunks::<8>().0.iter().map(|b| [f32::from_le_bytes(b[..4].try_into().unwrap()), f32::from_le_bytes(b[4..].try_into().unwrap())]).collect()
 }
 pub fn rms(b: &[[f32; 2]]) -> f64 {
     (b.iter().map(|s| (s[0] as f64).powi(2)).sum::<f64>() / b.len().max(1) as f64).sqrt()

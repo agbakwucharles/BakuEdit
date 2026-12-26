@@ -112,6 +112,14 @@ table!(TRANSITIONS, ShaderDef, TRANSITIONS_JSON);
 table!(EFFECTS, ShaderDef, EFFECTS_JSON);
 table!(FILTERS, FilterDef, FILTERS_JSON);
 
+#[derive(Clone, Debug, Deserialize)]
+pub struct Sticker {
+    pub id: String,
+    pub name: String,
+    pub svg: String,
+}
+pub static STICKERS: LazyLock<Vec<Sticker>> = LazyLock::new(|| serde_json::from_str(include_str!("../../../presets/stickers.json")).expect("stickers"));
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -125,6 +133,14 @@ mod tests {
         assert!(FILTERS.len() >= 20);
         let text: Vec<serde_json::Value> = serde_json::from_str(TEXT_JSON).unwrap();
         assert!(text.len() >= 25);
+        assert!(STICKERS.len() >= 30);
+        for s in STICKERS.iter() {
+            assert!(s.id.bytes().all(|b| b.is_ascii_lowercase() || b == b'-') && !s.name.is_empty(), "{}", s.id);
+            let f = tempfile::NamedTempFile::with_suffix(".svg").unwrap();
+            std::fs::write(f.path(), &s.svg).unwrap();
+            let p = crate::shape::render_svg(f.path(), 64, 64).unwrap();
+            assert!(p.data.chunks(4).filter(|c| c[3] > 0).count() > 100, "{} is empty", s.id);
+        }
         for f in FILTERS.values() {
             for k in f.values.keys() {
                 assert!(GRADE.contains(&k.as_str()), "{} uses the unknown amount {k}", f.id);

@@ -231,7 +231,8 @@ impl Store {
         }
         cancel.check()?;
         std::fs::create_dir_all(&self.dir)?;
-        let tmp = path.with_extension("part");
+        // Another process may work on the same sound, so the name is its own.
+        let tmp = path.with_extension(format!("{}.part", uuid::Uuid::new_v4().simple()));
         let r = write(&tmp).and_then(|_| Ok(std::fs::rename(&tmp, path)?));
         if r.is_err() {
             drop(std::fs::remove_file(&tmp));

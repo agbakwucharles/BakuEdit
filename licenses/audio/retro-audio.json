@@ -1,0 +1,291 @@
+{
+  "pack": "retro-audio",
+  "records": [
+    {
+      "author": "BakuEdit",
+      "file": "music-boss-at-the-gate.ogg",
+      "id": "music-boss-at-the-gate",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Boss at the Gate",
+      "sha256": "c870cd4736db7fd3cbdc77f4c45427fcee6f519d2c7cce5a76f4d13e31789b12",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-boss-at-the-gate”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-pixel-harvest.ogg",
+      "id": "music-pixel-harvest",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Pixel Harvest",
+      "sha256": "620d060051869f4f4fc881dc75a973190b2eeb7366d190c17985ecad502e6e6e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-pixel-harvest”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-extra-life.ogg",
+      "id": "music-extra-life",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Extra Life",
+      "sha256": "1198a577d3aacaa89646ad53ed3113b7e3d3ce4e881f1fe4c1e06901d51a04f7",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-extra-life”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-save-point.ogg",
+      "id": "music-save-point",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Save Point",
+      "sha256": "fa53abc7199c93ba10376fe77afd2c86846b6e83bdb77dcb40703f1c97412783",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-save-point”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-dungeon-sprint.ogg",
+      "id": "music-dungeon-sprint",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Dungeon Sprint",
+      "sha256": "e124eb4192d24b1c72fb66b11ec3311854c76be5c35f38387a6787211471bdb1",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-dungeon-sprint”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "music-bonus-stage.ogg",
+      "id": "music-bonus-stage",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bonus Stage",
+      "sha256": "890c8823744084254187047258985200bc025646e3e96cc49fccacb797b0809e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “music-bonus-stage”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-short-glitch.ogg",
+      "id": "sfx-short-glitch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Short Glitch",
+      "sha256": "3ded7f3cc5a12baf8dd793fe8feaff5edecfea05ff36e75cae75dbe8cbf2ffbf",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-short-glitch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-stutter-glitch.ogg",
+      "id": "sfx-stutter-glitch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Stutter Glitch",
+      "sha256": "3d76002a9f0f6ebee0f3829288cec27a459ace95dd3aae9413b0ea0e4cceb791",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-stutter-glitch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-data-glitch.ogg",
+      "id": "sfx-data-glitch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Data Glitch",
+      "sha256": "3535167cfd27bfb291512e81f3f46152ca13712bd668161a1dc80e263f8bb513",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-data-glitch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-broken-signal.ogg",
+      "id": "sfx-broken-signal",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Broken Signal",
+      "sha256": "ba683265d1ba92204a4caa05093b02b8df39c597d1c0d4116b10b0e0e98e5cd2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-broken-signal”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-bit-crush-glitch.ogg",
+      "id": "sfx-bit-crush-glitch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Bit Crush Glitch",
+      "sha256": "124295120aaf63a5d4feafaa06c54e6e1b17b60a32e900114a774641705d799a",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-bit-crush-glitch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-tape-stop-glitch.ogg",
+      "id": "sfx-tape-stop-glitch",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Tape Stop Glitch",
+      "sha256": "5ea94407ffa42acf23f37138802e4c9129f364127d5e69855d18c57fdb3b5bde",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-tape-stop-glitch”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-glitch-burst.ogg",
+      "id": "sfx-glitch-burst",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Glitch Burst",
+      "sha256": "9c135351ff1902f1ffb114dc5b7dd3a5725bbab1e3005ab1c17a3ed1f544eee3",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-glitch-burst”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-computer-processing.ogg",
+      "id": "sfx-computer-processing",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Computer Processing",
+      "sha256": "4a4ab750834e333393ac7dc158ed5ab1a62bb9fe014aa5dcaf0b2cf873a9fe2e",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-computer-processing”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-data-stream.ogg",
+      "id": "sfx-data-stream",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Data Stream",
+      "sha256": "c89a41abc185a70c94da8091736220380473f560fdb226f6ee10673caaf3a8c9",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-data-stream”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-boot-sequence.ogg",
+      "id": "sfx-boot-sequence",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Boot Sequence",
+      "sha256": "f723c2199ded64183a83c00016a6b886215f161ba1cdc7ce5baf93288d7cb3e4",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-boot-sequence”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-hard-drive-seek.ogg",
+      "id": "sfx-hard-drive-seek",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Hard Drive Seek",
+      "sha256": "7ca8169d22b4ab13ec1a4f15f5e59c5ef7e3ded060253bf3b1752ee6dd4b9df2",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-hard-drive-seek”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-keyboard-terminal.ogg",
+      "id": "sfx-keyboard-terminal",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "Keyboard Terminal",
+      "sha256": "849649efd1755efa4783d08a74feb96980c49da56c2b51ec26638f7d548be064",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-keyboard-terminal”. No recordings or samples were used."
+    },
+    {
+      "author": "BakuEdit",
+      "file": "sfx-system-shutdown.ogg",
+      "id": "sfx-system-shutdown",
+      "license": {
+        "attribution": "",
+        "commercial": true,
+        "id": "CC0-1.0",
+        "redistribution": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "System Shutdown",
+      "sha256": "ff0d64f1192673a78e0be3e759e0018ccd77b9a6b6e9b67537ff0011618c998d",
+      "source": "Composed and synthesized for BakuEdit by the program in crates/synth, version 1.0.0, seed “sfx-system-shutdown”. No recordings or samples were used."
+    }
+  ],
+  "version": "1.0.0"
+}

@@ -13,7 +13,7 @@ use parking_lot::Mutex;
 use std::{collections::BTreeSet, path::Path as FsPath, sync::LazyLock};
 use tiny_skia::{FillRule, LineJoin, Paint, Path, PathBuilder, Pixmap, PixmapPaint, Stroke, Transform};
 
-const FONTS: [&[u8]; 8] = [
+pub(crate) const FONTS: [&[u8]; 8] = [
     include_bytes!("../../../assets/fonts/Inter.ttf"),
     include_bytes!("../../../assets/fonts/Inter-Italic.ttf"),
     include_bytes!("../../../assets/fonts/JetBrainsMono.ttf"),
