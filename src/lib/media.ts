@@ -65,7 +65,7 @@ export function useLoaded<K, T>(load: (k: K) => Promise<T>, k: K | undefined, ke
     };
     // The key stands for `k`, which is a new object after unrelated edits.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, load]);
+  }, [key, load, k === undefined]);
   return state.key === key ? state : { failed: false };
 }
 export const useThumb = (m: Media | undefined) => useLoaded(thumb, m && m.hasVideo && !m.placeholder ? m : undefined, m ? byContent(m) : undefined);

@@ -43,7 +43,7 @@ export function Inspector() {
   if (!project) return null;
   if (!focus) return <Empty p={project} seq={seq} />;
   const tabs = tabsFor(project, focus.clip, focus.track);
-  const now = tabs.find((t) => t.id === tab) ?? tabs[0]!;
+  const now = tabs.find((t) => t.id === tab) ?? tabs.find((t) => t.id === "audio" && ops.isSound(project, focus.clip, focus.track)) ?? tabs[0]!;
   const keys = (e: React.KeyboardEvent) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return;
@@ -60,8 +60,8 @@ export function Inspector() {
           <span className="min-w-0 flex-1 truncate font-medium" title={focus.clip.name}>{selection.length > 1 && !focus.clip.link ? plural(selection.length, "clip") : focus.clip.name || focus.clip.kind}</span>
           {focus.track.locked && <span className="text-xs text-warn">Locked</span>}
         </div>
-        <div role="tablist" aria-label="Properties" onKeyDown={keys} className="flex shrink-0 flex-wrap border-b px-1.5 py-1">
-          {tabs.map((t) => <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={t.id === now.id} tabIndex={t.id === now.id ? 0 : -1} onClick={() => useUi.setState({ tab: t.id })} className={cn("h-6 rounded px-1.5 text-xs text-muted hover:text-foreground", t.id === now.id && "bg-raised font-medium text-foreground")}>{t.name}</button>)}
+        <div role="tablist" aria-label="Properties" onKeyDown={keys} className="flex shrink-0 border-b px-1 py-1">
+          {tabs.map((t) => <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={t.id === now.id} tabIndex={t.id === now.id ? 0 : -1} onClick={() => useUi.setState({ tab: t.id })} className={cn("h-6 min-w-0 flex-auto rounded px-1 text-xs text-muted hover:text-foreground", t.id === now.id && "bg-raised font-medium text-foreground")}>{t.name}</button>)}
         </div>
         <fieldset disabled={focus.track.locked} role="tabpanel" aria-labelledby={`tab-${now.id}`} className={cn("min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto", focus.track.locked && "pointer-events-none opacity-50")} key={`${focus.clip.id}${now.id}`}>
           {now.panel}

@@ -174,8 +174,44 @@
 .checker {
   background: repeating-conic-gradient(#2a2a2e 0 25%, #1f1f22 0 50%) 0 0 / 16px 16px;
 }
+/* One look in every web view. Most values have their neutral place in the middle, so the bar is not filled. */
 input[type="range"] {
-  accent-color: var(--accent-solid);
+  appearance: none;
+  height: 14px;
+  min-width: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 6px;
+  background: var(--foreground);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:active::-webkit-slider-thumb {
+  background: var(--accent);
+}
+input[type="range"].fader {
+  height: auto;
+}
+input[type="range"].fader::-webkit-slider-runnable-track {
+  width: 3px;
+  height: 100%;
+}
+input[type="range"].fader::-webkit-slider-thumb {
+  width: 18px;
+  height: 9px;
+  margin: 0 0 0 -7.5px;
+  border-radius: 2px;
 }
 .contrast-more {
   --muted: var(--foreground);

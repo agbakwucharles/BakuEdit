@@ -1,4 +1,4 @@
-import { Camera, ChevronFirst, ChevronLast, Crop, Expand, Frame, Gauge, Grid2x2, Move, Pause, Play, Repeat, ScanLine, Shrink, Square, SquareSplitHorizontal, StepBack, StepForward, TriangleAlert, Volume2, VolumeX } from "lucide-react";
+import { Camera, ChevronFirst, ChevronLast, Crop, Expand, Frame, Gauge, Grid2x2, Move, Pause, Play, Ratio, Repeat, ScanLine, Shrink, Square, SquareSplitHorizontal, StepBack, StepForward, TriangleAlert, Volume2, VolumeX, ZoomIn } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button, IconButton, Input, Menu, Tip } from "@/components/ui";
 import { type Mode, Overlay, useBoxes } from "@/features/preview/Overlay";
@@ -6,13 +6,14 @@ import { zone } from "@/lib/drag";
 import { command, hint } from "@/lib/commands";
 import { insert, needsClip } from "@/lib/insert";
 import { setFullscreen } from "@/lib/platform";
+import { SHAPES, shaped, shapeOf } from "@/lib/shape";
 import { parseTimecode, timecode } from "@/lib/time";
 import { clamp, cn } from "@/lib/utils";
 import { configure, seek, setLoop, setPlain, setRate, stream, usePlayer } from "@/stores/player";
-import { duration, useProject } from "@/stores/project";
+import { duration, edit, useProject } from "@/stores/project";
 import { setSettings, useSettings } from "@/stores/settings";
 import { report } from "@/stores/toasts";
-import { useUi } from "@/stores/ui";
+import { show, useUi } from "@/stores/ui";
 import type { Project } from "@/types/project";
 
 const HEIGHTS = [[270, "Quarter"], [360, "360 lines"], [540, "540 lines"], [720, "720 lines"], [1080, "1080 lines"], [0, "Full"]] as const;
@@ -84,6 +85,7 @@ export function Preview() {
   const [ox, oy] = zoom > 1 ? [clamp(pan.x, -w / 2, w / 2), clamp(pan.y, -h / 2, h / 2)] : [0, 0];
   return (
     <section aria-label="Preview" className={cn("flex min-h-0 min-w-0 flex-1 flex-col bg-background", full && "fixed inset-0 z-50 bg-black")}>
+      {!full && <Tools p={project} mode={mode} setMode={setMode} zoom={zoom} setZoom={(z) => (setZoom(z), setPan({ x: 0, y: 0 }))} />}
       <div ref={stage} className={cn("relative min-h-0 flex-1 overflow-hidden bg-[#08080a]", over && "ring-2 ring-accent ring-inset")}>
         <div className="absolute" style={{ left: size.w / 2 - w / 2 + ox, top: size.h / 2 - h / 2 + oy, width: w, height: h }}>
           <canvas ref={canvas} role="img" aria-label="Picture at the playhead" className="size-full bg-black" />
@@ -97,7 +99,7 @@ export function Preview() {
         )}
         <State />
       </div>
-      <Transport p={project} mode={mode} setMode={setMode} zoom={zoom} setZoom={(z) => (setZoom(z), setPan({ x: 0, y: 0 }))} full={full} toggleFull={toggleFull} />
+      <Transport p={project} full={full} toggleFull={toggleFull} />
     </section>
   );
 }
@@ -139,9 +141,9 @@ function Time({ p }: { p: Project }) {
     setText(null);
   };
   return (
-    <span className="flex items-center gap-1 text-xs text-faint tabular-nums">
-      <Input aria-label="Position" title="Position. Type a time such as 12, 1:05 or 00:00:12:10." value={text ?? timecode(p.settings.fps, time)} onFocus={(e) => (setText(timecode(p.settings.fps, time)), e.target.select())} onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => (e.key === "Enter" && e.currentTarget.blur(), e.key === "Escape" && (setText(null), e.currentTarget.blur()))} className="h-6 w-23 px-1.5 text-center font-mono text-foreground" />
-      <span className="max-[1100px]:hidden">/ {timecode(p.settings.fps, duration())}</span>
+    <span className="flex min-w-0 items-center gap-1 text-xs whitespace-nowrap text-faint tabular-nums">
+      <Input aria-label="Position" title="Position. Type a time such as 12, 1:05 or 00:00:12:10." value={text ?? timecode(p.settings.fps, time)} onFocus={(e) => (setText(timecode(p.settings.fps, time)), e.target.select())} onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => (e.key === "Enter" && e.currentTarget.blur(), e.key === "Escape" && (setText(null), e.currentTarget.blur()))} className="h-6 w-23 shrink-0 px-1.5 text-center font-mono text-foreground" />
+      <span className="truncate max-[1100px]:hidden">/ {timecode(p.settings.fps, duration())}</span>
     </span>
   );
 }
@@ -151,10 +153,31 @@ const MODES: { id: Mode; name: string; icon: React.ReactNode }[] = [
   { id: "crop", name: "Crop", icon: <Crop /> },
   { id: "corners", name: "Perspective", icon: <Frame /> },
 ];
-function Transport({ p, mode, setMode, zoom, setZoom, full, toggleFull }: { p: Project; mode: Mode; setMode: (m: Mode) => void; zoom: number; setZoom: (z: number) => void; full: boolean; toggleFull: () => void }) {
-  const { playing, loop, rate, plain, status } = usePlayer((s) => s);
-  const { previewHeight, volume } = useSettings((s) => s);
+const Bar = () => <i className="mx-1 h-4 w-px shrink-0 bg-border" />;
+function Tools({ p, mode, setMode, zoom, setZoom }: { p: Project; mode: Mode; setMode: (m: Mode) => void; zoom: number; setZoom: (z: number) => void }) {
+  const plain = usePlayer((s) => s.plain);
+  const previewHeight = useSettings((s) => s.previewHeight);
   const safe = useUi((s) => s.safeAreas);
+  const shape = shapeOf(p.settings);
+  return (
+    <div className="flex h-8 shrink-0 items-center gap-0.5 overflow-hidden border-b bg-surface px-2">
+      <div role="group" aria-label="Handles" className="flex gap-0.5">
+        {MODES.map((m) => <IconButton key={m.id} size="tiny" label={m.name} aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>{m.icon}</IconButton>)}
+      </div>
+      <Bar />
+      <Menu align="start" trigger={<Button variant="ghost" size="sm" aria-label="Shape of the picture"><Ratio />{shape?.name ?? "Own shape"}</Button>} items={[...SHAPES.map((x) => ({ label: x.name, checked: x === shape, onSelect: () => edit("Change the shape", (q) => ({ ...q, settings: { ...q.settings, ...shaped(q.settings, x.ratio) } })) })), { label: "Own size…", separated: true, onSelect: () => show("project") }]} />
+      <Menu align="start" trigger={<Button variant="ghost" size="sm" aria-label="Quality of the preview"><ScanLine />{HEIGHTS.find((x) => x[0] === previewHeight)?.[1] ?? previewHeight}</Button>} items={HEIGHTS.map(([v, label]) => ({ label, checked: v === previewHeight, onSelect: () => void setSettings({ previewHeight: v }) }))} />
+      <Menu align="start" trigger={<Button variant="ghost" size="sm" aria-label="Size of the picture"><ZoomIn />{zoom ? `${Math.round(zoom * 100)} %` : "Fit"}</Button>} items={[[0, "Fit"], [0.5, "50 % of fit"], [1.5, "150 %"], [2, "200 %"], [4, "400 %"]].map(([z, label]) => ({ label: String(label), checked: zoom === z, onSelect: () => setZoom(Number(z)) }))} />
+      <span className="flex-1" />
+      <IconButton size="tiny" label={hint("before")} aria-pressed={plain} onClick={() => setPlain(!plain)}><SquareSplitHorizontal /></IconButton>
+      <IconButton size="tiny" label={hint("safeAreas")} aria-pressed={safe} onClick={command("safeAreas").run}><Grid2x2 /></IconButton>
+      <IconButton size="tiny" label={hint("still")} onClick={command("still").run}><Camera /></IconButton>
+    </div>
+  );
+}
+function Transport({ p, full, toggleFull }: { p: Project; full: boolean; toggleFull: () => void }) {
+  const { playing, loop, rate, status } = usePlayer((s) => s);
+  const volume = useSettings((s) => s.volume);
   const [last, setLast] = useState(1);
   const run = (id: string) => command(id).run;
   const setVolume = (v: number) => {
@@ -162,12 +185,9 @@ function Transport({ p, mode, setMode, zoom, setZoom, full, toggleFull }: { p: P
     void setSettings({ volume: v }).then(configure);
   };
   return (
-    <div className="flex h-10 shrink-0 items-center gap-1 overflow-hidden border-t bg-surface px-2">
-      <div role="group" aria-label="Handles" className="flex gap-0.5">
-        {MODES.map((m) => <IconButton key={m.id} label={m.name} aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>{m.icon}</IconButton>)}
-      </div>
-      <div className="flex flex-1 items-center justify-center gap-0.5">
-        <Time p={p} />
+    <div className="grid h-10 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 overflow-hidden border-t bg-surface px-2">
+      <Time p={p} />
+      <div className="flex items-center gap-0.5">
         <IconButton label={hint("start")} onClick={run("start")}><ChevronFirst /></IconButton>
         <IconButton label={hint("prevFrame")} onClick={run("prevFrame")}><StepBack /></IconButton>
         <Tip text={hint("play")}>
@@ -177,17 +197,14 @@ function Transport({ p, mode, setMode, zoom, setZoom, full, toggleFull }: { p: P
         <IconButton label={hint("end")} onClick={run("end")}><ChevronLast /></IconButton>
         <IconButton label={hint("stop")} onClick={run("stop")}><Square /></IconButton>
         <IconButton label={`${hint("loop")}. With a range set, only the range repeats.`} aria-pressed={loop} onClick={() => setLoop(!loop)}><Repeat /></IconButton>
-        <Menu align="start" trigger={<Button variant="ghost" size="sm" aria-label="Speed of the playback">{Math.round(rate * 100) / 100}×</Button>} items={RATES.map((r) => ({ label: `${r}×`, checked: r === rate, onSelect: () => setRate(r) }))} />
       </div>
-      {status && status.dropped > 0 && playing && <Tip text="Pictures that were left out to stay in time. A lower preview quality or proxies help."><span className="flex items-center gap-1 text-xs text-warn"><Gauge className="size-3" aria-hidden />{status.dropped}</span></Tip>}
-      <IconButton label={volume ? "Mute the preview" : "Turn the sound on"} onClick={() => setVolume(volume ? 0 : last)}>{volume ? <Volume2 /> : <VolumeX />}</IconButton>
-      <input type="range" aria-label="Volume of the preview" min={0} max={1} step={0.05} value={volume} onChange={(e) => setVolume(Number(e.target.value))} className="w-14 max-[1200px]:hidden" />
-      <IconButton label={hint("before")} aria-pressed={plain} onClick={() => setPlain(!plain)}><SquareSplitHorizontal /></IconButton>
-      <IconButton label={hint("safeAreas")} aria-pressed={safe} onClick={run("safeAreas")}><Grid2x2 /></IconButton>
-      <IconButton label={hint("still")} onClick={run("still")}><Camera /></IconButton>
-      <Menu trigger={<Button variant="ghost" size="sm" aria-label="Quality of the preview"><ScanLine />{HEIGHTS.find((x) => x[0] === previewHeight)?.[1] ?? previewHeight}</Button>} items={HEIGHTS.map(([v, label]) => ({ label, checked: v === previewHeight, onSelect: () => void setSettings({ previewHeight: v }) }))} />
-      <Menu trigger={<Button variant="ghost" size="sm" aria-label="Size of the picture">{zoom ? `${Math.round(zoom * 100)} %` : "Fit"}</Button>} items={[[0, "Fit"], [0.5, "50 % of fit"], [1.5, "150 %"], [2, "200 %"], [4, "400 %"]].map(([z, label]) => ({ label: String(label), checked: zoom === z, onSelect: () => setZoom(Number(z)) }))} />
-      <IconButton label={full ? "Leave full screen (Esc)" : "Full screen"} onClick={toggleFull}>{full ? <Shrink /> : <Expand />}</IconButton>
+      <div className="flex min-w-0 items-center justify-end gap-0.5">
+        {status && status.dropped > 0 && playing && <Tip text="Pictures that were left out to stay in time. A lower preview quality or proxies help."><span className="flex items-center gap-1 text-xs text-warn"><Gauge className="size-3" aria-hidden />{status.dropped}</span></Tip>}
+        <Menu align="start" trigger={<Button variant="ghost" size="sm" aria-label="Speed of the playback">{Math.round(rate * 100) / 100}×</Button>} items={RATES.map((r) => ({ label: `${r}×`, checked: r === rate, onSelect: () => setRate(r) }))} />
+        <IconButton label={volume ? "Mute the preview" : "Turn the sound on"} onClick={() => setVolume(volume ? 0 : last)}>{volume ? <Volume2 /> : <VolumeX />}</IconButton>
+        <input type="range" aria-label="Volume of the preview" min={0} max={1} step={0.05} value={volume} onChange={(e) => setVolume(Number(e.target.value))} className="w-14 max-[1200px]:hidden" />
+        <IconButton label={full ? "Leave full screen (Esc)" : "Full screen"} onClick={toggleFull}>{full ? <Shrink /> : <Expand />}</IconButton>
+      </div>
     </div>
   );
 }

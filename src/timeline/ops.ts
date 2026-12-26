@@ -48,7 +48,7 @@ export function newProject(name: string, settings: Partial<Project["settings"]> 
   return {
     format: "bakuedit", version: 1, id: uid(), name, createdAt: now, modifiedAt: now,
     settings: { width: 1920, height: 1080, fps: { num: 30, den: 1 }, background: "#000000", masterVolume: 1, limiter: true, ...settings },
-    media: [], sequences: [{ id: root, name: "Main", tracks: [newTrack("video", "Video 1"), newTrack("audio", "Audio 1")] }], root,
+    media: [], sequences: [{ id: root, name: "Main", tracks: [newTrack("audio", "Audio 1"), newTrack("video", "Video 1")] }], root,
   };
 }
 /** Still pictures and other endless sources get this length. */

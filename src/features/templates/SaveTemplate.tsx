@@ -95,7 +95,7 @@ function Form({ p, seq }: { p: Project; seq: string }) {
           <div>
             <span className="text-xs font-medium text-muted">Thumbnail</span>
             <div className="mt-1 flex h-40 items-center justify-center rounded border bg-[#0b0b0c]">{picture && <img src={picture} alt="Thumbnail" className="max-h-full max-w-full" />}</div>
-            <input type="range" aria-label="Moment of the thumbnail" className="mt-1 w-full accent-accent" min={0} max={Math.max(1, length - 1)} value={poster} onChange={(e) => setPoster(Number(e.target.value))} />
+            <input type="range" aria-label="Moment of the thumbnail" className="mt-1 w-full" min={0} max={Math.max(1, length - 1)} value={poster} onChange={(e) => setPoster(Number(e.target.value))} />
             <span className="text-xs text-faint">At {clock(seconds(poster), 1)}</span>
           </div>
         </div>

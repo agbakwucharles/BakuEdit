@@ -144,7 +144,7 @@ function Form({ p, seq }: { p: Project; seq: string }) {
               <Pick label="Video codec"><Select label="Video codec" value={s.video} onChange={(video) => setS((x) => { const y = { ...x, video }; return canClear(y) ? y : { ...y, transparent: false }; })} options={f.video.map((v) => ({ value: v, label: `${CODECS[v]!.name}${can(caps, v) ? "" : ", not in this FFmpeg"}` }))} /></Pick>
               {s.video !== "prores" && <Pick label="Rate"><Select label="Rate control" value={s.bitrate ? "rate" : "quality"} onChange={(v) => set({ bitrate: v === "rate" ? 12000 : 0 })} options={[{ value: "quality", label: "Constant quality" }, { value: "rate", label: "Fixed bitrate" }]} /></Pick>}
               {s.bitrate > 0 && s.video !== "prores" ? <Pick label="kbit/s"><Side label="Bitrate" value={s.bitrate} min={100} max={400000} onChange={(bitrate) => set({ bitrate })} /></Pick> : (
-                <Pick label={`Quality ${s.quality}`}><input type="range" aria-label="Quality" min={1} max={100} value={s.quality} onChange={(e) => set({ quality: Number(e.target.value) })} className="mt-1.5 accent-accent-solid" /></Pick>
+                <Pick label={`Quality ${s.quality}`}><input type="range" aria-label="Quality" min={1} max={100} value={s.quality} onChange={(e) => set({ quality: Number(e.target.value) })} className="mt-1.5" /></Pick>
               )}
               {!s.bitrate && s.video !== "prores" && <div className="col-span-3 -mt-1 flex gap-1">{QUALITY.map((q) => <Button key={q.q} size="sm" aria-pressed={s.quality === q.q} className="aria-pressed:border-accent" onClick={() => set({ quality: q.q })}>{q.name}</Button>)}</div>}
             </div>

@@ -38,7 +38,7 @@ export function PresetPanel({ kind }: { kind: SampleKind }) {
       <SearchBox label={label} value={q} onChange={setQ} />
       <Chips label="Category" value={cat} onChange={setCat} items={[{ id: "all", name: "All" }, { id: "favorites", name: "Favorites" }, ...cats.map((c) => ({ id: c, name: c }))]} />
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <Grid min={kind === "text" ? 130 : 104}>
+        <Grid min={kind === "text" ? 116 : 104}>
           {shown.map((x) => <Tile key={x.id} what={{ kind, id: x.id }} name={x.name} picture={<Sample kind={kind} id={x.id} />} add={() => add({ kind, id: x.id })} addLabel={hint} favorite={kind} wide />)}
         </Grid>
         {!shown.length && <Nothing>Nothing matches.</Nothing>}

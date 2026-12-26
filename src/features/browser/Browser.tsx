@@ -40,7 +40,7 @@ export function Browser() {
     <div className="flex h-full min-w-0 bg-surface">
       <div role="tablist" aria-label="Library" aria-orientation="vertical" onKeyDown={keys} className="flex w-17 shrink-0 flex-col overflow-y-auto border-r bg-background py-1 [scrollbar-width:none]">
         {SECTIONS.map(({ id, name, icon: Icon }) => (
-          <button key={id} id={`section-${id}`} type="button" role="tab" aria-selected={id === now.id} aria-controls="library" tabIndex={id === now.id ? 0 : -1} onClick={() => go(id)} className={cn("flex h-11.5 shrink-0 flex-col items-center justify-center gap-0.5 border-l-2 border-transparent text-[10px] text-muted hover:text-foreground", id === now.id && "border-accent bg-surface text-foreground")}>
+          <button key={id} id={`section-${id}`} type="button" role="tab" aria-selected={id === now.id} aria-controls="library" tabIndex={id === now.id ? 0 : -1} onClick={() => go(id)} className={cn("flex max-h-11.5 min-h-9.5 flex-1 flex-col items-center justify-center gap-0.5 border-l-2 border-transparent text-[10px] text-muted hover:text-foreground", id === now.id && "border-accent bg-surface text-foreground")}>
             <Icon className="size-4" aria-hidden />
             {name}
           </button>

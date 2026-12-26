@@ -94,7 +94,7 @@ export function Num({ value, onChange, onDone, label, min, max, step = 1, digits
   );
 }
 export function Range({ value, onChange, onDone, label, min, max, step, neutral }: { value: number; onChange: (v: number) => void; onDone?: () => void; label: string; min: number; max: number; step: number; neutral?: number }) {
-  return <input type="range" aria-label={label} className="h-4 min-w-0 flex-1 accent-accent-solid" min={min} max={max} step={step} value={clamp(value, min, max)} onChange={(e) => onChange(Number(e.target.value))} onPointerUp={onDone} onKeyUp={onDone} onDoubleClick={() => neutral !== undefined && (onChange(neutral), onDone?.())} title={neutral === undefined ? undefined : "Double-click to reset"} />;
+  return <input type="range" aria-label={label} className="h-4 min-w-0 flex-1" min={min} max={max} step={step} value={clamp(value, min, max)} onChange={(e) => onChange(Number(e.target.value))} onPointerUp={onDone} onKeyUp={onDone} onDoubleClick={() => neutral !== undefined && (onChange(neutral), onDone?.())} title={neutral === undefined ? undefined : "Double-click to reset"} />;
 }
 /** A fixed value without keyframes */
 export function Plain({ label, value, onChange, scale }: { label: string; value: number; onChange: (v: number) => void; scale: Scale }) {

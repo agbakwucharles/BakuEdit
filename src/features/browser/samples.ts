@@ -8,7 +8,7 @@ import { newClip, newProject, newTrack } from "@/timeline/ops";
 import type { Clip, Project, Sequence, Shape, Ticks, Transform } from "@/types/project";
 
 export type SampleKind = "animation" | "transition" | "effect" | "filter" | "text";
-export const [FRAMES, WIDTH, HEIGHT] = [14, 160, 90];
+export const FRAMES = 14;
 
 const shape = (s: Partial<Shape>, t: Partial<Transform> = {}): Clip => {
   const c = newClip("shape", "", 10 * SECOND, { shape: { kind: "rectangle", w: 0.3, h: 0.3, fill: "#fff", angle: 90, strokeWidth: 0, radius: 0, sides: 5, ...s } });
@@ -77,7 +77,7 @@ const draw = (key: string): Promise<string> => {
     // One after the other, so that the preview of the project keeps the graphics card.
     r = lane.then(async () => {
       const { p, times } = sample(kind, id);
-      return URL.createObjectURL(new Blob([await bytes("sheet", { project: p, sequence: p.root, times, width: WIDTH, height: HEIGHT })], { type: "image/png" }));
+      return URL.createObjectURL(new Blob([await bytes("sheet", { project: p, sequence: p.root, times, ...(kind === "text" ? { width: 256, height: 144 } : { width: 160, height: 90 }) })], { type: "image/png" }));
     });
     lane = r.catch(() => undefined);
     r.catch(() => all.delete(key));

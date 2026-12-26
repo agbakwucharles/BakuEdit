@@ -110,7 +110,7 @@ function Playback({ info }: { info: Info | null }) {
   const put = (v: Partial<Values>) => void setSettings(v).then(() => configure());
   return (
     <>
-      <Row label="Resolution of the preview" hint="A lower one plays complex timelines more smoothly."><Select label="Resolution of the preview" className="w-full" value={String(s.previewHeight)} onChange={(v) => put({ previewHeight: Number(v) })} options={[270, 360, 540, 720, 1080].map((x) => ({ value: String(x), label: `${x}p` }))} /></Row>
+      <Row label="Resolution of the preview" hint="A lower one plays complex timelines more smoothly."><Select label="Resolution of the preview" className="w-full" value={String(s.previewHeight)} onChange={(v) => put({ previewHeight: Number(v) })} options={[...[270, 360, 540, 720, 1080].map((x) => ({ value: String(x), label: `${x}p` })), { value: "0", label: "Full" }]} /></Row>
       <Row label="Decode with the graphics hardware" hint="Helps with H.265 and large videos. Turn it off if pictures look wrong."><Switch label="Hardware decoding" checked={s.previewHardware} onCheckedChange={(previewHardware) => put({ previewHardware })} /></Row>
       <Row label="Memory for decoded pictures" hint="More memory makes jumping back and forth faster."><Select label="Memory" className="w-full" value={String(s.memoryMb)} onChange={(v) => put({ memoryMb: Number(v) })} options={[{ value: "0", label: "Automatic (512 MB)" }, ...[256, 1024, 2048, 4096].map((x) => ({ value: String(x), label: `${x} MB` }))]} /></Row>
       <Row label="Background tasks at the same time" hint={info ? `This computer has ${info.cores} processor cores.` : undefined}><Select label="Background tasks" className="w-full" value={String(s.workers)} onChange={(v) => set({ workers: Number(v) })} options={[{ value: "0", label: "Automatic" }, ...[1, 2, 4, 6, 8, 12].map((x) => ({ value: String(x), label: String(x) }))]} /></Row>
@@ -127,7 +127,7 @@ function Sound() {
     <>
       <Row label="Speakers"><Select label="Speakers" className="w-full" value={s.outputDevice} onChange={(outputDevice) => void setSettings({ outputDevice }).then(() => configure())} options={list(d?.outputs, s.outputDevice)} /></Row>
       <Row label="Microphone" hint="For voiceovers"><Select label="Microphone" className="w-full" value={s.inputDevice} onChange={(inputDevice) => set({ inputDevice })} options={list(d?.inputs, s.inputDevice)} /></Row>
-      <Row label="Listening volume" hint="Does not change the export"><input type="range" aria-label="Listening volume" className="w-full accent-accent-solid" min={0} max={1} step={0.01} value={s.volume} onChange={(e) => void setSettings({ volume: Number(e.target.value) }).then(() => configure())} /></Row>
+      <Row label="Listening volume" hint="Does not change the export"><input type="range" aria-label="Listening volume" className="w-full" min={0} max={1} step={0.01} value={s.volume} onChange={(e) => void setSettings({ volume: Number(e.target.value) }).then(() => configure())} /></Row>
     </>
   );
 }

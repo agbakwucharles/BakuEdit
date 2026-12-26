@@ -24,7 +24,7 @@ export function useTemplates(): { list: TemplateInfo[]; ready: boolean } {
   return state;
 }
 export const templatesChanged = () => window.dispatchEvent(new Event("templates"));
-export const useTemplate = (id: string) => guard(() => show("useTemplate", id));
+export const chooseTemplate = (id: string) => guard(() => show("useTemplate", id));
 export const importTemplate = async () => void (await receive(await pickFiles("Import a template", [TEMPLATE], true)));
 export async function exportTemplate(id: string, name: string): Promise<void> {
   const path = await pickSave("Export the template", `${safeName(name)}.bakutemplate`, TEMPLATE);
@@ -97,7 +97,7 @@ export function TemplateGrid({ min = 150, className }: { min?: number; className
       <Chips label="Category" value={cat} onChange={setCat} items={[{ id: "all", name: "All" }, { id: "favorites", name: "Favorites" }, { id: "own", name: "Yours" }, ...cats.map((c) => ({ id: c, name: c }))]} />
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="grid gap-2 p-2" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))` }}>
-          {shown.map((t) => <TemplateCard key={t.id} t={t} onUse={() => useTemplate(t.id)} />)}
+          {shown.map((t) => <TemplateCard key={t.id} t={t} onUse={() => chooseTemplate(t.id)} />)}
         </div>
         {ready && !shown.length && <Nothing>{cat === "own" ? "Save a project as a template, or import a .bakutemplate file." : "Nothing matches."}</Nothing>}
       </div>

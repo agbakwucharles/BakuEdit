@@ -19,7 +19,7 @@ import { setLayout, toPx, useUi, zoomTo, type Tool } from "@/stores/ui";
 import * as ops from "@/timeline/ops";
 import type { Project, Sequence, Ticks } from "@/types/project";
 
-const HEAD = 178;
+const HEAD = 204;
 /** The visible range moves in steps of this many pixels, so that scrolling does not redraw every clip. */
 const STEP = 600;
 /** Room behind the last clip */
@@ -319,7 +319,7 @@ function Lanes({ p, s }: { p: Project; s: Sequence }) {
             {s.inPoint !== undefined && s.outPoint !== undefined && <div className="pointer-events-none absolute inset-y-0 border-x border-warn/60 bg-warn/5" style={{ left: toPx(s.inPoint, zoom), width: toPx(s.outPoint - s.inPoint, zoom) }} />}
             {line !== null && <div className="pointer-events-none absolute inset-y-0 z-30 w-px bg-warn" style={{ left: toPx(line, zoom) }} />}
           </div>
-          {length === 0 && !dragging && <p className="pointer-events-none absolute inset-x-0 top-8 text-center text-muted">Drag media from the library to this place, or press Enter on it.</p>}
+          {length === 0 && !dragging && <p className="pointer-events-none absolute inset-x-0 top-5 text-center text-muted">Drag media from the library to this place, or press Enter on it.</p>}
           {box && <div className="pointer-events-none absolute z-30 border border-accent bg-accent/15" style={{ left: box.x, top: box.y, width: box.w, height: box.h }} />}
           <Playhead p={p} width={width} />
         </div>

@@ -40,7 +40,7 @@ class Board {
     for (const [slot, v] of Object.entries(anim)) {
       const [preset, sec, intensity = 1, repeat = 0] = Array.isArray(v) ? v : [v];
       if (!ANIM.has(preset)) throw new Error(`No animation ${preset}`);
-      c.animations[slot] = { preset, duration: Math.min(c.duration, this.t(sec ?? ANIM.get(preset).duration / (ANIM.get(preset).duration > 1000 ? SEC : 1) ?? 0.5)), intensity, direction: 0, repeat };
+      c.animations[slot] = { preset, duration: Math.min(c.duration, this.t(sec ?? ANIM.get(preset).duration / (ANIM.get(preset).duration > 1000 ? SEC : 1))), intensity, direction: 0, repeat };
     }
     if (keys) c.keyframes = Object.fromEntries(Object.entries(keys).map(([k, l]) => [k, l.map(([sec, v, e = "easeInOut"]) => ({ t: this.t(sec), v, e }))]));
     if (blur) c.keyframes = { ...c.keyframes, blur: blur.map(([sec, v]) => ({ t: this.t(sec), v, e: "easeOut" })) };

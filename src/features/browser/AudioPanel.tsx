@@ -117,9 +117,10 @@ function Listen({ id, name, path, children }: { id: string; name: string; path: 
     </button>
   );
 }
+/** The catalog stores the height of each bar from 0 to 99. */
 const Bars = ({ v }: { v: number[] }) => (
   <svg viewBox={`0 0 ${Math.max(1, v.length)} 2`} preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
-    <path d={v.map((x, i) => `M${i + 0.1} ${1 - Math.max(0.03, x)}h.8v${2 * Math.max(0.03, x)}h-.8z`).join("")} fill="var(--clip-audio, #3f9d6b)" />
+    <path d={v.map((x, i) => `M${i + 0.1} ${1 - Math.max(0.03, x / 99)}h.8v${2 * Math.max(0.03, x / 99)}h-.8z`).join("")} fill="var(--wave)" />
   </svg>
 );
 function PlayButton({ id, name, path }: { id: string; name: string; path: string | null }) {

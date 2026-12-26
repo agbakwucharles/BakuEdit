@@ -62,7 +62,7 @@ export function Toolbar() {
         <button type="button" className="min-w-0 truncate rounded px-1.5 py-0.5 font-medium hover:bg-raised" title={s.file ?? "Not saved yet. Click to rename."} onClick={() => void askText("Name of the project", p.name).then((name) => name?.trim() && edit("Rename the project", (x) => ({ ...x, name: name.trim() })))}>{p.name}</button>
         <span className="shrink-0 text-xs text-faint" role="status">{dirty ? "Not saved" : s.file ? "Saved" : ""}</span>
       </div>
-      <Button variant="ghost" className="text-xs tabular-nums" onClick={() => show("project")} aria-label="Project settings"><SlidersHorizontal />{p.settings.width} × {p.settings.height}, {showFps(p.settings.fps)}</Button>
+      <Button variant="ghost" className="text-xs tabular-nums" onClick={() => show("project")} aria-label="Project settings"><SlidersHorizontal />{p.settings.width} × {p.settings.height}, {showFps(p.settings.fps)} fps</Button>
       <Menu trigger={<Button variant="ghost" size="icon" aria-label="Layout of the window" title="Layout of the window"><LayoutDashboard /></Button>} items={layoutItems()} />
       <JobsButton />
       <Cmd id="settings"><Settings2 /></Cmd>
