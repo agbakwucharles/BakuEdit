@@ -234,7 +234,7 @@ export function listen(): () => void {
     if (!keys) return;
     const c = COMMANDS.find((x) => keysOf(x.id) === keys);
     if (!c || (e.repeat && !c.repeat)) return;
-    const busy = document.querySelector("[role=dialog], [role=menu], [role=listbox]") !== null;
+    const busy = document.querySelector("[role=dialog], [role=menu], [data-radix-popper-content-wrapper] [role=listbox]") !== null;
     if (busy || (typing && !(c.anywhere && c.id !== "new"))) return;
     if (!useProject.getState().project && !["new", "open", "settings", "shortcuts"].includes(c.id)) return;
     // Buttons and sliders keep the keys that operate them.

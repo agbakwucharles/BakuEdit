@@ -58,6 +58,13 @@ export function clipFromMedia(p: Project, m: Media): Clip {
   const d = isEndless(m) ? STILL : m.duration || STILL;
   return newClip("media", m.name.replace(/\.[^.]+$/, ""), Math.max(frame(p.settings.fps), snapDown(p, d)), { media: m.id });
 }
+const snapUp = (p: Project, t: number) => frameToTicks(p.settings.fps, ticksToFrame(p.settings.fps, Math.ceil(t) - 1) + 1);
+/** The way from `base` that comes closest to `by`, ends on a frame and stays between `low` and `high`. 0 if there is none. */
+function within(p: Project, base: Ticks, by: Ticks, low: number, high: number): Ticks {
+  const first = snapUp(p, Math.max(0, base + low)) - base;
+  const last = Number.isFinite(high) ? snapDown(p, base + high + 1) - base : Infinity;
+  return first > last ? 0 : clamp(snapToFrame(p.settings.fps, Math.max(0, base + clamp(by, low, high))) - base, first, last);
+}
 const snapDown = (p: Project, t: Ticks) => frameToTicks(p.settings.fps, ticksToFrame(p.settings.fps, t));
 export const textClip = (t: Partial<TextStyle>, d: Ticks, more: Partial<Clip> = {}) => newClip("text", (t.content ?? "Text").split("\n")[0]!.slice(0, 40), d, { text: { ...TEXT, ...t }, ...more });
 /** Captions of a tall video are larger and higher, where the buttons of social networks do not cover them. */
@@ -229,10 +236,11 @@ export function trim(p: Project, seq: string, id: string, edge: "start" | "end",
       high = Math.min(high, room, ripple ? Infinity : next - end(c));
     }
   }
-  const base = edge === "start" ? f0.clip.start : end(f0.clip);
-  let dt = clamp(snapToFrame(p.settings.fps, Math.max(0, base + clamp(by, low, high))) - base, low, high);
-  // A source rarely ends on a frame of the timeline.
-  if (dt > 0 && dt === high) dt = snapDown(p, base + dt) - base;
+  // With ripple the start keeps its place, and it is the end that moves. A source rarely ends on a frame of the timeline.
+  const turn = edge === "start" && ripple ? -1 : 1;
+  const base = edge === "start" && !ripple ? f0.clip.start : end(f0.clip);
+  const [from, to] = turn > 0 ? [low, high] : [-high, -low];
+  const dt = turn * within(p, base, turn * by, from, to);
   if (!dt) return p;
   return edit(p, seq, (s) => {
     const old = end(f0.clip);
@@ -267,13 +275,21 @@ function shiftAfter(s: Sequence, from: Ticks, by: Ticks, except: Set<string>): v
 /** Shows another part of the source without moving the clip. */
 export function slip(p: Project, seq: string, id: string, by: Ticks): Project {
   const s0 = sequence(p, seq);
-  const c = findClip(s0, id)?.clip;
-  if (!c || c.freeze || (c.kind !== "media" && c.kind !== "sequence")) return p;
-  const total = c.kind === "sequence" ? lengthOf(sequence(p, c.sequence ?? "")) : (mediaOf(p, c)?.duration ?? 0);
-  const to = clamp(c.sourceIn + by, 0, Math.max(0, total - consumed(c, c.duration)));
-  if (!total || to === c.sourceIn) return p;
+  const f = findClip(s0, id);
+  if (!f || f.track.locked) return p;
+  // Picture and sound may have been trimmed apart, so each limits how far both can go.
+  let [low, high] = [-Infinity, Infinity];
+  const all = clipsOf(s0, partnersByLink(s0, id));
+  for (const c of all) {
+    const total = c.freeze ? 0 : c.kind === "sequence" ? lengthOf(sequence(p, c.sequence ?? "")) : c.kind === "media" ? (mediaOf(p, c)?.duration ?? 0) : 0;
+    if (!total) return p;
+    low = Math.max(low, -c.sourceIn);
+    high = Math.min(high, Math.max(0, total - consumed(c, c.duration) - c.sourceIn));
+  }
+  const dt = Math.round(clamp(by, low, high));
+  if (!dt) return p;
   return edit(p, seq, (s) => {
-    for (const x of partnersByLink(s, id)) findClip(s, x)!.clip.sourceIn = Math.round(to);
+    for (const c of all) findClip(s, c.id)!.clip.sourceIn = Math.max(0, c.sourceIn + dt);
   });
 }
 /** Moves a clip between its neighbors, which give and take the time. */
@@ -287,7 +303,7 @@ export function slide(p: Project, seq: string, id: string, by: Ticks): Project {
   const [left, right] = [a && end(a) === clip.start ? a : undefined, b && b.start === end(clip) ? b : undefined];
   const low = Math.max(left ? one - left.duration : (a ? end(a) : 0) - clip.start, right ? -sourceRoom(p, right, "start") : -Infinity);
   const high = Math.min(right ? right.duration - one : b ? b.start - end(clip) : Infinity, left ? sourceRoom(p, left, "end") : Infinity);
-  const dt = snapToFrame(p.settings.fps, clip.start + clamp(by, low, high)) - clip.start;
+  const dt = within(p, clip.start, by, low, high);
   if (!dt) return p;
   return edit(p, seq, (s) => {
     const get = (c: Clip) => findClip(s, c.id)!.clip;
@@ -425,6 +441,13 @@ export function update(p: Project, seq: string, ids: Iterable<string>, f: (c: Cl
     for (const t of s.tracks) if (!t.locked) for (const c of t.clips) if (want.has(c.id)) f(c, d);
   });
 }
+/** The longest length up to `d` that ends on a frame. At least one frame, and never more source than there is. */
+const lengthFrom = (p: Project, start: Ticks, d: number) => Math.max(snapDown(p, start + d + 2), frameToTicks(p.settings.fps, ticksToFrame(p.settings.fps, start) + 1)) - start;
+/** A clip of a single frame at a high speed can need more source than is left. It then starts a little earlier. */
+function keepInside(p: Project, c: Clip): void {
+  const total = c.kind === "sequence" ? lengthOf(sequence(p, c.sequence ?? "")) : isEndless(mediaOf(p, c)) ? 0 : (mediaOf(p, c)?.duration ?? 0);
+  if (total) c.sourceIn = clamp(c.sourceIn, 0, Math.max(0, total - consumed(c, c.duration)));
+}
 /** Changes the speed and the length with it, as far as the neighbors leave room. The rest ripples. */
 export function setSpeed(p: Project, seq: string, ids: Iterable<string>, speed: number, ripple = true): Project {
   const v = clamp(speed, 0.05, 20);
@@ -433,13 +456,14 @@ export function setSpeed(p: Project, seq: string, ids: Iterable<string>, speed: 
     const f = findClip(sequence(out, seq), id);
     if (!f || f.track.locked || f.clip.freeze || f.clip.speed === v || (f.clip.kind !== "media" && f.clip.kind !== "sequence")) continue;
     const old = f.clip;
-    const d = Math.max(frame(p.settings.fps), snapToFrame(p.settings.fps, old.start + (old.duration * old.speed) / v) - old.start);
+    const d = lengthFrom(p, old.start, (old.duration * old.speed) / v);
     const next = f.track.clips[f.index + 1];
     out = edit(out, seq, (s) => {
       const { clip, track } = findClip(s, id)!;
       const k = d / clip.duration;
       clip.speed = v;
       clip.duration = d;
+      keepInside(p, clip);
       for (const l of Object.values(clip.keyframes ?? {})) for (const x of l) x.t = Math.round(x.t * k);
       if (next && (ripple || end(clip) > next.start)) {
         const by = ripple && next.start === end(old) ? end(clip) - end(old) : Math.max(0, end(clip) - next.start);
@@ -455,13 +479,14 @@ export function setRamp(p: Project, seq: string, id: string, ramp: Clip["ramp"])
   if (!f || f.track.locked) return p;
   const used = consumed(f.clip, f.clip.duration);
   const mean = consumed({ ...f.clip, ramp, duration: SECOND }, SECOND) / SECOND;
-  const d = Math.max(frame(p.settings.fps), snapToFrame(p.settings.fps, used / Math.max(mean, 0.001)));
+  const d = lengthFrom(p, f.clip.start, used / Math.max(mean, 0.001));
   return edit(p, seq, (s) => {
     const { clip, track } = findClip(s, id)!;
     const old = end(clip);
     if (ramp?.length) clip.ramp = ramp;
     else delete clip.ramp;
     clip.duration = d;
+    keepInside(p, clip);
     const next = track.clips.filter((c) => c.start >= old);
     const by = end(clip) - old;
     if (next.length && (by > 0 ? next[0]!.start < end(clip) : next[0]!.start === old)) for (const c of next) c.start += by;

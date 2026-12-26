@@ -112,7 +112,7 @@ const drag = async (from, to) => {
 };
 const lane = async (i) => page.locator("[data-lane]").nth(i).boundingBox();
 const tile = (name) => page.locator("#library").locator("[data-tile]", { hasText: name }).first();
-const clip = (name) => page.locator("[data-clip]").filter({ hasText: name }).first();
+const clip = (name) => page.locator(`[data-clip][aria-label^="${name},"]`).first();
 const setSlider = async (label, value) => {
   const f = inspector.getByRole("textbox", { name: label, exact: true }).or(inspector.getByRole("spinbutton", { name: label, exact: true })).first();
   await f.fill(String(value));
@@ -229,6 +229,7 @@ const steps = {
     await page.getByRole("region", { name: "Keyframe editor" }).waitFor();
     await shot("keyframes");
     await press("Mod+4");
+    await page.getByRole("region", { name: "Keyframe editor" }).waitFor({ state: "detached" });
   },
   async sound() {
     await library("Sounds");

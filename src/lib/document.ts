@@ -95,7 +95,6 @@ export async function saveProject(as = false): Promise<boolean> {
   try {
     const done = await call<Project>("projectSave", { project: named, path });
     markSaved(named, done, path);
-    toast("Saved", "ok");
     return true;
   } catch (e) {
     report(e);
