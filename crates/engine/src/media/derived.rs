@@ -44,6 +44,7 @@ pub fn thumbnail(cache: &Path, m: &Media) -> Result<PathBuf> {
         if m.kind == MediaKind::Video && at > 0.05 {
             c.args(["-ss", &format!("{at:.3}")]);
         }
+        let hdr = super::hdr::filter(m, &mut c)?;
         ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(Path::new(&m.path)));
         c.args([
             "-map",
@@ -51,7 +52,7 @@ pub fn thumbnail(cache: &Path, m: &Media) -> Result<PathBuf> {
             "-frames:v",
             "1",
             "-vf",
-            "scale=320:320:force_original_aspect_ratio=decrease:force_divisible_by=2",
+            &format!("scale=320:320:force_original_aspect_ratio=decrease:force_divisible_by=2{hdr}"),
             "-update",
             "1",
             "-y",
@@ -84,6 +85,7 @@ pub fn strip(cache: &Path, m: &Media, cancel: &Cancel) -> Result<PathBuf> {
         if every > 2.0 {
             c.args(["-skip_frame", "nokey"]);
         }
+        let hdr = super::hdr::filter(m, &mut c)?;
         ffmpeg::guard(&mut c)
             .arg("-i")
             .arg(ffmpeg::url(Path::new(m.proxy.as_deref().filter(|p| Path::new(p).is_file()).unwrap_or(&m.path))));
@@ -93,7 +95,7 @@ pub fn strip(cache: &Path, m: &Media, cancel: &Cancel) -> Result<PathBuf> {
             "0:V:0",
             "-an",
             "-vf",
-            &format!("fps=1/{every:.6}:start_time=0:round=down,scale={w}:{STRIP_HEIGHT},tile={n}x1"),
+            &format!("fps=1/{every:.6}:start_time=0:round=down,scale={w}:{STRIP_HEIGHT}{hdr},tile={n}x1"),
             "-frames:v",
             "1",
             "-update",

@@ -278,6 +278,43 @@ fn templates(dir: &Path, seconds: f64) -> R<()> {
 }
 
 fn bench(out: Option<&str>) -> R<()> {
+    let mut rows: Vec<(String, f64, &str)> = vec![];
+    eprintln!("Library and templates …");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let all: Vec<PathBuf> = std::fs::read_dir(root.join("release/audio"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|f| f.path())
+        .filter(|f| probe::extension(f) == "bakupack")
+        .collect();
+    let packs = if all.is_empty() { vec![root.join("assets/audio/essentials.bakupack")] } else { all };
+    let home = Temp::new()?;
+    {
+        std::fs::create_dir_all(home.dir.path().join("data"))?;
+        let db = bakuedit_engine::db::Db::open(&home.dir.path().join("data/bakuedit.db"))?;
+        for p in packs.iter().filter(|p| p.is_file()) {
+            Library { db: &db, dir: home.dir.path().join("data/library") }.install(p, &Cancel::default(), &mut |_| {})?;
+        }
+    }
+    let t0 = Instant::now();
+    let e = home.engine()?;
+    rows.push(("Start the engine".into(), t0.elapsed().as_secs_f64() * 1000.0, "ms"));
+    let t0 = Instant::now();
+    if let Reply::Json(v) = e.handle(Request::LibraryList)? {
+        rows.push((
+            format!("List a library of {} sounds", v["assets"].as_array().map_or(0, Vec::len)),
+            t0.elapsed().as_secs_f64() * 1000.0,
+            "ms",
+        ));
+    }
+    let t0 = Instant::now();
+    e.handle(Request::Templates)?;
+    rows.push((format!("List {} templates", template::ALL.len()), t0.elapsed().as_secs_f64() * 1000.0, "ms"));
+    let t0 = Instant::now();
+    e.handle(Request::TemplateCover { id: template::ALL[0].id.clone() })?;
+    rows.push(("Draw the cover of a template".into(), t0.elapsed().as_secs_f64() * 1000.0, "ms"));
+
     let t = Temp::new()?;
     let make = |name: &str, args: &[&str]| -> R<Media> {
         let p = t.dir.path().join(name);
@@ -365,7 +402,6 @@ fn bench(out: Option<&str>) -> R<()> {
         )
     };
     let store = Arc::new(Store::new(t.dir.path().join("sound")));
-    let mut rows: Vec<(String, f64, &str)> = vec![];
     let mut export = |name: &str, p: &Project, hardware: bool| -> R<()> {
         eprintln!("{name} …");
         let s = export::Settings {
@@ -397,6 +433,9 @@ fn bench(out: Option<&str>) -> R<()> {
             r.pixels(p, "main", f(n), w, h, &Options::default())?;
         }
         rows.push((format!("{name}, forward"), t.elapsed().as_secs_f64() * 5.0, "ms per frame"));
+        // With an empty cache, so that every jump has to find and decode its frame
+        let mut r = Renderer::new(512 << 20, true)?;
+        r.pixels(p, "main", 0, w, h, &Options::default())?;
         let mut l: Vec<f64> = (0..20)
             .map(|k| {
                 let t = Instant::now();

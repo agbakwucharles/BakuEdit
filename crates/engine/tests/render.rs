@@ -368,3 +368,30 @@ fn soft_effects_reach_past_the_edge_of_a_shape() {
     });
     assert_eq!((px(&b, 300, 210, 120)[0], px(&b, 300, 210, 80)[0]), (255, 0));
 }
+
+#[test]
+fn hdr_recordings_look_normal() {
+    // White paper, as a phone records it in HLG, and the same light in PQ. Shown unchanged it would be 191 and 148.
+    for (name, transfer, signal) in [("hlg.mkv", "arib-std-b67", 767), ("pq.mkv", "smpte2084", 594)] {
+        let p = DIR.path().join(name);
+        let y = 64 + signal * 876 / 1023;
+        ff(&[
+            "-f",
+            "lavfi",
+            "-i",
+            &format!(
+                "color=black:s=64x64:r=30:d=1,format=yuv420p10le,geq=lum={y}:cb=512:cr=512,setparams=range=tv:color_primaries=bt2020:color_trc={transfer}:colorspace=bt2020nc"
+            ),
+            "-c:v",
+            "ffv1",
+            p.to_str().unwrap(),
+        ]);
+        let m = media(&p);
+        assert!(bakuedit_engine::media::hdr::is(&m), "{}", m.color);
+        let q = project(64, 64, rate(30, 1), &[&m], vec![track("v", TrackKind::Video, vec![clip("a", &m, 0, SEC)])]);
+        let b = renderer().pixels(&q, "main", SEC / 2, 64, 64, &O).unwrap();
+        assert!(near(px(&b, 64, 32, 32), [232, 232, 232, 255], 4), "{name}: {:?}", px(&b, 64, 32, 32));
+        let t = bakuedit_engine::media::derived::thumbnail(&DIR.path().join("hdr"), &m).unwrap();
+        assert!(near(px(&decode(t.to_str().unwrap(), 320, 320)[0], 320, 99, 99), [232, 232, 232, 255], 6));
+    }
+}

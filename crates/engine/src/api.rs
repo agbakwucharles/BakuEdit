@@ -412,6 +412,7 @@ impl Engine {
         crate::gpu::prefer(&s.gpu);
         let cache_dir = if s.cache_dir.is_empty() { cache.to_path_buf() } else { PathBuf::from(&s.cache_dir) };
         std::fs::create_dir_all(&cache_dir)?;
+        crate::media::hdr::keep_in(&cache_dir);
         let cores = std::thread::available_parallelism().map_or(4, |n| n.get());
         let jobs = Jobs::new(if s.workers > 0 { s.workers } else { (cores / 2).clamp(2, 6) });
         let store = Arc::new(Store::new(cache_dir.join("sound")));

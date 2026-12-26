@@ -209,13 +209,16 @@ impl Sources {
             c.args(["-ss", &format!("{s:.7}")]);
         }
         ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(path));
-        let matrix = if m.color.starts_with('/') || m.color.starts_with("unknown") {
+        let hdr = super::hdr::filter(m, &mut c)?;
+        let matrix = if !hdr.is_empty() {
+            ":in_color_matrix=bt2020"
+        } else if m.color.starts_with('/') || m.color.starts_with("unknown") {
             if m.height >= 720 { ":in_color_matrix=bt709" } else { ":in_color_matrix=bt601" }
         } else {
             ""
         };
-        let matrix = if m.video_codec == "png" || still { "" } else { matrix };
-        let scale = format!("scale={w}:{h}:flags=bicubic+accurate_rnd+full_chroma_int{matrix}");
+        let matrix = if m.video_codec == "png" || still && hdr.is_empty() { "" } else { matrix };
+        let scale = format!("scale={w}:{h}:flags=bicubic+accurate_rnd+full_chroma_int{matrix}{hdr}");
         let f = if still {
             format!("{scale},format=rgba")
         } else {

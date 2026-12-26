@@ -6,7 +6,8 @@ use bakuedit_engine::{
 };
 use std::{
     path::{Path, PathBuf},
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, Once, OnceLock},
+    time::Instant,
 };
 use tauri::{
     AppHandle, Emitter, Manager, RunEvent, State,
@@ -32,8 +33,13 @@ async fn engine(engine: State<'_, Arc<Engine>>, request: Request) -> Result<Resp
     }))
 }
 
+static START: OnceLock<Instant> = OnceLock::new();
+
+/// The window asks for this as soon as it can work, so the first call also tells how long the start took.
 #[tauri::command]
 fn opened_files(files: State<'_, Opened>) -> Vec<PathBuf> {
+    static READY: Once = Once::new();
+    READY.call_once(|| log::info!("ready after {} ms", START.get().map_or(0, |t| t.elapsed().as_millis())));
     std::mem::take(&mut *files.0.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
@@ -96,6 +102,7 @@ fn menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
 }
 
 pub fn run() {
+    START.get_or_init(Instant::now);
     let builder = tauri::Builder::default()
         // Two copies would write to the same data. The second one hands its files to the first and ends.
         .plugin(tauri_plugin_single_instance::init(|app, args, dir| {
