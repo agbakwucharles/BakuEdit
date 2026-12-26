@@ -111,6 +111,14 @@ impl Placement {
         let crop = [v("cropL", f.crop_l), v("cropT", f.crop_t), 1.0 - v("cropR", f.crop_r), 1.0 - v("cropB", f.crop_b)].map(|n| n.clamp(0.0, 1.0));
         Placement { matrix: m, opacity: (v("opacity", f.opacity) * pose.opacity).clamp(0.0, 1.0), crop, center: pivot }
     }
+    /// The layer got a margin on every side, as a share of its size. What was there stays in its place.
+    pub fn widen(&mut self, mx: f64, my: f64) {
+        let (kx, ky) = (1.0 + 2.0 * mx, 1.0 + 2.0 * my);
+        self.matrix = self.matrix.mul(&Mat::shift(-mx, -my)).then_scale(kx, ky);
+        // A cut edge stays where it is, and an uncut one lets the margin show.
+        let at = |v: f64, m: f64, k: f64| if v <= 0.0 { 0.0 } else if v >= 1.0 { 1.0 } else { (v + m) / k };
+        self.crop = [at(self.crop[0], mx, kx), at(self.crop[1], my, ky), at(self.crop[2], mx, kx), at(self.crop[3], my, ky)];
+    }
     pub fn anchor(&self, cw: f64, ch: f64) -> [f64; 2] {
         [self.center.0 / cw, self.center.1 / ch]
     }

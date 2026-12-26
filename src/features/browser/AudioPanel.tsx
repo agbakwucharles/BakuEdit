@@ -140,7 +140,7 @@ function Row({ a, about }: { a: Asset; about: () => void }) {
     { label: "License and details…", onSelect: about, separated: true },
   ];
   return (
-    <li className="group border-b px-2 py-1.5 hover:bg-raised/40" data-asset={a.id} onPointerDown={(e) => (a.path || a.remote) && startDrag(e, { kind: "asset", id: a.id }, a.name)} onDoubleClick={() => add({ kind: "asset", id: a.id })}>
+    <li className="group border-b px-2 py-1.5 hover:bg-raised/40" data-asset={a.id} onPointerDown={(e) => (a.path || a.remote) && startDrag(e, { kind: "asset", id: a.id }, a.name)} onDoubleClick={() => (hush(), add({ kind: "asset", id: a.id }))}>
       <div className="flex items-center gap-1.5">
         <PlayButton id={a.id} name={a.name} path={a.path} />
         <div className="min-w-0 flex-1">

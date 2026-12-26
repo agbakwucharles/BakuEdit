@@ -45,10 +45,9 @@ export const ClipView = memo(function ClipView({ clip: c, track, media, zoom, he
       aria-pressed={selected}
       tabIndex={first ? 0 : -1}
       data-clip={c.id}
-      data-keys
       onPointerDown={(e) => grab(e, c.id, "move")}
       onKeyDown={(e) => press(e, c.id)}
-      className={cn("group absolute top-px overflow-hidden rounded-[4px] border text-(--clip-text-color) outline-offset-0", selected ? "z-10 border-accent ring-1 ring-accent" : "border-black/40", c.disabled && "opacity-40", track.locked && "saturate-50")}
+      className={cn("group absolute top-px overflow-hidden rounded-[4px] border text-(--clip-text-color) focus-visible:outline-1 focus-visible:-outline-offset-4 focus-visible:outline-(--clip-text-color) focus-visible:outline-dashed", selected ? "z-10 border-accent ring-1 ring-accent" : "border-black/40", c.disabled && "opacity-40", track.locked && "saturate-50")}
       style={{ left: x, width: w, height: height - 2, background: color }}
     >
       {span > 0 && picture && <Pictures clip={c} media={media} zoom={zoom} from={a} w={span} h={height - 2 - (wavy ? wavy : 0)} />}

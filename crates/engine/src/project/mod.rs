@@ -113,6 +113,8 @@ impl Files<'_> {
             .into_iter()
             .flatten()
             .flatten()
+            // Not the unfinished file that is left when the computer stops during a write
+            .filter(|f| f.path().extension().is_some_and(|e| e == "json"))
             .filter_map(|f| {
                 let a: Autosave = serde_json::from_str(&std::fs::read_to_string(f.path()).ok()?).ok()?;
                 Some(Recovery { id: a.project["id"].as_str()?.into(), name: a.project["name"].as_str().unwrap_or("").into(), path: a.path, at: a.at })

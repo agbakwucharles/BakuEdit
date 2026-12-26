@@ -105,6 +105,9 @@ fn projects_save_reopen_recover_and_travel() {
     a.ask(json!({ "cmd": "projectAutosave", "project": p2, "path": path })).unwrap();
     let again = Engine::new(&a.dir.join("data"), &a.dir.join("cache"), vec![]).unwrap();
     let r = App { e: again, dir: a.dir.clone() };
+    // A write that was cut off leaves a file with another name. It must not be offered.
+    std::fs::write(a.dir.join("data/autosave/.bakuedit-cut"), json!({ "path": null, "at": i64::MAX, "project": p2 }).to_string()).unwrap();
+    assert_eq!(r.ask(json!({ "cmd": "projectRecoverable" })).unwrap().as_array().unwrap().len(), 1);
     assert_eq!(r.ask(json!({ "cmd": "projectRecoverable" })).unwrap()[0]["name"], "Unsaved");
     assert_eq!(r.ask(json!({ "cmd": "projectRecover", "id": p2.id })).unwrap()["project"]["name"], "Unsaved");
     r.ask(json!({ "cmd": "projectDiscard", "id": p2.id })).unwrap();

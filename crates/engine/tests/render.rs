@@ -271,3 +271,39 @@ fn unknown_effects_and_missing_files_are_reported() {
     assert!(g.pixels(&p, "main", 0, 64, 64, &O).is_err(), "an export must not hide a missing file");
     g.pixels(&p, "main", 0, 64, 64, &Options::default()).unwrap();
 }
+
+#[test]
+fn soft_effects_reach_past_the_edge_of_a_shape() {
+    let mut g = renderer();
+    let shape = Shape { kind: ShapeKind::Rectangle, w: 0.4, h: 0.4, fill: Some("#ff0000".into()), ..Shape::default() };
+    let mut draw = |effects: Vec<(&str, &[(&str, f64)])>, more: &dyn Fn(&mut Clip)| {
+        let mut c = Clip { kind: ClipKind::Shape, shape: Some(shape.clone()), color: None, ..solid("s", "#000000", 0, SEC) };
+        c.effects = effects.iter().enumerate().map(|(i, (k, v))| Effect { id: format!("e{i}"), kind: k.to_string(), enabled: true, params: v.iter().map(|(k, v)| (k.to_string(), *v)).collect() }).collect();
+        more(&mut c);
+        g.pixels(&project(300, 200, rate(30, 1), &[], vec![track("o", TrackKind::Overlay, vec![c])]), "main", 0, 300, 200, &O).unwrap()
+    };
+    // The shape covers 110 to 190 and 60 to 140.
+    let plain = draw(vec![], &|_| ());
+    assert_eq!((px(&plain, 300, 150, 100)[0], px(&plain, 300, 105, 100)[0]), (255, 0));
+    for e in [("gaussianBlur", &[("amount", 100.0)][..]), ("glow", &[("amount", 100.0), ("radius", 80.0)][..])] {
+        let b = draw(vec![e], &|_| ());
+        let row: Vec<i32> = (0..150).map(|x| px(&b, 300, x, 100)[0] as i32).collect();
+        assert!(row[104] > 20, "{}: nothing outside of the shape", e.0);
+        assert!(row[0..60].iter().all(|v| *v < 3), "{}: it does not end", e.0);
+        // It starts gently. A cut edge would jump from nothing to a strong color.
+        for x in 1..106 {
+            assert!(row[x - 1] > 10 || row[x] - row[x - 1] < 8, "{}: a step at {x}: {:?}", e.0, &row[60..112]);
+        }
+        // The same on every side
+        for (x, y) in [(195, 100), (150, 54), (150, 145)] {
+            assert!((px(&b, 300, x, y)[0] as i32 - row[104]).abs() < 6, "{}: {x},{y}", e.0);
+        }
+    }
+    // The margin moves neither the shape nor a cut edge.
+    let b = draw(vec![("gaussianBlur", &[("amount", 4.0)])], &|c| {
+        c.transform.x = 0.2;
+        c.transform.rotation = 90.0;
+        c.transform.crop_l = 0.5;
+    });
+    assert_eq!((px(&b, 300, 210, 120)[0], px(&b, 300, 210, 80)[0]), (255, 0));
+}

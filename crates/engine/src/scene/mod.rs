@@ -162,12 +162,26 @@ impl Renderer {
             Some(k) => self.cutout(c, clip, k, t)?,
             None => None,
         };
-        let mut tex = self.process(enc, c, clip, inner, layer.tex, unit, cut)?;
         let blur = pose.blur + value(clip, "blur", inner, 0.0).max(0.0);
+        let mut place = place::Placement::of(clip, inner, &pose, layer.w, layer.h, layer.shift, c.wh());
+        let mut source = layer.tex;
+        // A soft edge needs room outside of the letters or the shape.
+        if clip.masks.is_empty() && self.floating(c, clip) {
+            let room = (self.spread(c, clip, inner).max(blur * 1.5) * unit as f64).ceil().min(self.gpu.max_size as f64 / 4.0);
+            if room >= 1.0 {
+                let (w, h) = (source.w() as f64, source.h() as f64);
+                let (fw, fh) = (w + 2.0 * room, h + 2.0 * room);
+                if fw.max(fh) <= self.gpu.max_size as f64 {
+                    let none = self.fill(enc, [0.0; 4], fw as u32, fh as u32);
+                    source = self.place(enc, &none, &source, &Mat::shift(room, room).then_scale(w, h), 1.0, Blend::Normal, &Pose::default(), [0.0, 0.0, 1.0, 1.0]);
+                    place.widen(room / w, room / h);
+                }
+            }
+        }
+        let mut tex = self.process(enc, c, clip, inner, source, unit, cut)?;
         if blur > 0.05 {
             tex = self.blur(enc, &tex, blur as f32, unit);
         }
-        let place = place::Placement::of(clip, inner, &pose, layer.w, layer.h, layer.shift, c.wh());
         let mut canvas = canvas;
         if let Some(b) = &clip.backdrop {
             canvas = match b.kind {
@@ -188,6 +202,36 @@ impl Renderer {
             };
         }
         Ok(self.place(enc, &canvas, &tex, &place.matrix, place.opacity, clip.blend, &pose, place.crop))
+    }
+
+    /// Whether a clip stands free on the canvas, unlike a video that fills its frame
+    fn floating(&self, c: &Ctx, clip: &Clip) -> bool {
+        match clip.kind {
+            ClipKind::Text | ClipKind::Caption | ClipKind::Shape => true,
+            ClipKind::Media => clip.backdrop.is_none() && clip.media.as_deref().and_then(|m| c.p.media_by_id(m)).is_some_and(|m| m.has_alpha),
+            _ => false,
+        }
+    }
+
+    /// How far the effects of a clip reach outside of it, in thousandths of the canvas height. Zero when one of them
+    /// depends on the shape of the frame, because a margin would move it.
+    fn spread(&self, c: &Ctx, clip: &Clip, t: Ticks) -> f64 {
+        if c.o.plain {
+            return 0.0;
+        }
+        let mut sum = 0.0;
+        for e in clip.effects.iter().filter(|e| e.enabled) {
+            let Some(def) = EFFECTS.get(&e.kind) else { continue };
+            let v = |k: &str| def.params.iter().find(|p| p.key == k).map_or(0.0, |p| value(clip, &format!("fx.{}.{k}", e.id), t, e.params.get(k).copied().unwrap_or(p.default)));
+            sum += match def.shader.as_str() {
+                "blur" => v("amount") * 1.5,
+                "glow" | "bloom" => v("radius") * 1.5,
+                "motion" => v("amount") * 0.55,
+                "mirror" | "kaleido" | "vignette" | "lens" | "ripple" | "tilt" | "zoomblur" | "leaks" | "glitch" | "vhs" | "scratches" => return 0.0,
+                _ => 0.0,
+            };
+        }
+        sum
     }
 
     fn blur(&self, enc: &mut CommandEncoder, tex: &Tex, amount: f32, unit: f32) -> Tex {
