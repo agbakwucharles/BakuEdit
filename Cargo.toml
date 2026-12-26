@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/engine", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+repository = "https://github.com/agbakwucharles/BakuEdit"
+authors = ["TechWithBaku"]
+
+# Pixel and sample loops are unusable without optimization, so development builds optimize too.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+lto = "thin"
+strip = true

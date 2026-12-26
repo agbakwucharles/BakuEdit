@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+gen/
+*.log
+.DS_Store
+.env*
+/test-results/
+/release/
+*.part
