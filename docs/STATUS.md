@@ -60,6 +60,7 @@ Not as a finished product for everyone. As a preview for macOS on Apple Silicon:
 | Quitting from the Dock | Built | It does not ask about unsaved changes. Autosave offers them at the next start |
 | Settings | Verified in part | Every page was looked at |
 | Keyboard use, labels, contrast, larger text, less motion | Built | Not tested with a screen reader |
+| Window at the start | Watch this | In 1 of 18 test starts in the background, the picture of the window was black after 6 seconds. It could not be repeated, and the cause is not known |
 | Other languages | Open | The choice is disabled |
 | Cached rendering of complex parts | Open | Lower preview resolution and proxies help |
 | HDR export, 10-bit processing | Open | |
@@ -107,6 +108,7 @@ Measured with `bakuedit-cli bench` and `yarn bench`. Both make their own materia
 | Preview 540p, 8 stacked videos among 2000 clips | 6.7 ms per frame |
 | Edits in a project with 2000 clips | 1 to 4 ms |
 | Background removal, first picture | about 1 s |
+| Start of the app until it can be used | about 0.4 s |
 | Memory of the app after opening a small project | 130 MB, without the processes of the system for the window |
 
 ## Sound library
