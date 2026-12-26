@@ -323,6 +323,64 @@ fn library_downloads_resume_verify_and_remove() {
 }
 
 #[test]
+fn common_formats_can_be_imported_and_drawn() {
+    let a = app("formats");
+    std::fs::create_dir_all(a.dir.join("in")).unwrap();
+    let have = ffmpeg::capabilities().unwrap();
+    let src = ["-f", "lavfi", "-i", "color=c=0x3060c0:s=64x64:r=25:d=1"];
+    let snd = ["-f", "lavfi", "-i", "sine=f=440:d=1:r=48000"];
+    let mut seen = 0;
+    for (name, encoder) in [
+        ("v.mp4", "libx264"),
+        ("v.m4v", "libx264"),
+        ("v.mov", "libx264"),
+        ("v.mkv", "libx264"),
+        ("v.avi", "mpeg4"),
+        ("v.mpg", "mpeg2video"),
+        ("v.webm", "libvpx-vp9"),
+        ("v.gif", "gif"),
+        ("p.png", "png"),
+        ("p.jpg", "mjpeg"),
+        ("p.webp", "libwebp"),
+        ("p.bmp", "bmp"),
+        ("p.tiff", "tiff"),
+        ("a.mp3", "libmp3lame"),
+        ("a.wav", "pcm_s16le"),
+        ("a.aac", "aac"),
+        ("a.flac", "flac"),
+        ("a.ogg", "libopus"),
+        ("a.m4a", "aac"),
+    ] {
+        if !have.encoders.contains(encoder) {
+            println!("{name} skipped, this FFmpeg has no {encoder}");
+            continue;
+        }
+        let p = a.path(&format!("in/{name}"));
+        let mut args = if name.starts_with('a') { snd.to_vec() } else { src.to_vec() };
+        args.extend(["-c", encoder]);
+        if name.starts_with('p') {
+            args.extend(["-frames:v", "1", "-update", "1"]);
+        } else if name.starts_with('v') && name != "v.gif" {
+            args.extend(["-pix_fmt", "yuv420p"]);
+        }
+        ff(&[args, vec![p.as_str()]].concat());
+        let m: Media = serde_json::from_value(a.import(&p)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!((m.has_video, m.has_audio), (!name.starts_with('a'), name.starts_with('a')), "{name}");
+        if m.has_video {
+            let q = project(64, 64, rate(25, 1), &[&m], vec![track("v", TrackKind::Video, vec![clip("c", &m, 0, SEC / 2)])]);
+            let b = renderer().pixels(&q, "main", SEC / 5, 64, 64, &Options { strict: true, ..Default::default() }).unwrap();
+            // A GIF without a palette of its own has only 256 fixed colors.
+            let off = if name == "v.gif" { 24 } else { 10 };
+            assert!(near(px(&b, 64, 32, 32), [0x30, 0x60, 0xc0, 255], off), "{name}: {:?}", px(&b, 64, 32, 32));
+        } else {
+            assert!((m.duration - SEC).abs() < SEC / 8, "{name}: {}", m.duration);
+        }
+        seen += 1;
+    }
+    assert!(seen >= 14, "only {seen}");
+}
+
+#[test]
 fn presets_and_color_tables_travel_in_packs() {
     let a = app("presets");
     let body = json!({ "effects": [{ "id": "e", "kind": "gaussianBlur", "enabled": true, "params": { "amount": 5 } }], "grade": { "values": { "contrast": 0.2 }, "lutAmount": 1, "filterAmount": 1 } });

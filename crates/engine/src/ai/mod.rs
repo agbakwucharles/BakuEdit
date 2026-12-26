@@ -109,7 +109,7 @@ pub const MODELS: [Model; 6] = [
         license: "Apache-2.0",
         source: "U²-Net by Xuebin Qin and others, ONNX file from the rembg project",
         memory: 400,
-        note: "Finds the main subject. Fine hair is approximate.",
+        note: "Finds the main subject. Fine hair is approximate",
     },
 ];
 

@@ -49,7 +49,8 @@ A clip has a `kind`: `media`, `text`, `caption`, `shape`, `solid`, `adjustment` 
 - `keyframes`: a list per property, such as `x`, `scale`, `opacity`, `volume` or `effect.<id>.<parameter>`. `t` counts from the start of the clip, `e` is an easing name or four numbers of a cubic Bézier curve, valid until the next keyframe.
 - `animations`: `in`, `out` and `loop`, by the name of a preset. An animation that is not built in carries its own curves in `props`.
 - `transitionIn`: the transition from the clip that ends where this one starts, or from nothing. `transitionOut` ends into nothing.
-- `effects`, `grade`, `masks`, `chroma`, `cutout`, `blend`, `backdrop`, `text`, `shape`, `audio`.
+- `grade`: amounts in `values`, a filter, a color table in `lut`, and `curves` with points from 0 to 1 for `master`, `r`, `g` and `b`.
+- `effects`, `masks`, `chroma`, `cutout`, `blend`, `backdrop`, `text`, `shape`, `audio`.
 
 ## What is checked on opening
 

@@ -62,8 +62,8 @@ export function PacksPanel() {
   return (
     <>
       <div className="flex shrink-0 gap-1.5 border-b p-2">
-        <Button className="min-w-0 flex-1 px-1.5" onClick={() => attempt(async () => receive(await pickFiles("Install asset packs", [PACK], true)))}><FolderInput />Install a file</Button>
-        <Button className="min-w-0 flex-1 px-1.5" onClick={() => setBuild(true)}><PackagePlus />Build a pack</Button>
+        <Button className="max-w-60 min-w-0 flex-1 px-1.5" onClick={() => attempt(async () => receive(await pickFiles("Install asset packs", [PACK], true)))}><FolderInput />Install a file</Button>
+        <Button className="max-w-60 min-w-0 flex-1 px-1.5" onClick={() => setBuild(true)}><PackagePlus />Build a pack</Button>
         <IconButton label={url ? "Look for packs online" : "No online library is set"} disabled={!url} onClick={() => void fetchCatalog()}><RefreshCw /></IconButton>
       </div>
       <ul className="min-h-0 flex-1 overflow-y-auto">

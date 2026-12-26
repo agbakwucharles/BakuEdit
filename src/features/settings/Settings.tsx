@@ -110,7 +110,7 @@ function Playback({ info }: { info: Info | null }) {
   const put = (v: Partial<Values>) => void setSettings(v).then(() => configure());
   return (
     <>
-      <Row label="Resolution of the preview" hint="A lower one plays complex timelines more smoothly."><Select label="Resolution of the preview" className="w-full" value={String(s.previewHeight)} onChange={(v) => put({ previewHeight: Number(v) })} options={[...[270, 360, 540, 720, 1080].map((x) => ({ value: String(x), label: `${x}p` })), { value: "0", label: "Full" }]} /></Row>
+      <Row label="Resolution of the preview" hint="A lower one plays complex timelines more smoothly."><Select label="Resolution of the preview" className="w-full" value={String(s.previewHeight)} onChange={(v) => put({ previewHeight: Number(v) })} options={[...[360, 480, 540, 720, 1080].map((x) => ({ value: String(x), label: `${x}p` })), { value: "0", label: "Full" }]} /></Row>
       <Row label="Decode with the graphics hardware" hint="Only while playing. It can save power with H.265, but is not always faster. Turn it off if pictures look wrong."><Switch label="Hardware decoding" checked={s.previewHardware} onCheckedChange={(previewHardware) => put({ previewHardware })} /></Row>
       <Row label="Memory for decoded pictures" hint="More memory makes jumping back and forth faster."><Select label="Memory" className="w-full" value={String(s.memoryMb)} onChange={(v) => put({ memoryMb: Number(v) })} options={[{ value: "0", label: "Automatic (512 MB)" }, ...[256, 1024, 2048, 4096].map((x) => ({ value: String(x), label: `${x} MB` }))]} /></Row>
       <Row label="Background tasks at the same time" hint={info ? `This computer has ${info.cores} processor cores.` : undefined}><Select label="Background tasks" className="w-full" value={String(s.workers)} onChange={(v) => set({ workers: Number(v) })} options={[{ value: "0", label: "Automatic" }, ...[1, 2, 4, 6, 8, 12].map((x) => ({ value: String(x), label: String(x) }))]} /></Row>
@@ -192,7 +192,7 @@ function Models({ info, again }: { info: Info | null; again: () => void }) {
   );
   return (
     <>
-      <p className="mb-4 text-muted">These functions work without an account and without the internet. Nothing is downloaded before you press a button here. Steady shots, tracking, reframing, scene cuts, pauses and beats need no model.</p>
+      <p className="mb-4 text-muted">These functions work without an account and without the internet. Nothing is downloaded before you press a button here. Steady shots, tracking, scene cuts, pauses and beats need no model.</p>
       {group("captions", "Captions from speech", "Larger models make fewer mistakes and take longer.")}
       <div className="mb-5 rounded border px-3">
         <Row label="whisper.cpp" hint={info?.whisper ? `Found: ${info.whisper}` : info?.os === "macos" ? "Not found. Install it with Homebrew: brew install whisper-cpp" : "Not found. Install whisper.cpp and choose its program whisper-cli here."}>

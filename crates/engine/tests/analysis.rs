@@ -145,6 +145,13 @@ fn removes_a_background() {
     }
     let green = b.as_chunks::<4>().0.iter().filter(|p| p[1] > 240 && p[0] < 20).count() as f64 / (b.len() / 4) as f64;
     assert!((0.03..0.9).contains(&green), "{green}");
+
+    // The same model finds the subject for reframing. Its middle is the middle of what was kept.
+    let (m2, model) = (m.clone(), dir.join("u2netp.onnx"));
+    let v = job(move |h| Ok(serde_json::to_value(ai::segment::centers(&model, &m2, 0, m2.duration.max(1), h)?)?));
+    let kept: Vec<usize> = b.as_chunks::<4>().0.iter().enumerate().filter(|(_, p)| !(p[1] > 240 && p[0] < 20)).map(|(i, _)| i).collect();
+    let x = kept.iter().map(|i| i % m.width as usize).sum::<usize>() as f64 / kept.len() as f64 / m.width as f64;
+    assert!((v[0]["x"].as_f64().unwrap() - x).abs() < 0.08, "{v} and {x}");
 }
 
 /// Needs whisper.cpp: BAKUEDIT_TEST_WHISPER=<whisper-cli>, BAKUEDIT_TEST_MODELS=<folder with ggml-tiny.bin>, BAKUEDIT_TEST_SPEECH=<recording>

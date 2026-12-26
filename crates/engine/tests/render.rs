@@ -395,3 +395,43 @@ fn hdr_recordings_look_normal() {
         assert!(near(px(&decode(t.to_str().unwrap(), 320, 320)[0], 320, 99, 99), [232, 232, 232, 255], 6));
     }
 }
+
+#[test]
+fn corners_backdrops_curves_and_color_tables() {
+    let mut g = renderer();
+    let mut draw = |m: &[&Media], c: Clip| {
+        g.pixels(&project(200, 100, rate(30, 1), m, vec![track("v", TrackKind::Video, vec![c])]), "main", 0, 200, 100, &O).unwrap()
+    };
+    // The upper right corner moves in and down.
+    let mut c = solid("a", "#ff0000", 0, SEC);
+    c.transform.corners = Some([0.0, 0.0, -0.3, 0.2, 0.0, 0.0, 0.0, 0.0]);
+    let b = draw(&[], c);
+    assert_eq!(
+        [(20, 50), (100, 60), (180, 95), (190, 10), (100, 5), (180, 50)].map(|(x, y)| px(&b, 200, x, y)[0]),
+        [255, 255, 255, 0, 0, 0]
+    );
+
+    // A square picture on a wide canvas leaves room on both sides.
+    let m = picture("blue.png", 64, 64, "color=c=0x2040c0");
+    assert_eq!(px(&draw(&[&m], clip("p", &m, 0, SEC)), 200, 10, 50), [0, 0, 0, 255]);
+    let filled = Clip { backdrop: Some(Backdrop::default()), ..clip("p", &m, 0, SEC) };
+    assert!(near(px(&draw(&[&m], filled), 200, 10, 50), [0x20, 0x40, 0xc0, 255], 24));
+    let color = Backdrop { kind: BackdropKind::Color, color: "#00ff00".into(), ..Default::default() };
+    assert_eq!(px(&draw(&[&m], Clip { backdrop: Some(color), ..clip("p", &m, 0, SEC) }), 200, 10, 50), [0, 255, 0, 255]);
+
+    let graded = |g: Grade| Clip { grade: Some(g), ..solid("s", "#c08040", 0, SEC) };
+    let invert = Grade { curves: [("master".to_string(), vec![[0.0, 1.0], [1.0, 0.0]])].into(), ..Default::default() };
+    assert!(near(px(&draw(&[], graded(invert)), 200, 100, 50), [0x3f, 0x7f, 0xbf, 255], 3));
+    let red = Grade { curves: [("r".to_string(), vec![[0.0, 0.0], [1.0, 0.0]])].into(), ..Default::default() };
+    assert!(near(px(&draw(&[], graded(red)), 200, 100, 50), [0, 0x80, 0x40, 255], 3));
+
+    // A table that swaps red and blue
+    let f = DIR.path().join("swap.cube");
+    let mut t = String::from("LUT_3D_SIZE 2\n");
+    for i in 0..8 {
+        t += &format!("{} {} {}\n", i >> 2 & 1, i >> 1 & 1, i & 1);
+    }
+    std::fs::write(&f, t).unwrap();
+    let lut = Grade { lut: Some(f.to_string_lossy().into()), ..Default::default() };
+    assert!(near(px(&draw(&[], graded(lut)), 200, 100, 50), [0x40, 0x80, 0xc0, 255], 3));
+}
