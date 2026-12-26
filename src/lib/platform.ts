@@ -1,8 +1,10 @@
 /** File dialogs, files dropped from other programs, and links. Everything here is started by the user. */
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open, save } from "@tauri-apps/plugin-dialog";
-import { openPath, openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
+import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
 import { desktop } from "@/lib/engine";
 import { extension, isMac } from "@/lib/utils";
 
@@ -35,7 +37,7 @@ export async function pickSave(title: string, name: string, filter: Filter): Pro
   return filter.extensions.includes(extension(p)) ? p : `${p}.${filter.extensions[0]}`;
 }
 export const reveal = async (path: string) => (desktop ? revealItemInDir(path) : undefined);
-export const launch = async (path: string) => (desktop ? openPath(path) : undefined);
+export const launch = async (path: string) => (desktop ? invoke("open_media", { path }) : undefined);
 export const browse = async (url: string) => (desktop ? openUrl(url) : void window.open(url, "_blank", "noopener"));
 
 /** Files from the desktop, with the position in the page */
@@ -49,6 +51,14 @@ export function onFiles(over: (x: number, y: number) => void, drop: (paths: stri
     if (p.type === "drop") drop(p.paths, x, y);
     else over(x, y);
   });
+  return () => void off.then((f) => f());
+}
+/** Files that were opened with BakuEdit from outside, also those from before the window was there */
+export function onOpened(open: (paths: string[]) => void): () => void {
+  if (!desktop) return () => undefined;
+  const take = () => invoke<string[]>("opened_files").then((f) => f.length && open(f));
+  const off = listen("opened-files", () => void take());
+  void off.then(take);
   return () => void off.then((f) => f());
 }
 /** `ask` returns false to keep the window open. */

@@ -17,7 +17,8 @@ fn main() {
     let dir = PathBuf::from(a.next().expect("a folder for the data"));
     let port: u16 = a.next().map_or(1451, |p| p.parse().expect("a port"));
     let packs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/audio/essentials.bakupack");
-    let e = Engine::new(&dir.join("data"), &dir.join("cache"), if packs.is_file() { vec![packs] } else { vec![] }).expect("start the engine");
+    let e =
+        Engine::new(&dir.join("data"), &dir.join("cache"), if packs.is_file() { vec![packs] } else { vec![] }).expect("start the engine");
     let l = TcpListener::bind(("127.0.0.1", port)).expect("listen");
     println!("bridge ready on {port}");
     for s in l.incoming().flatten() {
@@ -42,7 +43,9 @@ fn serve(e: &Arc<Engine>, mut s: TcpStream) -> std::io::Result<()> {
             buf.extend(&b[..n]);
         };
         let text = String::from_utf8_lossy(&buf[..head]).into_owned();
-        let find = |k: &str| text.lines().find_map(|l| l.split_once(':').filter(|(n, _)| n.eq_ignore_ascii_case(k)).map(|(_, v)| v.trim().to_string()));
+        let find = |k: &str| {
+            text.lines().find_map(|l| l.split_once(':').filter(|(n, _)| n.eq_ignore_ascii_case(k)).map(|(_, v)| v.trim().to_string()))
+        };
         let len: usize = find("content-length").and_then(|v| v.parse().ok()).unwrap_or(0);
         while buf.len() < head + 4 + len {
             let n = s.read(&mut b)?;
@@ -64,7 +67,9 @@ fn serve(e: &Arc<Engine>, mut s: TcpStream) -> std::io::Result<()> {
         } else if !text.starts_with("POST") || origin.is_none() || find("x-bakuedit").is_none() {
             send("403 Forbidden", "text/plain", b"only for the development server")?;
         } else {
-            let r = serde_json::from_slice::<Request>(&body).map_err(|x| serde_json::json!({ "kind": "invalid", "message": x.to_string() })).and_then(|r| e.handle(r).map_err(|x| serde_json::to_value(x).expect("error")));
+            let r = serde_json::from_slice::<Request>(&body)
+                .map_err(|x| serde_json::json!({ "kind": "invalid", "message": x.to_string() }))
+                .and_then(|r| e.handle(r).map_err(|x| serde_json::to_value(x).expect("error")));
             match r {
                 Ok(Reply::Json(v)) => send("200 OK", "application/json", v.to_string().as_bytes())?,
                 Ok(Reply::Bytes(b)) => send("200 OK", "application/octet-stream", &b)?,

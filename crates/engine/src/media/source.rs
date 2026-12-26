@@ -209,10 +209,18 @@ impl Sources {
             c.args(["-ss", &format!("{s:.7}")]);
         }
         ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(path));
-        let matrix = if m.color.starts_with('/') || m.color.starts_with("unknown") { if m.height >= 720 { ":in_color_matrix=bt709" } else { ":in_color_matrix=bt601" } } else { "" };
+        let matrix = if m.color.starts_with('/') || m.color.starts_with("unknown") {
+            if m.height >= 720 { ":in_color_matrix=bt709" } else { ":in_color_matrix=bt601" }
+        } else {
+            ""
+        };
         let matrix = if m.video_codec == "png" || still { "" } else { matrix };
         let scale = format!("scale={w}:{h}:flags=bicubic+accurate_rnd+full_chroma_int{matrix}");
-        let f = if still { format!("{scale},format=rgba") } else { format!("fps={}/{}:start_time=0,{scale},format=rgba", m.fps.num, m.fps.den) };
+        let f = if still {
+            format!("{scale},format=rgba")
+        } else {
+            format!("fps={}/{}:start_time=0,{scale},format=rgba", m.fps.num, m.fps.den)
+        };
         c.args(["-map", "0:V:0", "-an", "-sn", "-dn", "-vf", &f]);
         if still {
             c.args(["-frames:v", "1"]);

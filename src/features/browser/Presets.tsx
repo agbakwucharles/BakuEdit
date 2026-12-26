@@ -117,9 +117,9 @@ export function UserPresets() {
           <li key={p.id} className="flex items-center gap-2 rounded px-2 py-1 hover:bg-raised">
             <button type="button" className="min-w-0 flex-1 text-left" onClick={() => add({ kind: "preset", id: p.id })} title="Use on the selected clips">
               <span className="block truncate">{p.name}</span>
-              <span className="text-xs text-faint">{KINDS[p.kind]}</span>
+              <span className="text-xs text-faint">{KINDS[p.kind]}{p.pack && ` · from the pack ${p.pack}`}</span>
             </button>
-            <IconButton label={`Delete ${p.name}`} onClick={() => attempt(() => removePreset(p.id))}><Trash2 /></IconButton>
+            {!p.pack && <IconButton label={`Delete ${p.name}`} onClick={() => attempt(() => removePreset(p.id))}><Trash2 /></IconButton>}
           </li>
         ))}
       </ul>

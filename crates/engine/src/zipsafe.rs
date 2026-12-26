@@ -32,9 +32,18 @@ pub fn safe_name(n: &str) -> Result<PathBuf> {
         || n.chars().any(char::is_control)
         || n.trim_end_matches('/').split('/').any(|p| {
             let stem = p.split('.').next().unwrap_or("").to_ascii_uppercase();
-            p.is_empty() || p == "." || p == ".." || p.ends_with(['.', ' ']) || matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL") || (stem.len() == 4 && (stem.starts_with("COM") || stem.starts_with("LPT")) && stem.as_bytes()[3].is_ascii_digit())
+            p.is_empty()
+                || p == "."
+                || p == ".."
+                || p.ends_with(['.', ' '])
+                || matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+                || (stem.len() == 4 && (stem.starts_with("COM") || stem.starts_with("LPT")) && stem.as_bytes()[3].is_ascii_digit())
         });
-    if bad { invalid(format!("The archive contains the unsafe name “{}”.", n.chars().take(80).collect::<String>())) } else { Ok(n.split('/').collect()) }
+    if bad {
+        invalid(format!("The archive contains the unsafe name “{}”.", n.chars().take(80).collect::<String>()))
+    } else {
+        Ok(n.split('/').collect())
+    }
 }
 
 pub struct Archive {
@@ -69,7 +78,10 @@ impl Archive {
                 return invalid(format!("The archive contains “{}”, a kind of file that does not belong in it.", name));
             }
             total = total.saturating_add(f.size());
-            if f.size() > limits.file || total > limits.total || f.size() > f.compressed_size().saturating_mul(limits.ratio).saturating_add(1 << 20) {
+            if f.size() > limits.file
+                || total > limits.total
+                || f.size() > f.compressed_size().saturating_mul(limits.ratio).saturating_add(1 << 20)
+            {
                 return invalid("The content of the archive is suspiciously large.");
             }
         }
@@ -167,7 +179,19 @@ mod tests {
 
     #[test]
     fn unsafe_names_are_refused() {
-        for n in ["../evil.json", "/etc/x.json", "a/../../b.json", "C:x.json", "a\\b.json", "a//b.json", "con.json", "x\u{0}.json", "a/./b.json", "trail. /x.json", ""] {
+        for n in [
+            "../evil.json",
+            "/etc/x.json",
+            "a/../../b.json",
+            "C:x.json",
+            "a\\b.json",
+            "a//b.json",
+            "con.json",
+            "x\u{0}.json",
+            "a/./b.json",
+            "trail. /x.json",
+            "",
+        ] {
             assert!(safe_name(n).is_err(), "{n:?}");
         }
         assert!(safe_name("audio/rain-01.ogg").is_ok());

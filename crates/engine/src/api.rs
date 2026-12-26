@@ -76,107 +76,302 @@ pub enum Request {
     Capabilities,
     Devices,
     SettingsGet,
-    SettingsSet { value: Value },
-    StateGet { key: String },
-    StateSet { key: String, value: Value },
+    SettingsSet {
+        value: Value,
+    },
+    StateGet {
+        key: String,
+    },
+    StateSet {
+        key: String,
+        value: Value,
+    },
     Fonts,
-    FontAdd { path: String },
+    FontAdd {
+        path: String,
+    },
 
-    Import { paths: Vec<String> },
-    Thumb { media: Media },
-    Strip { media: Media },
-    StripPlan { media: Media },
-    Wave { media: Media },
+    Import {
+        paths: Vec<String>,
+    },
+    Thumb {
+        media: Media,
+    },
+    Strip {
+        media: Media,
+    },
+    StripPlan {
+        media: Media,
+    },
+    Wave {
+        media: Media,
+    },
 
-    Load { project: Project, sequence: String },
-    Configure { config: player::Config },
-    Play { from: Ticks, rate: f64, looped: bool, range: Option<(Ticks, Ticks)> },
+    Load {
+        project: Project,
+        sequence: String,
+    },
+    Configure {
+        config: player::Config,
+    },
+    Play {
+        from: Ticks,
+        rate: f64,
+        looped: bool,
+        range: Option<(Ticks, Ticks)>,
+    },
     Pause,
-    Seek { time: Ticks },
+    Seek {
+        time: Ticks,
+    },
     Status,
-    Picture { after: u64 },
-    Boxes { time: Ticks },
-    Sheet { project: Project, sequence: String, times: Vec<Ticks>, width: u32, height: u32 },
-    Still { project: Project, sequence: String, time: Ticks, path: String },
+    Picture {
+        after: u64,
+    },
+    Boxes {
+        time: Ticks,
+    },
+    Sheet {
+        project: Project,
+        sequence: String,
+        times: Vec<Ticks>,
+        width: u32,
+        height: u32,
+    },
+    Still {
+        project: Project,
+        sequence: String,
+        time: Ticks,
+        path: String,
+    },
 
     Jobs,
-    JobCancel { id: u64 },
-    JobClear { id: Option<u64> },
+    JobCancel {
+        id: u64,
+    },
+    JobClear {
+        id: Option<u64>,
+    },
 
-    Export { project: Project, sequence: String, settings: export::Settings },
+    Export {
+        project: Project,
+        sequence: String,
+        settings: export::Settings,
+    },
     Exports,
-    Proxy { media: Media, height: u32 },
-    Beats { media: Media },
-    Silence { media: Media, threshold: f64, min: f64 },
-    Scenes { media: Media, threshold: f64 },
-    Loudness { media: Media, from: Ticks, to: Ticks },
-    Transcribe { media: Media, from: Ticks, to: Ticks, options: transcribe::Request },
-    Cutout { media: Media, from: Ticks, to: Ticks },
-    Track { media: Media, region: track::Region, from: Ticks, to: Ticks },
-    Reframe { media: Media, from: Ticks, to: Ticks },
-    Stabilize { media: Media, strength: f64 },
+    Proxy {
+        media: Media,
+        height: u32,
+    },
+    Beats {
+        media: Media,
+    },
+    Silence {
+        media: Media,
+        threshold: f64,
+        min: f64,
+    },
+    Scenes {
+        media: Media,
+        threshold: f64,
+    },
+    Loudness {
+        media: Media,
+        from: Ticks,
+        to: Ticks,
+    },
+    Transcribe {
+        media: Media,
+        from: Ticks,
+        to: Ticks,
+        options: transcribe::Request,
+    },
+    Cutout {
+        media: Media,
+        from: Ticks,
+        to: Ticks,
+    },
+    Track {
+        media: Media,
+        region: track::Region,
+        from: Ticks,
+        to: Ticks,
+    },
+    Reframe {
+        media: Media,
+        from: Ticks,
+        to: Ticks,
+    },
+    Stabilize {
+        media: Media,
+        strength: f64,
+    },
     Models,
-    ModelInstall { id: String },
-    ModelImport { id: String, path: String },
-    ModelRemove { id: String },
+    ModelInstall {
+        id: String,
+    },
+    ModelImport {
+        id: String,
+        path: String,
+    },
+    ModelRemove {
+        id: String,
+    },
 
-    CaptionsRead { path: String },
-    CaptionsWrite { path: String, cues: Vec<Cue> },
+    CaptionsRead {
+        path: String,
+    },
+    CaptionsWrite {
+        path: String,
+        cues: Vec<Cue>,
+    },
 
-    ProjectSave { project: Project, path: String },
-    ProjectOpen { path: String },
-    ProjectAutosave { project: Project, path: Option<String> },
-    ProjectDiscard { id: String },
+    ProjectSave {
+        project: Project,
+        path: String,
+    },
+    ProjectOpen {
+        path: String,
+    },
+    ProjectAutosave {
+        project: Project,
+        path: Option<String>,
+    },
+    ProjectDiscard {
+        id: String,
+    },
     ProjectRecoverable,
-    ProjectRecover { id: String },
+    ProjectRecover {
+        id: String,
+    },
     ProjectRecent,
-    ProjectForget { path: String },
-    ProjectBackups { id: String },
-    ProjectRelink { media: Vec<Media>, folder: String },
-    ProjectArchive { project: Project, path: String },
-    ProjectUnarchive { path: String, folder: String },
-    ProjectCredits { project: Project },
+    ProjectForget {
+        path: String,
+    },
+    ProjectBackups {
+        id: String,
+    },
+    ProjectRelink {
+        media: Vec<Media>,
+        folder: String,
+    },
+    ProjectArchive {
+        project: Project,
+        path: String,
+    },
+    ProjectUnarchive {
+        path: String,
+        folder: String,
+    },
+    ProjectCredits {
+        project: Project,
+    },
     /// Writes the credits into a text file
-    ProjectCreditsSave { project: Project, path: String },
-    ProjectCover { path: String },
+    ProjectCreditsSave {
+        project: Project,
+        path: String,
+    },
+    ProjectCover {
+        path: String,
+    },
 
     LibraryList,
-    LibraryFetch { url: String },
-    LibraryPreview { id: String },
-    LibraryDownload { id: String },
-    PackDownload { id: String },
-    PackInspect { path: String },
-    PackInstall { path: String },
-    PackBuild { pack: Pack, files: Vec<String>, path: String },
-    LibraryRemove { pack: Option<String>, asset: Option<String>, force: bool },
-    LibraryMedia { id: String },
-    Sticker { id: String },
+    LibraryFetch {
+        url: String,
+    },
+    LibraryPreview {
+        id: String,
+    },
+    LibraryDownload {
+        id: String,
+    },
+    PackDownload {
+        id: String,
+    },
+    PackInspect {
+        path: String,
+    },
+    PackInstall {
+        path: String,
+    },
+    PackBuild {
+        pack: Pack,
+        files: Vec<String>,
+        path: String,
+    },
+    LibraryRemove {
+        pack: Option<String>,
+        asset: Option<String>,
+        force: bool,
+    },
+    LibraryMedia {
+        id: String,
+    },
+    Sticker {
+        id: String,
+    },
     Favorites,
-    Favorite { kind: String, id: String, on: bool },
-    Used { kind: String },
-    Audition { path: String, from: f64 },
+    Favorite {
+        kind: String,
+        id: String,
+        on: bool,
+    },
+    Used {
+        kind: String,
+    },
+    Audition {
+        path: String,
+        from: f64,
+    },
     AuditionStop,
     AuditionStatus,
 
     Templates,
-    TemplateGet { id: String },
-    TemplateInstall { path: String },
-    TemplateRemove { id: String },
-    TemplateExport { template: Box<Template>, path: String },
-    TemplateSave { template: Box<Template> },
-    TemplateCover { id: String },
+    TemplateGet {
+        id: String,
+    },
+    TemplateInstall {
+        path: String,
+    },
+    TemplateRemove {
+        id: String,
+    },
+    TemplateExport {
+        template: Box<Template>,
+        path: String,
+    },
+    TemplateSave {
+        template: Box<Template>,
+    },
+    TemplateCover {
+        id: String,
+    },
 
     Presets,
-    PresetSave { id: String, kind: String, name: String, body: Value },
-    PresetRemove { id: String },
+    PresetSave {
+        id: String,
+        kind: String,
+        name: String,
+        body: Value,
+    },
+    PresetRemove {
+        id: String,
+    },
 
     RecordSources,
-    RecordStart { kind: String, source: String, fps: u32, microphone: Option<String> },
+    RecordStart {
+        kind: String,
+        source: String,
+        fps: u32,
+        microphone: Option<String>,
+    },
     RecordState,
     RecordStop,
 
     Storage,
-    StorageClear { what: String },
+    StorageClear {
+        what: String,
+    },
 }
 
 struct Audition {
@@ -287,7 +482,12 @@ impl Engine {
         }
     }
 
-    fn job(self: &Arc<Self>, kind: &str, title: String, f: impl FnOnce(&Arc<Engine>, &Handle) -> Result<Value> + Send + 'static) -> Result<Reply> {
+    fn job(
+        self: &Arc<Self>,
+        kind: &str,
+        title: String,
+        f: impl FnOnce(&Arc<Engine>, &Handle) -> Result<Value> + Send + 'static,
+    ) -> Result<Reply> {
         let me = self.clone();
         to(self.jobs.start(kind, title, move |h| f(&me, h)))
     }
@@ -388,7 +588,11 @@ impl Engine {
                     for _ in 0..files.len().min(4) {
                         s.spawn(|| {
                             while let Some((i, f)) = Some(next.fetch_add(1, Ordering::Relaxed)).and_then(|i| files.get(i).map(|f| (i, f))) {
-                                let r = if probe::supported(f) { probe::probe(f) } else { invalid(format!("Files of the type “{}” are not supported.", probe::extension(f))) };
+                                let r = if probe::supported(f) {
+                                    probe::probe(f)
+                                } else {
+                                    invalid(format!("Files of the type “{}” are not supported.", probe::extension(f)))
+                                };
                                 out.lock()[i] = Some(match r {
                                     Ok(m) => json!({ "path": f, "media": m }),
                                     Err(e) => json!({ "path": f, "error": e.to_string() }),
@@ -405,7 +609,9 @@ impl Engine {
                 to(json!({ "count": count, "every": every }))
             }
             R::Strip { media } => Ok(Reply::Bytes(std::fs::read(derived::strip(&self.cache(), &media, &Cancel::default())?)?)),
-            R::Wave { media } => Ok(Reply::Bytes(std::fs::read(derived::waveform(&self.cache(), &self.store, &media, &Cancel::default(), &mut |_| {})?)?)),
+            R::Wave { media } => {
+                Ok(Reply::Bytes(std::fs::read(derived::waveform(&self.cache(), &self.store, &media, &Cancel::default(), &mut |_| {})?)?))
+            }
 
             R::Load { project, sequence } => {
                 project.validate()?;
@@ -443,7 +649,9 @@ impl Engine {
                 Ok(Reply::Bytes(b))
             }
             R::Boxes { time } => to(self.player.boxes(time)?),
-            R::Sheet { project, sequence, times, width, height } => Ok(Reply::Bytes(self.sheet(&project, &sequence, &times, width, height, &Options::default())?)),
+            R::Sheet { project, sequence, times, width, height } => {
+                Ok(Reply::Bytes(self.sheet(&project, &sequence, &times, width, height, &Options::default())?))
+            }
             R::Still { project, sequence, time, path } => {
                 let (w, h) = (project.settings.width, project.settings.height);
                 std::fs::write(path, self.sheet(&project, &sequence, &[time], w, h, &Options { strict: true, ..Default::default() })?)?;
@@ -462,39 +670,63 @@ impl Engine {
 
             R::Export { project, sequence, settings } => {
                 project.validate()?;
-                let title = format!("Exporting {}", Path::new(&settings.path).file_name().and_then(|n| n.to_str()).unwrap_or(&project.name));
+                let title =
+                    format!("Exporting {}", Path::new(&settings.path).file_name().and_then(|n| n.to_str()).unwrap_or(&project.name));
                 self.job("export", title, move |e, h| {
                     let r = export::run(&project, &sequence, &settings, &e.store, e.memory(), h)?;
                     let v = serde_json::to_value(&r)?;
-                    e.db.exec("INSERT INTO exports (project, path, at, info) VALUES (?1, ?2, ?3, ?4)", params![project.name, r.path, now(), v.to_string()])?;
+                    e.db.exec(
+                        "INSERT INTO exports (project, path, at, info) VALUES (?1, ?2, ?3, ?4)",
+                        params![project.name, r.path, now(), v.to_string()],
+                    )?;
                     Ok(v)
                 })
             }
             R::Exports => {
-                let r = self.db.rows("SELECT project, path, at, info FROM exports ORDER BY at DESC LIMIT 100", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, i64>(2)?, r.get::<_, String>(3)?)))?;
+                let r = self.db.rows("SELECT project, path, at, info FROM exports ORDER BY at DESC LIMIT 100", [], |r| {
+                    Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, i64>(2)?, r.get::<_, String>(3)?))
+                })?;
                 to(r.into_iter().map(|(project, path, at, info)| json!({ "project": project, "exists": Path::new(&path).exists(), "path": path, "at": at, "info": serde_json::from_str::<Value>(&info).unwrap_or_default() })).collect::<Vec<_>>())
             }
-            R::Proxy { media, height } => self.job("proxy", format!("Proxy of {}", media.name), move |e, h| to_value(derived::proxy(&e.cache(), &media, height, &h.cancel, |x| h.progress(x, "Writing a small copy"))?)),
-            R::Beats { media } => self.job("beats", format!("Finding beats in {}", media.name), move |e, h| to_value(analyze::beats(&*e.sound(&media, h)?, &h.cancel)?)),
-            R::Silence { media, threshold, min } => self.job("silence", format!("Finding silence in {}", media.name), move |e, h| to_value(analyze::silence(&*e.sound(&media, h)?, threshold.clamp(-90.0, -5.0), min.max(0.05), &h.cancel)?)),
+            R::Proxy { media, height } => self.job("proxy", format!("Proxy of {}", media.name), move |e, h| {
+                to_value(derived::proxy(&e.cache(), &media, height, &h.cancel, |x| h.progress(x, "Writing a small copy"))?)
+            }),
+            R::Beats { media } => self.job("beats", format!("Finding beats in {}", media.name), move |e, h| {
+                to_value(analyze::beats(&*e.sound(&media, h)?, &h.cancel)?)
+            }),
+            R::Silence { media, threshold, min } => self.job("silence", format!("Finding silence in {}", media.name), move |e, h| {
+                to_value(analyze::silence(&*e.sound(&media, h)?, threshold.clamp(-90.0, -5.0), min.max(0.05), &h.cancel)?)
+            }),
             R::Scenes { media, threshold } => self.job("scenes", format!("Finding cuts in {}", media.name), move |_, h| {
                 let total = seconds(media.duration);
-                to_value(analyze::scenes(Path::new(&media.path), threshold.clamp(0.02, 1.0), &h.cancel, |x| h.progress(x / total, "Comparing pictures"))?)
+                to_value(analyze::scenes(Path::new(&media.path), threshold.clamp(0.02, 1.0), &h.cancel, |x| {
+                    h.progress(x / total, "Comparing pictures")
+                })?)
             }),
-            R::Loudness { media, from, to } => self.job("loudness", format!("Measuring {}", media.name), move |_, h| to_value(analyze::loudness(Path::new(&media.path), seconds(from), seconds(to - from), &h.cancel)?)),
+            R::Loudness { media, from, to } => self.job("loudness", format!("Measuring {}", media.name), move |_, h| {
+                to_value(analyze::loudness(Path::new(&media.path), seconds(from), seconds(to - from), &h.cancel)?)
+            }),
             R::Transcribe { media, from, to, options } => {
                 let program = transcribe::engine(Some(Path::new(&self.settings.lock().whisper_path))).ok_or_else(|| Error::Unavailable("whisper.cpp is not installed. Install it (for example with “brew install whisper-cpp”), or choose the whisper-cli program in the settings.".into()))?;
                 let model = ai::need(&self.models(), &options.model)?;
-                self.job("captions", format!("Captions for {}", media.name), move |_, h| to_value(transcribe::transcribe(&program, &model, &media, from, to, &options, h)?))
+                self.job("captions", format!("Captions for {}", media.name), move |_, h| {
+                    to_value(transcribe::transcribe(&program, &model, &media, from, to, &options, h)?)
+                })
             }
             R::Cutout { media, from, to } => {
                 let model = ai::need(&self.models(), "u2netp")?;
-                self.job("cutout", format!("Removing the background of {}", media.name), move |e, h| to_value(segment::cutout(&e.cache(), &model, &media, from, to, h)?))
+                self.job("cutout", format!("Removing the background of {}", media.name), move |e, h| {
+                    to_value(segment::cutout(&e.cache(), &model, &media, from, to, h)?)
+                })
             }
-            R::Track { media, region, from, to } => self.job("track", format!("Tracking in {}", media.name), move |_, h| to_value(track::track(&media, region, from, to, h)?)),
+            R::Track { media, region, from, to } => {
+                self.job("track", format!("Tracking in {}", media.name), move |_, h| to_value(track::track(&media, region, from, to, h)?))
+            }
             R::Reframe { media, from, to } => {
                 let model = ai::need(&self.models(), "u2netp")?;
-                self.job("reframe", format!("Reframing {}", media.name), move |_, h| to_value(segment::centers(&model, &media, from, to, h)?))
+                self.job("reframe", format!("Reframing {}", media.name), move |_, h| {
+                    to_value(segment::centers(&model, &media, from, to, h)?)
+                })
             }
             R::Stabilize { media, strength } => self.job("stabilize", format!("Stabilizing {}", media.name), move |e, h| {
                 // Not in the cache, because the project refers to the result.
@@ -503,13 +735,18 @@ impl Engine {
             }),
             R::Models => {
                 let d = self.models();
-                to(ai::MODELS.iter().map(|m| Ok(json!({ "model": m, "installed": ai::path(&d, m).is_file() }))).collect::<Result<Vec<_>>>()?)
+                to(ai::MODELS
+                    .iter()
+                    .map(|m| Ok(json!({ "model": m, "installed": ai::path(&d, m).is_file() })))
+                    .collect::<Result<Vec<_>>>()?)
             }
             R::ModelInstall { id } => {
                 let m = ai::model(&id)?;
                 self.job("model", format!("Downloading {}", m.name), move |e, h| to_value(ai::install(&e.models(), &id, h)?))
             }
-            R::ModelImport { id, path } => self.job("model", "Checking the model".into(), move |e, h| to_value(ai::import(&e.models(), &id, Path::new(&path), h)?)),
+            R::ModelImport { id, path } => {
+                self.job("model", "Checking the model".into(), move |e, h| to_value(ai::import(&e.models(), &id, Path::new(&path), h)?))
+            }
             R::ModelRemove { id } => {
                 let p = ai::path(&self.models(), ai::model(&id)?);
                 if p.is_file() {
@@ -525,7 +762,10 @@ impl Engine {
                 to(captions::parse(&String::from_utf8_lossy(&std::fs::read(path)?))?)
             }
             R::CaptionsWrite { path, cues } => {
-                std::fs::write(&path, if path.to_lowercase().ends_with(".vtt") { captions::to_vtt(&cues) } else { captions::to_srt(&cues) })?;
+                std::fs::write(
+                    &path,
+                    if path.to_lowercase().ends_with(".vtt") { captions::to_vtt(&cues) } else { captions::to_srt(&cues) },
+                )?;
                 ok()
             }
 
@@ -546,7 +786,15 @@ impl Engine {
             R::ProjectRecoverable => to(self.files().recoverable()),
             R::ProjectRecover { id } => to(self.files().recover(&id)?),
             R::ProjectRecent => {
-                let r = self.db.rows("SELECT path, id, name, opened, info FROM recent ORDER BY opened DESC LIMIT 40", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?, r.get::<_, i64>(3)?, r.get::<_, String>(4)?)))?;
+                let r = self.db.rows("SELECT path, id, name, opened, info FROM recent ORDER BY opened DESC LIMIT 40", [], |r| {
+                    Ok((
+                        r.get::<_, String>(0)?,
+                        r.get::<_, String>(1)?,
+                        r.get::<_, String>(2)?,
+                        r.get::<_, i64>(3)?,
+                        r.get::<_, String>(4)?,
+                    ))
+                })?;
                 to(r.into_iter().map(|(path, id, name, opened, info)| json!({ "exists": Path::new(&path).is_file(), "path": path, "id": id, "name": name, "opened": opened, "info": serde_json::from_str::<Value>(&info).unwrap_or_default() })).collect::<Vec<_>>())
             }
             R::ProjectForget { path } => {
@@ -554,9 +802,14 @@ impl Engine {
                 ok()
             }
             R::ProjectBackups { id } => to(self.files().backup_list(&id)),
-            R::ProjectRelink { media, folder } => self.job("relink", "Looking for missing files".into(), move |_, h| to_value(project::relink(&media, Path::new(&folder), h)?)),
-            R::ProjectArchive { project, path } => self.job("archive", format!("Packing {}", project.name), move |_, h| to_value(project::archive(&project, Path::new(&path), h)?)),
-            R::ProjectUnarchive { path, folder } => self.job("archive", "Unpacking a project".into(), move |_, h| to_value(project::unarchive(Path::new(&path), Path::new(&folder), h)?)),
+            R::ProjectRelink { media, folder } => self
+                .job("relink", "Looking for missing files".into(), move |_, h| to_value(project::relink(&media, Path::new(&folder), h)?)),
+            R::ProjectArchive { project, path } => self.job("archive", format!("Packing {}", project.name), move |_, h| {
+                to_value(project::archive(&project, Path::new(&path), h)?)
+            }),
+            R::ProjectUnarchive { path, folder } => self.job("archive", "Unpacking a project".into(), move |_, h| {
+                to_value(project::unarchive(Path::new(&path), Path::new(&folder), h)?)
+            }),
             R::ProjectCredits { project } => to(library::attribution(&project)),
             R::ProjectCreditsSave { project, path } => {
                 if !path.to_lowercase().ends_with(".txt") {
@@ -568,18 +821,47 @@ impl Engine {
             R::ProjectCover { path } => Ok(Reply::Bytes(std::fs::read(self.cover_path(&path)).unwrap_or_default())),
 
             R::LibraryList => to(self.library().list()?),
-            R::LibraryFetch { url } => self.job("catalog", "Loading the catalog".into(), move |e, h| to_value(e.library().fetch_catalog(&url, &h.cancel)?)),
-            R::LibraryPreview { id } => self.job("preview", "Loading a preview".into(), move |e, h| to_value(e.library().preview(&id, &e.cache(), h)?)),
-            R::LibraryDownload { id } => self.job("download", format!("Downloading {id}"), move |e, h| to_value(e.library().download(&id, h)?)),
-            R::PackDownload { id } => self.job("download", format!("Downloading {id}"), move |e, h| to_value(e.library().download_pack(&id, h)?)),
+            R::LibraryFetch { url } => {
+                self.job("catalog", "Loading the catalog".into(), move |e, h| to_value(e.library().fetch_catalog(&url, &h.cancel)?))
+            }
+            R::LibraryPreview { id } => {
+                self.job("preview", "Loading a preview".into(), move |e, h| to_value(e.library().preview(&id, &e.cache(), h)?))
+            }
+            R::LibraryDownload { id } => {
+                self.job("download", format!("Downloading {id}"), move |e, h| to_value(e.library().download(&id, h)?))
+            }
+            R::PackDownload { id } => {
+                self.job("download", format!("Downloading {id}"), move |e, h| to_value(e.library().download_pack(&id, h)?))
+            }
             R::PackInspect { path } => to(Library::inspect(Path::new(&path))?),
             R::PackInstall { path } => self.job("pack", "Installing a pack".into(), move |e, h| {
                 let p = e.library().install(Path::new(&path), &h.cancel, &mut |x| h.progress(x, "Checking files"))?;
                 Ok(json!({ "id": p.id, "name": p.name, "assets": p.assets.len() }))
             }),
             R::PackBuild { pack, files, path } => self.job("pack", format!("Building {}", pack.name), move |e, h| {
-                let mut pack = pack;
-                for (a, f) in pack.assets.iter_mut().zip(&files) {
+                let (mut pack, mut files) = (pack, files);
+                let own = tempfile::tempdir()?;
+                for (i, (a, f)) in pack.assets.iter_mut().zip(&mut files).enumerate() {
+                    if a.kind == "preset" {
+                        // Presets of the user come by identifier and become a file here.
+                        let p = e
+                            .presets()?
+                            .into_iter()
+                            .find(|p| p["id"] == f.as_str())
+                            .ok_or_else(|| Error::NotFound(format!("The preset {}", a.name)))?;
+                        let t = own.path().join(format!("{i}.json"));
+                        std::fs::write(
+                            &t,
+                            serde_json::to_string_pretty(
+                                &json!({ "format": library::Shared::FORMAT, "kind": p["kind"], "name": a.name, "body": p["body"] }),
+                            )?,
+                        )?;
+                        *f = t.to_string_lossy().into();
+                    }
+                    if matches!(a.kind.as_str(), "preset" | "lut") {
+                        a.format = probe::extension(Path::new(f));
+                        continue;
+                    }
                     let m = probe::probe(Path::new(f))?;
                     a.duration = seconds(m.duration);
                     a.format = probe::extension(Path::new(f));
@@ -590,10 +872,23 @@ impl Engine {
             }),
             R::LibraryRemove { pack, asset, force } => to(self.library().remove(pack.as_deref(), asset.as_deref(), force)?),
             R::LibraryMedia { id } => {
-                let (a, p) = self.library().installed()?.into_iter().find(|(a, p)| a.id == id && p.is_file()).ok_or_else(|| Error::NotFound(format!("The asset {id}")))?;
+                let (a, p) = self
+                    .library()
+                    .installed()?
+                    .into_iter()
+                    .find(|(a, p)| a.id == id && p.is_file())
+                    .ok_or_else(|| Error::NotFound(format!("The asset {id}")))?;
                 let mut m = probe::probe(&p)?;
                 m.name = a.name.clone();
-                m.asset = Some(crate::model::AssetRef { id: a.id.clone(), pack: a.pack.clone(), sha256: a.sha256.clone(), license: a.license.id.clone(), author: a.author.clone(), attribution: a.license.attribution.clone(), redistribution: a.license.redistribution });
+                m.asset = Some(crate::model::AssetRef {
+                    id: a.id.clone(),
+                    pack: a.pack.clone(),
+                    sha256: a.sha256.clone(),
+                    license: a.license.id.clone(),
+                    author: a.author.clone(),
+                    attribution: a.license.attribution.clone(),
+                    redistribution: a.license.redistribution,
+                });
                 self.db.touch("asset", &a.id)?;
                 to(m)
             }
@@ -604,7 +899,15 @@ impl Engine {
                 std::fs::write(&f, &s.svg)?;
                 let mut m = probe::probe(&f)?;
                 m.name = s.name.clone();
-                m.asset = Some(crate::model::AssetRef { id: format!("sticker-{}", s.id), pack: "stickers".into(), sha256: String::new(), license: "MIT".into(), author: "BakuEdit".into(), attribution: String::new(), redistribution: true });
+                m.asset = Some(crate::model::AssetRef {
+                    id: format!("sticker-{}", s.id),
+                    pack: "stickers".into(),
+                    sha256: String::new(),
+                    license: "MIT".into(),
+                    author: "BakuEdit".into(),
+                    attribution: String::new(),
+                    redistribution: true,
+                });
                 to(m)
             }
             R::Favorites => to(self.db.favorites()?),
@@ -681,12 +984,12 @@ impl Engine {
                 Ok(Reply::Bytes(std::fs::read(f)?))
             }
 
-            R::Presets => {
-                let r = self.db.rows("SELECT id, kind, name, body FROM presets ORDER BY added", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?, r.get::<_, String>(3)?)))?;
-                to(r.into_iter().map(|(id, kind, name, body)| json!({ "id": id, "kind": kind, "name": name, "body": serde_json::from_str::<Value>(&body).unwrap_or_default() })).collect::<Vec<_>>())
-            }
+            R::Presets => to(self.presets()?),
             R::PresetSave { id, kind, name, body } => {
-                self.db.exec("INSERT INTO presets VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT DO UPDATE SET name = excluded.name, body = excluded.body", params![id, kind, name, body.to_string(), now()])?;
+                self.db.exec(
+                    "INSERT INTO presets VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT DO UPDATE SET name = excluded.name, body = excluded.body",
+                    params![id, kind, name, body.to_string(), now()],
+                )?;
                 ok()
             }
             R::PresetRemove { id } => {
@@ -704,7 +1007,10 @@ impl Engine {
 
             R::Storage => {
                 let c = self.cache();
-                let mut m: HashMap<&str, u64> = ["sound", "thumbs", "strips", "waves", "proxies", "masks", "previews", "covers"].into_iter().map(|k| (k, size_of(&c.join(k)))).collect();
+                let mut m: HashMap<&str, u64> = ["sound", "thumbs", "strips", "waves", "proxies", "masks", "previews", "covers"]
+                    .into_iter()
+                    .map(|k| (k, size_of(&c.join(k))))
+                    .collect();
                 m.insert("library", size_of(&self.library().dir));
                 m.insert("models", size_of(&self.models()));
                 m.insert("recordings", size_of(&self.data.join("recordings")));
@@ -727,12 +1033,30 @@ impl Engine {
         }
     }
 
+    /// Presets of the user, then those from installed packs
+    fn presets(&self) -> Result<Vec<Value>> {
+        let r = self.db.rows("SELECT id, kind, name, body FROM presets ORDER BY added", [], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?, r.get::<_, String>(3)?))
+        })?;
+        let mut l: Vec<Value> = r.into_iter().map(|(id, kind, name, body)| json!({ "id": id, "kind": kind, "name": name, "body": serde_json::from_str::<Value>(&body).unwrap_or_default() })).collect();
+        for (a, f) in self.library().installed()?.into_iter().filter(|(a, _)| a.kind == "preset") {
+            match std::fs::read_to_string(&f).map_err(Error::from).and_then(|s| library::Shared::parse(&s)) {
+                Ok(p) => l.push(json!({ "id": format!("pack:{}", a.id), "kind": p.kind, "name": p.name, "body": p.body, "pack": a.pack })),
+                Err(e) => log::warn!("the preset {} cannot be read: {e}", a.id),
+            }
+        }
+        Ok(l)
+    }
     pub fn template_sheet(&self, t: &Template, frames: usize, long: u32) -> Result<Vec<u8>> {
         let s = &t.project.settings;
         let k = long as f64 / s.width.max(s.height) as f64;
         let (w, h) = (((s.width as f64 * k) as u32).max(2), ((s.height as f64 * k) as u32).max(2));
         let d = t.project.root_sequence()?.duration();
-        let times: Vec<Ticks> = if frames == 1 { vec![if t.poster > 0 { t.poster.min(d - 1) } else { d / 3 }] } else { (0..frames).map(|i| d * (2 * i as i64 + 1) / (2 * frames as i64)).collect() };
+        let times: Vec<Ticks> = if frames == 1 {
+            vec![if t.poster > 0 { t.poster.min(d - 1) } else { d / 3 }]
+        } else {
+            (0..frames).map(|i| d * (2 * i as i64 + 1) / (2 * frames as i64)).collect()
+        };
         self.sheet(&t.project, &t.project.root, &times, w, h, &Options::default())
     }
 
@@ -740,7 +1064,12 @@ impl Engine {
         if let Some(t) = template::ALL.iter().find(|t| t.id == id) {
             return Ok(t.clone());
         }
-        let p = self.db.rows("SELECT path FROM templates WHERE id = ?1", [id], |r| r.get::<_, String>(0))?.into_iter().next().ok_or_else(|| Error::NotFound(format!("The template {id}")))?;
+        let p = self
+            .db
+            .rows("SELECT path FROM templates WHERE id = ?1", [id], |r| r.get::<_, String>(0))?
+            .into_iter()
+            .next()
+            .ok_or_else(|| Error::NotFound(format!("The template {id}")))?;
         let mut t = template::load(Path::new(&p))?;
         // Library assets are referenced by identifier. What is not installed becomes a slot, so nothing is silently lost.
         let have: HashMap<String, PathBuf> = self.library().installed()?.into_iter().map(|(a, p)| (a.id, p)).collect();
@@ -761,7 +1090,10 @@ impl Engine {
             return invalid("A built-in template already uses this identifier.");
         }
         let (t, home) = template::install(from, &d, &Cancel::default())?;
-        self.db.exec("INSERT INTO templates VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO UPDATE SET path = excluded.path, info = excluded.info", params![t.id, home.to_string_lossy(), t.name, now()])?;
+        self.db.exec(
+            "INSERT INTO templates VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO UPDATE SET path = excluded.path, info = excluded.info",
+            params![t.id, home.to_string_lossy(), t.name, now()],
+        )?;
         Ok(t.id)
     }
 
@@ -836,7 +1168,8 @@ impl Engine {
         let gb = self.settings.lock().cache_limit;
         let limit = ((if gb > 0.0 { gb } else { 20.0 }) * 1e9) as u64;
         let mut files = vec![];
-        let mut stack: Vec<PathBuf> = ["sound", "thumbs", "strips", "waves", "previews", "covers", "proxies"].iter().map(|k| self.cache().join(k)).collect();
+        let mut stack: Vec<PathBuf> =
+            ["sound", "thumbs", "strips", "waves", "previews", "covers", "proxies"].iter().map(|k| self.cache().join(k)).collect();
         while let Some(d) = stack.pop() {
             for f in std::fs::read_dir(d).into_iter().flatten().flatten() {
                 let Ok(m) = f.metadata() else { continue };
@@ -883,7 +1216,15 @@ pub fn coarse(pcm: &crate::audio::store::Pcm, cancel: &Cancel) -> Result<Vec<u8>
     let w = analyze::waveform(pcm, cancel)?;
     let n = w.len() / 2;
     let top = w.iter().map(|v| v.unsigned_abs()).max().unwrap_or(1).max(1) as f64;
-    Ok((0..120).map(|i| w[(i * n / 120) * 2..(((i + 1) * n / 120).max(i * n / 120 + 1)).min(n) * 2].iter().map(|v| v.unsigned_abs()).max().unwrap_or(0) as f64 / top * 99.0).map(|v| v as u8).collect())
+    Ok((0..120)
+        .map(|i| {
+            w[(i * n / 120) * 2..(((i + 1) * n / 120).max(i * n / 120 + 1)).min(n) * 2].iter().map(|v| v.unsigned_abs()).max().unwrap_or(0)
+                as f64
+                / top
+                * 99.0
+        })
+        .map(|v| v as u8)
+        .collect())
 }
 
 fn walk(d: &Path, depth: usize, out: &mut Vec<PathBuf>) {
@@ -902,9 +1243,14 @@ fn walk(d: &Path, depth: usize, out: &mut Vec<PathBuf>) {
 }
 
 fn size_of(d: &Path) -> u64 {
-    std::fs::read_dir(d).into_iter().flatten().flatten().map(|f| match f.metadata() {
-        Ok(m) if m.is_dir() => size_of(&f.path()),
-        Ok(m) => m.len(),
-        Err(_) => 0,
-    }).sum()
+    std::fs::read_dir(d)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|f| match f.metadata() {
+            Ok(m) if m.is_dir() => size_of(&f.path()),
+            Ok(m) => m.len(),
+            Err(_) => 0,
+        })
+        .sum()
 }

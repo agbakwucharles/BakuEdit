@@ -151,7 +151,10 @@ impl Recording {
             let mut m = Messages::collect(&mut p.0);
             std::thread::sleep(std::time::Duration::from_millis(700));
             if p.0.try_wait()?.is_some() {
-                return Err(Error::Unavailable(format!("The recording did not start. The system may not allow it: {}", ffmpeg::explain(&m.text()))));
+                return Err(Error::Unavailable(format!(
+                    "The recording did not start. The system may not allow it: {}",
+                    ffmpeg::explain(&m.text())
+                )));
             }
             child = Some((p, m, to));
         }

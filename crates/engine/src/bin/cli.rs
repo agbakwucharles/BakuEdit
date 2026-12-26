@@ -128,7 +128,13 @@ fn run_export(p: &Project, s: export::Settings, store: &Arc<Store>, quiet: bool)
 
 fn render(p: &str, out: &str, over: &str) -> R<()> {
     let (p, _files) = open(p)?;
-    let mut v = serde_json::to_value(export::Settings { path: out.into(), width: p.settings.width, height: p.settings.height, fps: p.settings.fps, ..Default::default() })?;
+    let mut v = serde_json::to_value(export::Settings {
+        path: out.into(),
+        width: p.settings.width,
+        height: p.settings.height,
+        fps: p.settings.fps,
+        ..Default::default()
+    })?;
     if let Some(x) = Path::new(out).extension().and_then(|x| x.to_str()) {
         v["format"] = json!(x);
         if x == "webm" {
@@ -235,13 +241,27 @@ fn templates(dir: &Path, seconds: f64) -> R<()> {
         let even = |v: u32| ((v as f64 * k) as u32) & !1;
         let whole = t.project.root_sequence()?.duration();
         let end = if seconds > 0.0 { whole.min((seconds * SEC as f64) as i64) } else { whole };
-        let out = export::Settings { path: dir.join(format!("{}.mp4", t.id)).to_string_lossy().into(), width: even(s.width), height: even(s.height), fps: s.fps, start: Some(0), end: Some(end), ..Default::default() };
+        let out = export::Settings {
+            path: dir.join(format!("{}.mp4", t.id)).to_string_lossy().into(),
+            width: even(s.width),
+            height: even(s.height),
+            fps: s.fps,
+            start: Some(0),
+            end: Some(end),
+            ..Default::default()
+        };
         let r = (|| -> R<String> {
             let r = run_export(&t.project, out, &store, true)?;
             let m = probe::probe(Path::new(&r.path))?;
             let want = s.fps.frames_in(end);
             if r.frames != want || (m.duration - end).abs() > SEC / 10 {
-                return Err(format!("{} frames and {:.2} s instead of {want} and {:.2} s", r.frames, m.duration as f64 / SEC as f64, end as f64 / SEC as f64).into());
+                return Err(format!(
+                    "{} frames and {:.2} s instead of {want} and {:.2} s",
+                    r.frames,
+                    m.duration as f64 / SEC as f64,
+                    end as f64 / SEC as f64
+                )
+                .into());
             }
             Ok(format!("{} frames in {:.1} s", r.frames, r.seconds))
         })();
@@ -270,10 +290,37 @@ fn bench(out: Option<&str>) -> R<()> {
         Ok(m)
     };
     eprintln!("Making test material …");
-    let video = |size: &str, rate: u32| vec!["-f".to_string(), "lavfi".into(), "-i".into(), format!("testsrc2=s={size}:r={rate}:d=12"), "-f".into(), "lavfi".into(), "-i".into(), "sine=f=300:d=12:r=48000".into(), "-c:v".into(), "libx264".into(), "-preset".into(), "veryfast".into(), "-crf".into(), "20".into(), "-pix_fmt".into(), "yuv420p".into(), "-c:a".into(), "aac".into()];
+    let video = |size: &str, rate: u32| {
+        vec![
+            "-f".to_string(),
+            "lavfi".into(),
+            "-i".into(),
+            format!("testsrc2=s={size}:r={rate}:d=12"),
+            "-f".into(),
+            "lavfi".into(),
+            "-i".into(),
+            "sine=f=300:d=12:r=48000".into(),
+            "-c:v".into(),
+            "libx264".into(),
+            "-preset".into(),
+            "veryfast".into(),
+            "-crf".into(),
+            "20".into(),
+            "-pix_fmt".into(),
+            "yuv420p".into(),
+            "-c:a".into(),
+            "aac".into(),
+        ]
+    };
     let mk = |n: &str, size: &str, rate: u32| make(n, &video(size, rate).iter().map(String::as_str).collect::<Vec<_>>());
     let (hd, uhd) = (mk("hd.mp4", "1920x1080", 30)?, mk("uhd.mp4", "3840x2160", 30)?);
-    let clip = |id: &str, m: &Media, start: i64, d: i64| Clip { id: id.into(), media: Some(m.id.clone()), start, duration: d, ..Default::default() };
+    let clip = |id: &str, m: &Media, start: i64, d: i64| Clip {
+        id: id.into(),
+        media: Some(m.id.clone()),
+        start,
+        duration: d,
+        ..Default::default()
+    };
     let track = |id: &str, kind: TrackKind, clips: Vec<Clip>| Track { id: id.into(), kind, clips, ..Default::default() };
     let project = |w, h, media: &[&Media], tracks: Vec<Track>| Project {
         format: FORMAT.into(),
@@ -299,14 +346,36 @@ fn bench(out: Option<&str>) -> R<()> {
         c.transform.x = 0.3;
         c.audio.muted = true;
         c.effects = vec![Effect { id: "e".into(), kind: "gaussianBlur".into(), ..Default::default() }];
-        let title = Clip { id: "t".into(), kind: ClipKind::Text, duration: 10 * SEC, text: Some(Text { content: "Benchmark title".into(), reveal: Some(Reveal::default()), ..Default::default() }), ..Default::default() };
-        project(1920, 1080, &[&hd], vec![track("v", TrackKind::Video, vec![a, b]), track("o", TrackKind::Overlay, vec![c]), track("t", TrackKind::Text, vec![title])])
+        let title = Clip {
+            id: "t".into(),
+            kind: ClipKind::Text,
+            duration: 10 * SEC,
+            text: Some(Text { content: "Benchmark title".into(), reveal: Some(Reveal::default()), ..Default::default() }),
+            ..Default::default()
+        };
+        project(
+            1920,
+            1080,
+            &[&hd],
+            vec![
+                track("v", TrackKind::Video, vec![a, b]),
+                track("o", TrackKind::Overlay, vec![c]),
+                track("t", TrackKind::Text, vec![title]),
+            ],
+        )
     };
     let store = Arc::new(Store::new(t.dir.path().join("sound")));
     let mut rows: Vec<(String, f64, &str)> = vec![];
     let mut export = |name: &str, p: &Project, hardware: bool| -> R<()> {
         eprintln!("{name} …");
-        let s = export::Settings { path: t.dir.path().join("out.mp4").to_string_lossy().into(), width: p.settings.width, height: p.settings.height, fps: p.settings.fps, hardware, ..Default::default() };
+        let s = export::Settings {
+            path: t.dir.path().join("out.mp4").to_string_lossy().into(),
+            width: p.settings.width,
+            height: p.settings.height,
+            fps: p.settings.fps,
+            hardware,
+            ..Default::default()
+        };
         let r = run_export(p, s, &store, true)?;
         rows.push((format!("{name} ({})", r.encoder), r.frames as f64 / r.seconds, "frames/s"));
         Ok(())
@@ -344,7 +413,20 @@ fn bench(out: Option<&str>) -> R<()> {
 
     eprintln!("Large project …");
     let n = 2000;
-    let big = project(1920, 1080, &[&hd], (0..8).map(|k| track(&format!("t{k}"), TrackKind::Video, (0..n / 8).map(|i| clip(&format!("{k}-{i}"), &hd, i * 2 * SEC, 2 * SEC)).collect())).collect());
+    let big = project(
+        1920,
+        1080,
+        &[&hd],
+        (0..8)
+            .map(|k| {
+                track(
+                    &format!("t{k}"),
+                    TrackKind::Video,
+                    (0..n / 8).map(|i| clip(&format!("{k}-{i}"), &hd, i * 2 * SEC, 2 * SEC)).collect(),
+                )
+            })
+            .collect(),
+    );
     let text = serde_json::to_string(&big)?;
     let t0 = Instant::now();
     let p = Project::parse(&text)?;
@@ -359,13 +441,24 @@ fn bench(out: Option<&str>) -> R<()> {
 
     let g = Gpu::get()?;
     println!("Graphics: {} ({}){}", g.name, g.backend, if g.software { ", software" } else { "" });
-    println!("FFmpeg {}, {} processors, {} {}\n", ffmpeg::tools().version, std::thread::available_parallelism()?, std::env::consts::OS, std::env::consts::ARCH);
+    println!(
+        "FFmpeg {}, {} processors, {} {}\n",
+        ffmpeg::tools().version,
+        std::thread::available_parallelism()?,
+        std::env::consts::OS,
+        std::env::consts::ARCH
+    );
     println!("| Measurement | Result |\n| --- | --- |");
     for (n, v, u) in &rows {
         println!("| {n} | {v:.1} {u} |");
     }
     if let Some(f) = out {
-        std::fs::write(f, serde_json::to_string_pretty(&json!({ "graphics": g.name, "results": rows.iter().map(|(n, v, u)| json!({ "name": n, "value": v, "unit": u })).collect::<Vec<_>>() }))?)?;
+        std::fs::write(
+            f,
+            serde_json::to_string_pretty(
+                &json!({ "graphics": g.name, "results": rows.iter().map(|(n, v, u)| json!({ "name": n, "value": v, "unit": u })).collect::<Vec<_>>() }),
+            )?,
+        )?;
     }
     Ok(())
 }

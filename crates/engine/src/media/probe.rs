@@ -83,12 +83,19 @@ pub fn probe(path: &Path) -> Result<Media> {
         if m.width > 16384 || m.height > 16384 {
             return invalid(format!("{} measures {}×{}. BakuEdit reads pictures up to 16384 pixels wide.", m.name, m.width, m.height));
         }
-        let turn = s["side_data_list"].as_array().and_then(|l| l.iter().find_map(|d| num(&d["rotation"]))).or(num(&s["tags"]["rotate"])).unwrap_or(0.0);
+        let turn = s["side_data_list"]
+            .as_array()
+            .and_then(|l| l.iter().find_map(|d| num(&d["rotation"])))
+            .or(num(&s["tags"]["rotate"]))
+            .unwrap_or(0.0);
         if (turn.abs() / 90.0).round() as i64 % 2 == 1 {
             std::mem::swap(&mut m.width, &mut m.height);
         }
         // Pixels that are not square: widen the picture, as players do.
-        if let Some(r) = s["sample_aspect_ratio"].as_str().and_then(|r| r.split_once(':')).and_then(|(a, b)| Some(a.parse::<f64>().ok()? / b.parse::<f64>().ok()?))
+        if let Some(r) = s["sample_aspect_ratio"]
+            .as_str()
+            .and_then(|r| r.split_once(':'))
+            .and_then(|(a, b)| Some(a.parse::<f64>().ok()? / b.parse::<f64>().ok()?))
             && r.is_finite()
             && r > 0.0
             && (r - 1.0).abs() > 0.001
@@ -98,7 +105,14 @@ pub fn probe(path: &Path) -> Result<Media> {
         m.fps = Rate::parse(&text("avg_frame_rate")).or(Rate::parse(&text("r_frame_rate"))).unwrap_or_default();
         m.video_codec = text("codec_name");
         let pix = text("pix_fmt");
-        m.has_alpha = pix.contains("rgba") || pix.contains("bgra") || pix.contains("argb") || pix.starts_with("yuva") || pix.starts_with("gbrap") || pix == "ya8" || pix == "pal8" || (s["tags"]["alpha_mode"] == "1" || s["tags"]["ALPHA_MODE"] == "1");
+        m.has_alpha = pix.contains("rgba")
+            || pix.contains("bgra")
+            || pix.contains("argb")
+            || pix.starts_with("yuva")
+            || pix.starts_with("gbrap")
+            || pix == "ya8"
+            || pix == "pal8"
+            || (s["tags"]["alpha_mode"] == "1" || s["tags"]["ALPHA_MODE"] == "1");
         m.color = [text("color_space"), text("color_range"), text("color_transfer")].join("/");
         m.has_video = true;
         if seconds <= 0.0 {

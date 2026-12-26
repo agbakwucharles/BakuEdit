@@ -53,11 +53,51 @@ macro_rules! whisper {
     };
 }
 pub const MODELS: [Model; 6] = [
-    whisper!("whisper-tiny", "ggml-tiny.bin", "Whisper tiny", 77691713, "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21", 400, "Fastest, many mistakes"),
-    whisper!("whisper-base", "ggml-base.bin", "Whisper base", 147951465, "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", 500, "Fast, good for clear speech"),
-    whisper!("whisper-small", "ggml-small.bin", "Whisper small", 487601967, "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b", 1000, "Good balance"),
-    whisper!("whisper-medium", "ggml-medium.bin", "Whisper medium", 1533763059, "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208", 2600, "Accurate, slow without a graphics card"),
-    whisper!("whisper-turbo", "ggml-large-v3-turbo-q5_0.bin", "Whisper large v3 turbo", 574041195, "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", 1600, "Most accurate for its size"),
+    whisper!(
+        "whisper-tiny",
+        "ggml-tiny.bin",
+        "Whisper tiny",
+        77691713,
+        "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
+        400,
+        "Fastest, many mistakes"
+    ),
+    whisper!(
+        "whisper-base",
+        "ggml-base.bin",
+        "Whisper base",
+        147951465,
+        "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+        500,
+        "Fast, good for clear speech"
+    ),
+    whisper!(
+        "whisper-small",
+        "ggml-small.bin",
+        "Whisper small",
+        487601967,
+        "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+        1000,
+        "Good balance"
+    ),
+    whisper!(
+        "whisper-medium",
+        "ggml-medium.bin",
+        "Whisper medium",
+        1533763059,
+        "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208",
+        2600,
+        "Accurate, slow without a graphics card"
+    ),
+    whisper!(
+        "whisper-turbo",
+        "ggml-large-v3-turbo-q5_0.bin",
+        "Whisper large v3 turbo",
+        574041195,
+        "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+        1600,
+        "Most accurate for its size"
+    ),
     Model {
         id: "u2netp",
         name: "U²-Net small",
@@ -82,7 +122,15 @@ pub fn path(dir: &Path, m: &Model) -> PathBuf {
 pub fn need(dir: &Path, id: &str) -> Result<PathBuf> {
     let m = model(id)?;
     let p = path(dir, m);
-    if p.is_file() { Ok(p) } else { Err(Error::Unavailable(format!("The model {} is not installed. It is a download of {:.0} MB in the settings under Local AI.", m.name, m.size as f64 / 1e6))) }
+    if p.is_file() {
+        Ok(p)
+    } else {
+        Err(Error::Unavailable(format!(
+            "The model {} is not installed. It is a download of {:.0} MB in the settings under Local AI.",
+            m.name,
+            m.size as f64 / 1e6
+        )))
+    }
 }
 pub fn install(dir: &Path, id: &str, h: &Handle) -> Result<PathBuf> {
     let m = model(id)?;
@@ -106,14 +154,36 @@ pub fn import(dir: &Path, id: &str, from: &Path, h: &Handle) -> Result<PathBuf> 
 
 /// Decodes a range of a video as small raw frames and hands them over one by one. `f` returns false to stop.
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn frames(m: &Media, first: i64, count: i64, w: u32, h: u32, format: &str, channels: usize, job: &Handle, mut f: impl FnMut(i64, &[u8]) -> Result<bool>) -> Result<()> {
+pub(crate) fn frames(
+    m: &Media,
+    first: i64,
+    count: i64,
+    w: u32,
+    h: u32,
+    format: &str,
+    channels: usize,
+    job: &Handle,
+    mut f: impl FnMut(i64, &[u8]) -> Result<bool>,
+) -> Result<()> {
     let mut c = ffmpeg::base()?;
     if first > 0 {
         c.args(["-ss", &format!("{:.7}", (first as f64 - 0.25) / m.fps.as_f64())]);
     }
     ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(Path::new(&m.path)));
-    let rate = if m.kind == crate::model::MediaKind::Image { String::new() } else { format!("fps={}/{}:start_time=0,", m.fps.num, m.fps.den) };
-    c.args(["-map", "0:V:0", "-an", "-vf", &format!("{rate}scale={w}:{h}:flags=area,format={format}"), "-frames:v", &count.to_string(), "-f", "rawvideo", "pipe:1"]);
+    let rate =
+        if m.kind == crate::model::MediaKind::Image { String::new() } else { format!("fps={}/{}:start_time=0,", m.fps.num, m.fps.den) };
+    c.args([
+        "-map",
+        "0:V:0",
+        "-an",
+        "-vf",
+        &format!("{rate}scale={w}:{h}:flags=area,format={format}"),
+        "-frames:v",
+        &count.to_string(),
+        "-f",
+        "rawvideo",
+        "pipe:1",
+    ]);
     let mut child = ffmpeg::Guard(c.spawn()?);
     let mut messages = ffmpeg::Messages::collect(&mut child.0);
     let mut out = child.0.stdout.take().expect("piped");

@@ -69,7 +69,11 @@ pub fn transcribe(program: &Path, model: &Path, m: &Media, from: Ticks, to: Tick
     h.detail("Preparing the sound");
     let mut c = ffmpeg::base()?;
     c.args(["-ss", &format!("{:.4}", seconds(from)), "-t", &format!("{:.4}", seconds(to - from))]);
-    ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(Path::new(&m.path))).args(["-map", "0:a:0", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", "-y"]).arg(ffmpeg::url(&wav));
+    ffmpeg::guard(&mut c)
+        .arg("-i")
+        .arg(ffmpeg::url(Path::new(&m.path)))
+        .args(["-map", "0:a:0", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", "-y"])
+        .arg(ffmpeg::url(&wav));
     ffmpeg::run(c, &h.cancel, |_| {})?;
     let out = work.path().join("result");
     let mut c = ffmpeg::command(program);
@@ -82,7 +86,9 @@ pub fn transcribe(program: &Path, model: &Path, m: &Media, from: Ticks, to: Tick
     let mut child = ffmpeg::Guard(c.spawn().map_err(|e| Error::Unavailable(format!("whisper.cpp could not be started: {e}")))?);
     let (tx, rx) = std::sync::mpsc::channel();
     let e = child.0.stderr.take().expect("piped");
-    std::thread::spawn(move || BufReader::new(e).split(b'\n').map_while(|l| l.ok()).try_for_each(|l| tx.send(String::from_utf8_lossy(&l).into_owned())));
+    std::thread::spawn(move || {
+        BufReader::new(e).split(b'\n').map_while(|l| l.ok()).try_for_each(|l| tx.send(String::from_utf8_lossy(&l).into_owned()))
+    });
     let mut tail: Vec<String> = vec![];
     loop {
         h.cancel.check()?;

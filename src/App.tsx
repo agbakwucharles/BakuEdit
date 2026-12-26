@@ -6,7 +6,7 @@ import { Editor } from "@/features/editor/Editor";
 import { Home } from "@/features/home/Home";
 import { listen } from "@/lib/commands";
 import { guard, receive, startAutosave, startTitle } from "@/lib/document";
-import { closeWindow, onClose, onFiles } from "@/lib/platform";
+import { closeWindow, onClose, onFiles, onOpened } from "@/lib/platform";
 import { insert } from "@/lib/insert";
 import { message } from "@/lib/utils";
 import { Ask } from "@/stores/ask";
@@ -61,6 +61,7 @@ export function App() {
           if (lanes && media.length) await insert({ kind: "media", ids: media.map((m) => m.id) });
         });
       }, () => setOver(false)),
+      onOpened((paths) => attempt(async () => void (await receive(paths)))),
     ];
     return () => offs.forEach((f) => f());
   }, [state]);

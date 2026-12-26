@@ -17,8 +17,24 @@ pub const TEXT_JSON: &str = include_str!("../../../presets/text.json");
 
 /// Every named amount of a color grade
 pub const GRADE: [&str; 18] = [
-    "brightness", "contrast", "exposure", "saturation", "vibrance", "temperature", "tint", "highlights", "shadows", "gamma", "fade", "sepia", "red",
-    "green", "blue", "vignette", "hue", "sharpness",
+    "brightness",
+    "contrast",
+    "exposure",
+    "saturation",
+    "vibrance",
+    "temperature",
+    "tint",
+    "highlights",
+    "shadows",
+    "gamma",
+    "fade",
+    "sepia",
+    "red",
+    "green",
+    "blue",
+    "vignette",
+    "hue",
+    "sharpness",
 ];
 
 #[derive(Clone, Debug, Deserialize)]
@@ -118,7 +134,8 @@ pub struct Sticker {
     pub name: String,
     pub svg: String,
 }
-pub static STICKERS: LazyLock<Vec<Sticker>> = LazyLock::new(|| serde_json::from_str(include_str!("../../../presets/stickers.json")).expect("stickers"));
+pub static STICKERS: LazyLock<Vec<Sticker>> =
+    LazyLock::new(|| serde_json::from_str(include_str!("../../../presets/stickers.json")).expect("stickers"));
 
 #[cfg(test)]
 mod tests {

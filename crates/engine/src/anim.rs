@@ -111,7 +111,19 @@ pub struct Pose {
 }
 impl Default for Pose {
     fn default() -> Self {
-        Pose { x: 0.0, y: 0.0, scale: 1.0, scale_x: 1.0, scale_y: 1.0, rotation: 0.0, opacity: 1.0, blur: 0.0, wipe: 1.0, wipe_angle: 0.0, iris: 1.0 }
+        Pose {
+            x: 0.0,
+            y: 0.0,
+            scale: 1.0,
+            scale_x: 1.0,
+            scale_y: 1.0,
+            rotation: 0.0,
+            opacity: 1.0,
+            blur: 0.0,
+            wipe: 1.0,
+            wipe_angle: 0.0,
+            iris: 1.0,
+        }
     }
 }
 impl Pose {

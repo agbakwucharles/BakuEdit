@@ -1,6 +1,6 @@
 import { Download, FolderInput, PackagePlus, Pause, RefreshCw, RotateCcw, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { Badge, Button, Checkbox, Dialog, Field, IconButton, Input, Select } from "@/components/ui";
+import { Badge, Button, Checkbox, Dialog, Field, IconButton, Input, Menu, Select } from "@/components/ui";
 import { Nothing } from "@/features/browser/parts";
 import { PACK, receive } from "@/lib/document";
 import { call } from "@/lib/engine";
@@ -9,6 +9,7 @@ import { bytes, extension, fileName, plural, safeName } from "@/lib/utils";
 import { askYes } from "@/stores/ask";
 import { cancelJob, job, useJobs } from "@/stores/jobs";
 import { downloadPack, fetchCatalog, loadLibrary, type Pack, useLibrary } from "@/stores/library";
+import { usePresets } from "@/stores/presets";
 import { useSettings } from "@/stores/settings";
 import { attempt, toast } from "@/stores/toasts";
 import { openSettings } from "@/stores/ui";
@@ -99,6 +100,8 @@ function Build({ onClose }: { onClose: () => void }) {
     const f = await pickFiles("Choose files", [{ name: "Sound and color tables", extensions: ["ogg", "wav", "mp3", "flac", "m4a", "cube"] }], true);
     setList((l) => [...l, ...f.filter((p) => !l.some((x) => x.path === p)).map((path) => ({ path, name: fileName(path).replace(/\.[^.]+$/, ""), kind: extension(path) === "cube" ? "lut" : "sfx", category: "Own" }))]);
   });
+  // A color table is a file of its own and is not part of a preset.
+  const presets = usePresets((s) => s.list).filter((p) => p.kind !== "export" && !p.pack && !p.body.grade?.lut && !list.some((x) => x.path === p.id));
   const missing = !about.name.trim() || !about.author.trim() || !about.source.trim() || !list.length || (license === "CC-BY-4.0" && !about.attribution.trim());
   const save = () => attempt(async () => {
     const path = await pickSave("Save the pack", `${safeName(about.name)}.bakupack`, PACK);
@@ -111,7 +114,7 @@ function Build({ onClose }: { onClose: () => void }) {
         let s = `${id}-${slug(x.name)}`.slice(0, 74);
         while (names.has(s)) s += "-2";
         names.add(s);
-        return { id: s, name: x.name, kind: x.kind, category: x.category || "Own", file: `${x.kind}/${s}.${extension(x.path)}`, author: about.author, source: about.source, license: { id: license, ...LICENSES[license], attribution: about.attribution } };
+        return { id: s, name: x.name, kind: x.kind, category: x.category || "Own", file: `${x.kind}/${s}.${x.kind === "preset" ? "json" : extension(x.path)}`, author: about.author, source: about.source, license: { id: license, ...LICENSES[license], attribution: about.attribution } };
       });
       const n = await job<number>("packBuild", { pack: { id, name: about.name, version: about.version, description: about.description, author: about.author, assets }, files: list.map((x) => x.path), path });
       toast(`Built ${about.name} with ${plural(n, "asset")}.`, "ok");
@@ -121,7 +124,7 @@ function Build({ onClose }: { onClose: () => void }) {
     }
   });
   return (
-    <Dialog open size="lg" onClose={onClose} title="Build an asset pack" description="One file with your sounds and color tables, their license and checksums. Others can install it." footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" disabled={missing || !mine} busy={busy} onClick={save}>Build…</Button></>}>
+    <Dialog open size="lg" onClose={onClose} title="Build an asset pack" description="One file with your sounds, color tables and presets, their license and checksums. Others can install it." footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" disabled={missing || !mine} busy={busy} onClick={save}>Build…</Button></>}>
       <div className="grid grid-cols-2 gap-2.5">
         <Field label="Name"><Input value={about.name} onChange={set("name")} /></Field>
         <Field label="Version"><Input value={about.version} onChange={set("version")} /></Field>
@@ -131,12 +134,12 @@ function Build({ onClose }: { onClose: () => void }) {
         <div className="flex flex-col gap-1"><span className="text-xs font-medium text-muted">License</span><Select label="License" value={license} onChange={setLicense} options={Object.keys(LICENSES).map((x) => ({ value: x, label: x }))} /></div>
         <Field label="Credit" hint="Text that users of the files must show"><Input value={about.attribution} onChange={set("attribution")} /></Field>
       </div>
-      <div className="mt-4 mb-1.5 flex items-center justify-between"><h3 className="font-medium">Files</h3><Button size="sm" onClick={choose}>Add files…</Button></div>
+      <div className="mt-4 mb-1.5 flex items-center justify-between"><h3 className="font-medium">Files</h3><div className="flex gap-1.5"><Menu trigger={<Button size="sm" disabled={!presets.length}>Add a preset</Button>} items={presets.map((p) => ({ label: p.name, onSelect: () => setList((l) => [...l, { path: p.id, name: p.name, kind: "preset", category: "Own" }]) }))} /><Button size="sm" onClick={choose}>Add files…</Button></div></div>
       <ul className="flex flex-col gap-1.5">
         {list.map((x, i) => (
           <li key={x.path} className="flex gap-1.5">
-            <Input aria-label="Name" value={x.name} onChange={(e) => put(i, { name: e.target.value })} title={x.path} />
-            {x.kind === "lut" ? <span className="w-36 shrink-0 self-center text-muted">Color table</span> : <Select className="w-36 shrink-0" label="Kind" value={x.kind} onChange={(kind) => put(i, { kind })} options={KINDS.slice(0, 4)} />}
+            <Input aria-label="Name" value={x.name} onChange={(e) => put(i, { name: e.target.value })} title={x.kind === "preset" ? x.name : x.path} />
+            {x.kind === "lut" || x.kind === "preset" ? <span className="w-36 shrink-0 self-center text-muted">{x.kind === "lut" ? "Color table" : "Preset"}</span> : <Select className="w-36 shrink-0" label="Kind" value={x.kind} onChange={(kind) => put(i, { kind })} options={KINDS.slice(0, 4)} />}
             <Input aria-label="Genre" className="w-32" value={x.category} onChange={(e) => put(i, { category: e.target.value })} />
             <IconButton label={`Remove ${x.name}`} onClick={() => setList(list.filter((_, j) => j !== i))}><Trash2 /></IconButton>
           </li>

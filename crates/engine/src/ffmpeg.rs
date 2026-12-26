@@ -212,7 +212,11 @@ pub fn output(mut c: Command, limit: u64) -> Result<Vec<u8>> {
 
 pub fn explain(m: &str) -> String {
     let m = m.trim();
-    if m.is_empty() { "The process stopped without a message.".into() } else { m.lines().rev().take(4).collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join(" · ") }
+    if m.is_empty() {
+        "The process stopped without a message.".into()
+    } else {
+        m.lines().rev().take(4).collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join(" · ")
+    }
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -237,11 +241,21 @@ pub fn capabilities() -> Result<Capabilities> {
         let o = output(c, 4 << 20)?;
         Ok(String::from_utf8_lossy(&o).lines().filter_map(|l| l.split_whitespace().nth(1)).map(String::from).collect())
     };
-    let mut c = Capabilities { encoders: list("-encoders")?, decoders: list("-decoders")?, filters: list("-filters")?, ..Default::default() };
+    let mut c =
+        Capabilities { encoders: list("-encoders")?, decoders: list("-decoders")?, filters: list("-filters")?, ..Default::default() };
     let mut h = command(&f);
     h.args(["-hide_banner", "-hwaccels"]);
-    c.hwaccels = String::from_utf8_lossy(&output(h, 1 << 20)?).lines().skip(1).map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect();
-    let candidates: Vec<String> = c.encoders.iter().filter(|e| ["_nvenc", "_qsv", "_amf", "_videotoolbox", "_vaapi"].iter().any(|s| e.ends_with(s)) && ["h264", "hevc", "av1"].iter().any(|p| e.starts_with(p))).cloned().collect();
+    c.hwaccels =
+        String::from_utf8_lossy(&output(h, 1 << 20)?).lines().skip(1).map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect();
+    let candidates: Vec<String> = c
+        .encoders
+        .iter()
+        .filter(|e| {
+            ["_nvenc", "_qsv", "_amf", "_videotoolbox", "_vaapi"].iter().any(|s| e.ends_with(s))
+                && ["h264", "hevc", "av1"].iter().any(|p| e.starts_with(p))
+        })
+        .cloned()
+        .collect();
     let tests: Vec<_> = candidates
         .into_iter()
         .map(|e| {
@@ -252,7 +266,14 @@ pub fn capabilities() -> Result<Capabilities> {
                 if e.ends_with("_vaapi") {
                     t.args(["-vaapi_device", "/dev/dri/renderD128"]);
                 }
-                t.args(["-f", "lavfi", "-i", "color=c=gray:s=320x240:d=0.2:r=10", "-vf", if e.ends_with("_vaapi") { "format=nv12,hwupload" } else { "format=yuv420p" }]);
+                t.args([
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=gray:s=320x240:d=0.2:r=10",
+                    "-vf",
+                    if e.ends_with("_vaapi") { "format=nv12,hwupload" } else { "format=yuv420p" },
+                ]);
                 t.args(["-c:v", &e, "-f", "null", "-"]);
                 output(t, 1 << 20).is_ok().then_some(e)
             })

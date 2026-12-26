@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>BakuEdit uses the microphone when you record a voice-over. Recordings stay on this computer.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>BakuEdit uses the camera when you record with it. Recordings stay on this computer.</string>
+</dict>
+</plist>

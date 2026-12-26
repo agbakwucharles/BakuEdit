@@ -22,15 +22,28 @@ fn agent() -> ureq::Agent {
 
 /// Encrypted addresses only, except on this computer
 pub fn check_url(u: &str) -> Result<()> {
-    let local = ["http://127.0.0.1", "http://localhost", "http://[::1]"].iter().any(|p| u.strip_prefix(p).is_some_and(|r| r.is_empty() || r.starts_with([':', '/'])));
-    if (u.starts_with("https://") || local) && !u.contains(char::is_whitespace) && !u.contains('@') { Ok(()) } else { invalid("The address must begin with https://.") }
+    let local = ["http://127.0.0.1", "http://localhost", "http://[::1]"]
+        .iter()
+        .any(|p| u.strip_prefix(p).is_some_and(|r| r.is_empty() || r.starts_with([':', '/'])));
+    if (u.starts_with("https://") || local) && !u.contains(char::is_whitespace) && !u.contains('@') {
+        Ok(())
+    } else {
+        invalid("The address must begin with https://.")
+    }
 }
 
 /// The address of a file beside the catalog
 pub fn join(catalog: &str, file: &str) -> Result<String> {
     crate::zipsafe::safe_name(file)?;
     let base = catalog.split(['?', '#']).next().unwrap_or(catalog).rsplit_once('/').map_or(catalog, |x| x.0);
-    let path: Vec<String> = file.split('/').map(|p| p.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-._~".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()).collect();
+    let path: Vec<String> = file
+        .split('/')
+        .map(|p| {
+            p.bytes()
+                .map(|b| if b.is_ascii_alphanumeric() || b"-._~".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") })
+                .collect()
+        })
+        .collect();
     Ok(format!("{base}/{}", path.join("/")))
 }
 

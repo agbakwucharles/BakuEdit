@@ -45,7 +45,18 @@ pub fn thumbnail(cache: &Path, m: &Media) -> Result<PathBuf> {
             c.args(["-ss", &format!("{at:.3}")]);
         }
         ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(Path::new(&m.path)));
-        c.args(["-map", "0:V:0", "-frames:v", "1", "-vf", "scale=320:320:force_original_aspect_ratio=decrease:force_divisible_by=2", "-update", "1", "-y"]).arg(ffmpeg::url(tmp));
+        c.args([
+            "-map",
+            "0:V:0",
+            "-frames:v",
+            "1",
+            "-vf",
+            "scale=320:320:force_original_aspect_ratio=decrease:force_divisible_by=2",
+            "-update",
+            "1",
+            "-y",
+        ])
+        .arg(ffmpeg::url(tmp));
         ffmpeg::output(c, 1 << 20)?;
         if tmp.is_file() { Ok(()) } else { Err(Error::Ffmpeg("The file has no picture at this position.".into())) }
     })
@@ -73,9 +84,25 @@ pub fn strip(cache: &Path, m: &Media, cancel: &Cancel) -> Result<PathBuf> {
         if every > 2.0 {
             c.args(["-skip_frame", "nokey"]);
         }
-        ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(Path::new(m.proxy.as_deref().filter(|p| Path::new(p).is_file()).unwrap_or(&m.path))));
+        ffmpeg::guard(&mut c)
+            .arg("-i")
+            .arg(ffmpeg::url(Path::new(m.proxy.as_deref().filter(|p| Path::new(p).is_file()).unwrap_or(&m.path))));
         let w = (STRIP_HEIGHT as f64 * m.width as f64 / m.height.max(1) as f64 / 2.0).round().clamp(8.0, 80.0) as u32 * 2;
-        c.args(["-map", "0:V:0", "-an", "-vf", &format!("fps=1/{every:.6}:start_time=0:round=down,scale={w}:{STRIP_HEIGHT},tile={n}x1"), "-frames:v", "1", "-update", "1", "-q:v", "5", "-y"]).arg(ffmpeg::url(tmp));
+        c.args([
+            "-map",
+            "0:V:0",
+            "-an",
+            "-vf",
+            &format!("fps=1/{every:.6}:start_time=0:round=down,scale={w}:{STRIP_HEIGHT},tile={n}x1"),
+            "-frames:v",
+            "1",
+            "-update",
+            "1",
+            "-q:v",
+            "5",
+            "-y",
+        ])
+        .arg(ffmpeg::url(tmp));
         ffmpeg::run(c, cancel, |_| {}).map(drop)
     })
 }

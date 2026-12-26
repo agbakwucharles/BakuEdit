@@ -170,7 +170,20 @@ impl Default for Duck {
 
 choice!(ClipKind { Media, Text, Caption, Shape, Solid, Adjustment, Sequence });
 choice!(Blend {
-    Normal, Multiply, Screen, Overlay, Darken, Lighten, ColorDodge, ColorBurn, HardLight, SoftLight, Difference, Exclusion, Add, Subtract
+    Normal,
+    Multiply,
+    Screen,
+    Overlay,
+    Darken,
+    Lighten,
+    ColorDodge,
+    ColorBurn,
+    HardLight,
+    SoftLight,
+    Difference,
+    Exclusion,
+    Add,
+    Subtract
 });
 
 model! {
@@ -459,7 +472,18 @@ model! {
 }
 impl Default for Mask {
     fn default() -> Self {
-        Mask { id: String::new(), kind: MaskKind::Rectangle, invert: false, feather: 0.0, x: 0.5, y: 0.5, w: 0.5, h: 0.5, rotation: 0.0, points: vec![] }
+        Mask {
+            id: String::new(),
+            kind: MaskKind::Rectangle,
+            invert: false,
+            feather: 0.0,
+            x: 0.5,
+            y: 0.5,
+            w: 0.5,
+            h: 0.5,
+            rotation: 0.0,
+            points: vec![],
+        }
     }
 }
 model! {
@@ -682,7 +706,9 @@ impl Project {
         }
         let version = v.get("version").and_then(|n| n.as_u64()).unwrap_or(0) as u32;
         if version == 0 || version > VERSION {
-            return invalid(format!("The project uses format version {version}. This BakuEdit reads versions up to {VERSION}. Install a newer release to open it."));
+            return invalid(format!(
+                "The project uses format version {version}. This BakuEdit reads versions up to {VERSION}. Install a newer release to open it."
+            ));
         }
         for from in version..VERSION {
             migrate(&mut v, from);
@@ -731,11 +757,14 @@ impl Project {
                     if c.duration <= 0 || c.start < 0 || c.source_in < 0 || c.end() > 60 * 60 * 100 * crate::time::TICKS_PER_SECOND {
                         return invalid(format!("Clip “{}” has an impossible position or length.", c.name));
                     }
-                    let numbers = [c.speed, c.transform.x, c.transform.y, c.transform.scale, c.transform.rotation, c.audio.volume, c.audio.gain_db];
+                    let numbers =
+                        [c.speed, c.transform.x, c.transform.y, c.transform.scale, c.transform.rotation, c.audio.volume, c.audio.gain_db];
                     if numbers.iter().any(|n| !n.is_finite()) || !(0.01..=100.0).contains(&c.speed) {
                         return invalid(format!("Clip “{}” has an impossible speed or placement.", c.name));
                     }
-                    if c.ramp.iter().any(|r| !(0.01..=100.0).contains(&r.speed) || !(0.0..=1.0).contains(&r.at)) || !c.ramp.is_sorted_by(|a, b| a.at <= b.at) {
+                    if c.ramp.iter().any(|r| !(0.01..=100.0).contains(&r.speed) || !(0.0..=1.0).contains(&r.at))
+                        || !c.ramp.is_sorted_by(|a, b| a.at <= b.at)
+                    {
                         return invalid(format!("Clip “{}” has a broken speed ramp.", c.name));
                     }
                     if c.keyframes.values().any(|k| !k.is_sorted_by(|a, b| a.t < b.t)) {
@@ -766,7 +795,12 @@ impl Project {
                 return true;
             }
             open.push(id);
-            let ok = by_id[id].tracks.iter().flat_map(|t| &t.clips).filter_map(|c| c.sequence.as_deref()).all(|n| !by_id.contains_key(n) || walk(n, by_id, open, done));
+            let ok = by_id[id]
+                .tracks
+                .iter()
+                .flat_map(|t| &t.clips)
+                .filter_map(|c| c.sequence.as_deref())
+                .all(|n| !by_id.contains_key(n) || walk(n, by_id, open, done));
             open.pop();
             ok
         }

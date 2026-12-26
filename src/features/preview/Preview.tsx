@@ -142,7 +142,7 @@ function Time({ p }: { p: Project }) {
   };
   return (
     <span className="flex min-w-0 items-center gap-1 text-xs whitespace-nowrap text-faint tabular-nums">
-      <Input aria-label="Position" title="Position. Type a time such as 12, 1:05 or 00:00:12:10." value={text ?? timecode(p.settings.fps, time)} onFocus={(e) => (setText(timecode(p.settings.fps, time)), e.target.select())} onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => (e.key === "Enter" && e.currentTarget.blur(), e.key === "Escape" && (setText(null), e.currentTarget.blur()))} className="h-6 w-23 shrink-0 px-1.5 text-center font-mono text-foreground" />
+      <Input aria-label="Position" title="Position. Type a time such as 12, 1:05 or 00:00:12:10." value={text ?? timecode(p.settings.fps, time)} onFocus={(e) => (setText(timecode(p.settings.fps, time)), e.target.select())} onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => (e.key === "Enter" && e.currentTarget.blur(), e.key === "Escape" && (setText(null), e.currentTarget.blur()))} className="h-6 w-26 shrink-0 px-1.5 text-center font-mono text-foreground" />
       <span className="truncate max-[1100px]:hidden">/ {timecode(p.settings.fps, duration())}</span>
     </span>
   );

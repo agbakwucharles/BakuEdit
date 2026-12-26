@@ -45,7 +45,10 @@ impl Db {
         Ok(s.and_then(|s| serde_json::from_str(&s).ok()))
     }
     pub fn set(&self, key: &str, v: &impl Serialize) -> Result<()> {
-        self.exec("INSERT INTO settings VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value", params![key, serde_json::to_string(v)?])
+        self.exec(
+            "INSERT INTO settings VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+            params![key, serde_json::to_string(v)?],
+        )
     }
     pub fn exec(&self, sql: &str, p: impl rusqlite::Params) -> Result<()> {
         self.0.lock().execute(sql, p)?;
@@ -70,7 +73,10 @@ impl Db {
         self.rows("SELECT kind, id FROM favorites", [], |r| Ok((r.get(0)?, r.get(1)?)))
     }
     pub fn favorite(&self, kind: &str, id: &str, on: bool) -> Result<()> {
-        self.exec(if on { "INSERT OR IGNORE INTO favorites VALUES (?1, ?2)" } else { "DELETE FROM favorites WHERE kind = ?1 AND id = ?2" }, [kind, id])
+        self.exec(
+            if on { "INSERT OR IGNORE INTO favorites VALUES (?1, ?2)" } else { "DELETE FROM favorites WHERE kind = ?1 AND id = ?2" },
+            [kind, id],
+        )
     }
     pub fn touch(&self, kind: &str, id: &str) -> Result<()> {
         self.exec("INSERT INTO used VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET at = excluded.at", params![kind, id, now()])
@@ -97,7 +103,13 @@ mod tests {
             db.set("a", &vec![3]).unwrap();
             db.favorite("music", "x", true).unwrap();
             db.favorite("music", "x", true).unwrap();
-            assert!(db.all(|t| { t.execute("DELETE FROM settings", [])?; crate::error::invalid::<()>("stop") }).is_err());
+            assert!(
+                db.all(|t| {
+                    t.execute("DELETE FROM settings", [])?;
+                    crate::error::invalid::<()>("stop")
+                })
+                .is_err()
+            );
         }
         let db = Db::open(&p).unwrap();
         assert_eq!(db.get::<Vec<i32>>("a").unwrap(), Some(vec![3]));

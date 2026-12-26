@@ -12,7 +12,8 @@ use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
 pub const FORMAT: &str = "bakuedit-template";
-const FILES: [&str; 18] = ["json", "txt", "png", "jpg", "jpeg", "webp", "svg", "mp4", "webm", "mov", "ogg", "wav", "mp3", "flac", "m4a", "cube", "ttf", "otf"];
+const FILES: [&str; 18] =
+    ["json", "txt", "png", "jpg", "jpeg", "webp", "svg", "mp4", "webm", "mov", "ogg", "wav", "mp3", "flac", "m4a", "cube", "ttf", "otf"];
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -42,7 +43,8 @@ pub struct AudioHint {
 }
 
 const BUILT_IN: &str = include_str!("../../../templates/builtin.json");
-pub static ALL: std::sync::LazyLock<Vec<Template>> = std::sync::LazyLock::new(|| serde_json::from_str(BUILT_IN).expect("built-in templates"));
+pub static ALL: std::sync::LazyLock<Vec<Template>> =
+    std::sync::LazyLock::new(|| serde_json::from_str(BUILT_IN).expect("built-in templates"));
 
 impl Template {
     /// Everything a template must fulfill, whoever made it
@@ -53,7 +55,8 @@ impl Template {
         if self.id.is_empty() || self.id.len() > 80 || !self.id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_') {
             return invalid("The identifier of the template is not valid.");
         }
-        if self.name.trim().is_empty() || self.author.trim().is_empty() || self.license.trim().is_empty() || self.version.trim().is_empty() {
+        if self.name.trim().is_empty() || self.author.trim().is_empty() || self.license.trim().is_empty() || self.version.trim().is_empty()
+        {
             return invalid("A template needs a name, an author, a version and a license.");
         }
         self.project.validate()?;
@@ -70,7 +73,9 @@ impl Template {
                 }
             }
         }
-        for g in self.project.sequences.iter().flat_map(|q| &q.tracks).flat_map(|t| &t.clips).filter_map(|c| c.grade.as_ref()?.lut.as_deref()) {
+        for g in
+            self.project.sequences.iter().flat_map(|q| &q.tracks).flat_map(|t| &t.clips).filter_map(|c| c.grade.as_ref()?.lut.as_deref())
+        {
             safe_name(g)?;
         }
         if self.project.root_sequence()?.duration() <= 0 {

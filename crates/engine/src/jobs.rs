@@ -103,13 +103,23 @@ impl Handle {
 
 impl Jobs {
     pub fn new(workers: usize) -> Arc<Jobs> {
-        Arc::new(Jobs { list: Mutex::default(), next: AtomicU64::new(1), waiting: Mutex::default(), workers: AtomicU64::new(workers.max(1) as u64) })
+        Arc::new(Jobs {
+            list: Mutex::default(),
+            next: AtomicU64::new(1),
+            waiting: Mutex::default(),
+            workers: AtomicU64::new(workers.max(1) as u64),
+        })
     }
     pub fn set_workers(&self, n: usize) {
         self.workers.store(n.clamp(1, 32) as u64, Ordering::Relaxed);
     }
 
-    pub fn start(self: &Arc<Self>, kind: &str, title: impl Into<String>, task: impl FnOnce(&Handle) -> Result<Value> + Send + 'static) -> u64 {
+    pub fn start(
+        self: &Arc<Self>,
+        kind: &str,
+        title: impl Into<String>,
+        task: impl FnOnce(&Handle) -> Result<Value> + Send + 'static,
+    ) -> u64 {
         let id = self.next.fetch_add(1, Ordering::Relaxed);
         let job = Job {
             id,
@@ -179,7 +189,8 @@ impl Jobs {
         let r = if cancel.is_cancelled() {
             Err(Error::Cancelled)
         } else {
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| task(&h))).unwrap_or_else(|_| Err(Error::Invalid("The job stopped because of an internal error.".into())))
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| task(&h)))
+                .unwrap_or_else(|_| Err(Error::Invalid("The job stopped because of an internal error.".into())))
         };
         if let Some(e) = self.list.lock().iter_mut().find(|e| e.job.id == id) {
             e.job.elapsed = e.started.map_or(0.0, |s| s.elapsed().as_secs_f64());

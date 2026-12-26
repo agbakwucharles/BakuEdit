@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BakuEdit",
+  "mainBinaryName": "bakuedit",
+  "identifier": "app.techwithbaku.bakuedit",
+  "build": {
+    "beforeDevCommand": "yarn dev",
+    "devUrl": "http://localhost:1450",
+    "beforeBuildCommand": "yarn build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "label": "main", "title": "BakuEdit", "width": 1440, "height": 900, "minWidth": 1024, "minHeight": 640, "backgroundColor": "#0b0b0c", "dragDropEnabled": true }],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "deb", "rpm", "appimage", "nsis", "msi"],
+    "category": "Video",
+    "copyright": "Copyright (c) 2026 TechWithBaku",
+    "license": "MIT",
+    "resources": { "../assets/audio/essentials.bakupack": "packs/essentials.bakupack", "../LICENSE": "LICENSE", "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md", "../docs/AUDIO_LICENSES.md": "AUDIO_LICENSES.md" },
+    "shortDescription": "Open-source, local-first video editing studio",
+    "longDescription": "BakuEdit cuts, animates, colors and mixes video on your own computer. It has no account and no telemetry, and it never uploads your media. FFmpeg has to be installed.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "fileAssociations": [
+      { "ext": ["bakuedit"], "name": "BakuEdit project", "description": "BakuEdit project", "role": "Editor", "mimeType": "application/x-bakuedit" },
+      { "ext": ["bakuarchive"], "name": "BakuEdit archive", "description": "BakuEdit project with its media", "role": "Viewer", "mimeType": "application/x-bakuedit-archive" },
+      { "ext": ["bakutemplate"], "name": "BakuEdit template", "description": "BakuEdit template", "role": "Viewer", "mimeType": "application/x-bakuedit-template" },
+      { "ext": ["bakupack"], "name": "BakuEdit asset pack", "description": "BakuEdit asset pack", "role": "Viewer", "mimeType": "application/x-bakuedit-pack" }
+    ],
+    "macOS": { "minimumSystemVersion": "12.0", "signingIdentity": "-", "entitlements": "entitlements.plist" },
+    "linux": {
+      "deb": { "depends": ["ffmpeg", "libasound2 | libasound2t64"], "recommends": ["mesa-vulkan-drivers"] },
+      "rpm": { "depends": ["alsa-lib"] },
+      "appimage": { "bundleMediaFramework": false }
+    }
+  }
+}

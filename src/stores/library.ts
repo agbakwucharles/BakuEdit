@@ -4,6 +4,7 @@ import { bytes as size } from "@/lib/utils";
 import { askYes } from "@/stores/ask";
 import { isCancelled, job } from "@/stores/jobs";
 import { addMedia } from "@/stores/project";
+import { loadPresets } from "@/stores/presets";
 import { useSettings } from "@/stores/settings";
 import { report, toast } from "@/stores/toasts";
 import type { Media } from "@/types/project";
@@ -32,6 +33,8 @@ export const useLibrary = create<Library>(() => ({ assets: [], packs: [], catalo
 export async function loadLibrary(): Promise<void> {
   const [l, recent] = await Promise.all([call<Pick<Library, "assets" | "packs" | "catalog" | "fetched">>("libraryList"), call<string[]>("used", { kind: "asset" })]);
   useLibrary.setState({ ...l, recent, ready: true });
+  // Packs can contain presets.
+  await loadPresets();
 }
 /** Loads the list of the online library. Only on request. */
 export async function fetchCatalog(): Promise<void> {

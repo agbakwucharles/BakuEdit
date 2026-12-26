@@ -213,7 +213,9 @@ pub fn loudness(path: &Path, from: f64, length: f64, cancel: &Cancel) -> Result<
     let m = ffmpeg::run(c, cancel, |_| {})?;
     let get = |k: &str| m.lines().rev().find_map(|l| l.trim().strip_prefix(k)?.split_whitespace().next()?.parse::<f64>().ok());
     match (get("I:"), get("Peak:")) {
-        (Some(integrated), peak) => Ok(Loudness { integrated, peak: peak.unwrap_or(f64::NEG_INFINITY).max(-120.0), range: get("LRA:").unwrap_or(0.0) }),
+        (Some(integrated), peak) => {
+            Ok(Loudness { integrated, peak: peak.unwrap_or(f64::NEG_INFINITY).max(-120.0), range: get("LRA:").unwrap_or(0.0) })
+        }
         _ => Err(Error::Audio("The loudness could not be measured.".into())),
     }
 }
@@ -226,7 +228,16 @@ pub fn scenes(path: &Path, threshold: f64, cancel: &Cancel, progress: impl FnMut
     // The path goes into a filter, where some characters have a meaning. A plain name in the temporary folder avoids that.
     let dir = list.path().parent().expect("in a folder").to_path_buf();
     let name = list.path().file_name().expect("has a name").to_string_lossy().into_owned();
-    ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(&std::path::absolute(path)?)).args(["-map", "0:V:0", "-an", "-vf", &format!("scale=320:-2,select='gt(scene,{threshold:.3})',metadata=print:file={name}"), "-f", "null", "-"]);
+    ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(&std::path::absolute(path)?)).args([
+        "-map",
+        "0:V:0",
+        "-an",
+        "-vf",
+        &format!("scale=320:-2,select='gt(scene,{threshold:.3})',metadata=print:file={name}"),
+        "-f",
+        "null",
+        "-",
+    ]);
     c.current_dir(dir);
     ffmpeg::run(c, cancel, progress)?;
     let s = std::fs::read_to_string(list.path())?;

@@ -23,7 +23,10 @@ use std::{
     io::Write,
     path::{Path, PathBuf},
     process::Stdio,
-    sync::{Mutex, atomic::{AtomicUsize, Ordering}},
+    sync::{
+        Mutex,
+        atomic::{AtomicUsize, Ordering},
+    },
 };
 
 const VERSION: &str = "1.0.0";
@@ -34,7 +37,11 @@ type Job = Box<dyn Fn() -> (Asset, Stereo) + Send + Sync>;
 fn slug(s: &str) -> String {
     let mut o = String::new();
     for c in s.to_lowercase().chars() {
-        if c.is_ascii_alphanumeric() { o.push(c) } else if !o.ends_with('-') { o.push('-') }
+        if c.is_ascii_alphanumeric() {
+            o.push(c)
+        } else if !o.ends_with('-') {
+            o.push('-')
+        }
     }
     o.trim_matches('-').into()
 }
@@ -42,14 +49,22 @@ fn slug(s: &str) -> String {
 fn base(id: String, name: &str, kind: &str, category: &str) -> Asset {
     Asset {
         file: format!("{id}.ogg"),
-        source: format!("Composed and synthesized for BakuEdit by the program in crates/synth, version {VERSION}, seed “{id}”. No recordings or samples were used."),
+        source: format!(
+            "Composed and synthesized for BakuEdit by the program in crates/synth, version {VERSION}, seed “{id}”. No recordings or samples were used."
+        ),
         id,
         name: name.into(),
         kind: kind.into(),
         category: category.into(),
         format: "ogg".into(),
         author: AUTHOR.into(),
-        license: License { id: "CC0-1.0".into(), url: "https://creativecommons.org/publicdomain/zero/1.0/".into(), commercial: true, redistribution: true, attribution: String::new() },
+        license: License {
+            id: "CC0-1.0".into(),
+            url: "https://creativecommons.org/publicdomain/zero/1.0/".into(),
+            commercial: true,
+            redistribution: true,
+            attribution: String::new(),
+        },
         ..Default::default()
     }
 }
@@ -107,7 +122,35 @@ fn trim(s: &mut Stereo, keep: bool) {
 fn encode(s: &Stereo, to: &Path, rate: &str) {
     let mut c = ffmpeg::command(&ffmpeg::ffmpeg().expect("FFmpeg"));
     // Without a random serial number, the same sound always gives the same file.
-    c.args(["-y", "-v", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-map_metadata", "-1", "-c:a", "libopus", "-b:a", rate, "-application", "audio", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-serial_offset", "1"]).arg(to).stdin(Stdio::piped());
+    c.args([
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "f32le",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-i",
+        "-",
+        "-map_metadata",
+        "-1",
+        "-c:a",
+        "libopus",
+        "-b:a",
+        rate,
+        "-application",
+        "audio",
+        "-fflags",
+        "+bitexact",
+        "-flags:a",
+        "+bitexact",
+        "-serial_offset",
+        "1",
+    ])
+    .arg(to)
+    .stdin(Stdio::piped());
     let mut child = c.spawn().expect("start FFmpeg");
     let b: Vec<u8> = s.iter().flatten().flat_map(|v| v.to_le_bytes()).collect();
     child.stdin.take().expect("piped").write_all(&b).expect("write");
@@ -132,7 +175,11 @@ fn pack_of(a: &Asset, first: bool) -> &'static str {
     }
 }
 const PACKS: [(&str, &str, &str); 10] = [
-    ("essentials", "BakuEdit Essentials", "A small start: music for common videos, interface sounds and transitions. It comes with the app."),
+    (
+        "essentials",
+        "BakuEdit Essentials",
+        "A small start: music for common videos, interface sounds and transitions. It comes with the app.",
+    ),
     ("cinematic-music", "Cinematic Music Pack", "Cinematic, suspense, documentary, emotional and ambient music"),
     ("creator-music", "Creator Music Pack", "Lo-fi, upbeat, travel, acoustic, hip-hop and relaxing music"),
     ("fitness-music", "Fitness Music Pack", "Fitness, rock and electronic music with gym and sports effects"),
@@ -202,7 +249,8 @@ fn main() {
     let mut assets: Vec<Asset> = done.into_iter().map(|d| d.1).collect();
     for a in &mut assets {
         // Of transitions, the first of each family is essential.
-        let family = if a.kind == "transition" { a.name.split([',', ' ']).take(2).collect::<Vec<_>>().join(" ") } else { a.category.clone() };
+        let family =
+            if a.kind == "transition" { a.name.split([',', ' ']).take(2).collect::<Vec<_>>().join(" ") } else { a.category.clone() };
         let first = firsts.insert((a.kind.clone(), family));
         a.pack = pack_of(a, first).into();
         a.check().expect("complete entry");
@@ -211,7 +259,15 @@ fn main() {
     for (id, name, text) in PACKS {
         let own: Vec<Asset> = assets.iter().filter(|a| a.pack == id).cloned().collect();
         let files: Vec<PathBuf> = own.iter().map(|a| out.join(&a.file)).collect();
-        let mut p = Pack { id: id.into(), name: name.into(), version: VERSION.into(), description: text.into(), author: AUTHOR.into(), assets: own, ..Default::default() };
+        let mut p = Pack {
+            id: id.into(),
+            name: name.into(),
+            version: VERSION.into(),
+            description: text.into(),
+            author: AUTHOR.into(),
+            assets: own,
+            ..Default::default()
+        };
         let file = format!("{id}-{VERSION}.bakupack");
         build_pack(p.clone(), &files, &out.join(&file), &Cancel::default()).expect("build the pack");
         p.size = out.join(&file).metadata().expect("written").len();
@@ -226,7 +282,14 @@ fn main() {
     assets.iter().for_each(|a| *count.entry(&a.kind).or_default() += 1);
     println!("{count:?}");
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let c = Catalog { format: "bakuedit-catalog".into(), format_version: 1, name: "BakuEdit audio library".into(), updated: std::env::var("BAKUEDIT_CATALOG_DATE").unwrap_or_default(), packs: packs.clone(), assets: assets.clone() };
+    let c = Catalog {
+        format: "bakuedit-catalog".into(),
+        format_version: 1,
+        name: "BakuEdit audio library".into(),
+        updated: std::env::var("BAKUEDIT_CATALOG_DATE").unwrap_or_default(),
+        packs: packs.clone(),
+        assets: assets.clone(),
+    };
     let text = serde_json::to_string(&c).expect("catalog");
     Catalog::parse(&text).expect("valid catalog");
     std::fs::write(out.join("catalog.json"), &text).expect("write");
@@ -238,7 +301,11 @@ fn main() {
 
 fn names() -> &'static Vec<String> {
     static N: std::sync::LazyLock<Vec<String>> = std::sync::LazyLock::new(|| {
-        music::STYLES.iter().flat_map(|s| s.names.iter().map(|n| format!("music-{}", slug(n)))).chain(sfx::all().iter().map(|f| format!("{}-{}", f.kind, slug(&f.name)))).collect()
+        music::STYLES
+            .iter()
+            .flat_map(|s| s.names.iter().map(|n| format!("music-{}", slug(n))))
+            .chain(sfx::all().iter().map(|f| format!("{}-{}", f.kind, slug(&f.name))))
+            .collect()
     });
     &N
 }
@@ -266,7 +333,9 @@ fn bands(s: &Stereo) -> Vec<f32> {
         let f = 50.0 * 2f32.powf(b as f32 * 0.55);
         let mut m: Mono = s.iter().map(|x| x[0] + x[1]).collect();
         bandpass(&mut m, f, 2.0);
-        out.extend(m.chunks(part).take(8).map(|c| (10.0 * (c.iter().map(|x| x * x).sum::<f32>() / c.len() as f32 + 1e-9).log10()).max(-70.0)));
+        out.extend(
+            m.chunks(part).take(8).map(|c| (10.0 * (c.iter().map(|x| x * x).sum::<f32>() / c.len() as f32 + 1e-9).log10()).max(-70.0)),
+        );
     }
     out
 }
@@ -289,8 +358,17 @@ Every file is checked by the program: it can be decoded, is not silent, does not
     for p in packs {
         let own: Vec<&Asset> = assets.iter().filter(|a| a.pack == p.id).collect();
         let list: Vec<_> = own.iter().map(|a| serde_json::json!({ "id": a.id, "name": a.name, "file": a.file, "sha256": a.sha256, "author": a.author, "source": a.source, "license": a.license })).collect();
-        std::fs::write(dir.join(format!("{}.json", p.id)), serde_json::to_string_pretty(&serde_json::json!({ "pack": p.id, "version": p.version, "records": list })).expect("json") + "\n").expect("write");
-        md += &format!("\n## {}\n\n{}\n\nLicense of all {} sounds: CC0-1.0. Author: {AUTHOR}. Commercial use: yes. Redistribution: yes. Attribution: not required.\n\n| Sound | Category | Length | SHA-256 |\n| --- | --- | --- | --- |\n", p.name, p.description, own.len());
+        std::fs::write(
+            dir.join(format!("{}.json", p.id)),
+            serde_json::to_string_pretty(&serde_json::json!({ "pack": p.id, "version": p.version, "records": list })).expect("json") + "\n",
+        )
+        .expect("write");
+        md += &format!(
+            "\n## {}\n\n{}\n\nLicense of all {} sounds: CC0-1.0. Author: {AUTHOR}. Commercial use: yes. Redistribution: yes. Attribution: not required.\n\n| Sound | Category | Length | SHA-256 |\n| --- | --- | --- | --- |\n",
+            p.name,
+            p.description,
+            own.len()
+        );
         for a in own {
             md += &format!("| {} | {} | {:.1} s | `{}…` |\n", a.name, a.category, a.duration, &a.sha256[..12]);
         }

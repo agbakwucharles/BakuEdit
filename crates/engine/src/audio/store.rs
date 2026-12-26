@@ -105,7 +105,12 @@ fn filters(a: &AudioProps, tempo: f64) -> Vec<String> {
         f.push(format!("afftdn=nr={:.1}:nf=FLOOR", 6.0 + a.denoise.min(1.0) * 34.0));
     }
     if a.voice {
-        f.extend(["highpass=f=85".into(), "equalizer=f=250:t=q:w=1:g=-2.5".into(), "equalizer=f=3200:t=q:w=1:g=3.5".into(), "equalizer=f=9000:t=q:w=0.8:g=2".into()]);
+        f.extend([
+            "highpass=f=85".into(),
+            "equalizer=f=250:t=q:w=1:g=-2.5".into(),
+            "equalizer=f=3200:t=q:w=1:g=3.5".into(),
+            "equalizer=f=9000:t=q:w=0.8:g=2".into(),
+        ]);
         f.push("acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=2".into());
     }
     for (g, spec) in a.eq.iter().zip(["bass=f=110", "equalizer=f=500:t=q:w=0.9", "equalizer=f=2500:t=q:w=0.9", "treble=f=8000"]) {
@@ -115,7 +120,12 @@ fn filters(a: &AudioProps, tempo: f64) -> Vec<String> {
     }
     if a.compress > 0.0 {
         let c = a.compress.min(1.0);
-        f.push(format!("acompressor=threshold={:.1}dB:ratio={:.2}:attack=12:release=200:makeup={:.2}", -8.0 - 24.0 * c, 1.5 + 4.5 * c, 1.0 + 1.6 * c));
+        f.push(format!(
+            "acompressor=threshold={:.1}dB:ratio={:.2}:attack=12:release=200:makeup={:.2}",
+            -8.0 - 24.0 * c,
+            1.5 + 4.5 * c,
+            1.0 + 1.6 * c
+        ));
     }
     let mut t = tempo;
     if a.pitch != 0.0 {
@@ -192,7 +202,25 @@ impl Store {
             let mut c = ffmpeg::base()?;
             ffmpeg::guard(&mut c).arg("-i").arg(ffmpeg::url(Path::new(&m.path)));
             // Keeps sound that starts later than the picture in place.
-            c.args(["-map", "0:a:0", "-vn", "-sn", "-dn", "-af", "aresample=async=1:first_pts=0", "-ac", "2", "-ar", "48000", "-c:a", "pcm_f32le", "-f", "f32le", "-y"]).arg(ffmpeg::url(tmp));
+            c.args([
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-sn",
+                "-dn",
+                "-af",
+                "aresample=async=1:first_pts=0",
+                "-ac",
+                "2",
+                "-ar",
+                "48000",
+                "-c:a",
+                "pcm_f32le",
+                "-f",
+                "f32le",
+                "-y",
+            ])
+            .arg(ffmpeg::url(tmp));
             let total = crate::time::seconds(m.duration).max(0.1);
             ffmpeg::run(c, cancel, |s| progress(s / total)).map(drop)
         })
@@ -215,7 +243,20 @@ impl Store {
         }
         let pcm = self.make(&path, cancel, |tmp| {
             let mut c = ffmpeg::base()?;
-            c.args(["-f", "f32le", "-ar", "48000", "-ac", "2", "-ss", &format!("{}", offset as f64 / RATE as f64), "-t", &format!("{}", len as f64 / RATE as f64), "-i"]).arg(ffmpeg::url(&source));
+            c.args([
+                "-f",
+                "f32le",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-ss",
+                &format!("{}", offset as f64 / RATE as f64),
+                "-t",
+                &format!("{}", len as f64 / RATE as f64),
+                "-i",
+            ])
+            .arg(ffmpeg::url(&source));
             c.args(["-af", &f, "-ac", "2", "-ar", "48000", "-c:a", "pcm_f32le", "-f", "f32le", "-y"]).arg(ffmpeg::url(tmp));
             ffmpeg::run(c, cancel, |_| {}).map(drop)
         })?;

@@ -84,16 +84,28 @@ impl Files<'_> {
             m.rel_path = if m.path.is_empty() { None } else { relative(&dir, Path::new(&m.path)) };
         }
         write_atomic(path, &serde_json::to_string_pretty(p)?)?;
-        self.db.opened(&path.to_string_lossy(), &p.id, &p.name, &serde_json::json!({ "width": p.settings.width, "height": p.settings.height }))?;
+        self.db.opened(
+            &path.to_string_lossy(),
+            &p.id,
+            &p.name,
+            &serde_json::json!({ "width": p.settings.width, "height": p.settings.height }),
+        )?;
         self.discard(&p.id)
     }
 
     pub fn open(&self, path: &Path) -> Result<Opened> {
         let path = std::path::absolute(path)?;
-        let s = std::fs::read_to_string(&path).map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { Error::NotFound(format!("The project {}", path.display())) } else { e.into() })?;
+        let s = std::fs::read_to_string(&path).map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound { Error::NotFound(format!("The project {}", path.display())) } else { e.into() }
+        })?;
         let mut project = Project::parse(&s)?;
         let (missing, changed) = locate(&mut project, path.parent());
-        self.db.opened(&path.to_string_lossy(), &project.id, &project.name, &serde_json::json!({ "width": project.settings.width, "height": project.settings.height }))?;
+        self.db.opened(
+            &path.to_string_lossy(),
+            &project.id,
+            &project.name,
+            &serde_json::json!({ "width": project.settings.width, "height": project.settings.height }),
+        )?;
         Ok(Opened { path: path.to_string_lossy().into_owned(), project, missing, changed })
     }
 
@@ -101,7 +113,10 @@ impl Files<'_> {
     pub fn autosave(&self, p: &Project, path: Option<&str>) -> Result<()> {
         let dir = self.data.join("autosave");
         std::fs::create_dir_all(&dir)?;
-        write_atomic(&dir.join(format!("{}.json", sanitize(&p.id))), &serde_json::to_string(&Autosave { path: path.map(Into::into), at: now(), project: serde_json::to_value(p)? })?)
+        write_atomic(
+            &dir.join(format!("{}.json", sanitize(&p.id))),
+            &serde_json::to_string(&Autosave { path: path.map(Into::into), at: now(), project: serde_json::to_value(p)? })?,
+        )
     }
     pub fn discard(&self, id: &str) -> Result<()> {
         let f = self.data.join("autosave").join(format!("{}.json", sanitize(id)));
@@ -117,7 +132,12 @@ impl Files<'_> {
             .filter(|f| f.path().extension().is_some_and(|e| e == "json"))
             .filter_map(|f| {
                 let a: Autosave = serde_json::from_str(&std::fs::read_to_string(f.path()).ok()?).ok()?;
-                Some(Recovery { id: a.project["id"].as_str()?.into(), name: a.project["name"].as_str().unwrap_or("").into(), path: a.path, at: a.at })
+                Some(Recovery {
+                    id: a.project["id"].as_str()?.into(),
+                    name: a.project["name"].as_str().unwrap_or("").into(),
+                    path: a.path,
+                    at: a.at,
+                })
             })
             .collect();
         out.sort_by_key(|r| -r.at);
@@ -131,7 +151,12 @@ impl Files<'_> {
         Ok(Opened { path: a.path.unwrap_or_default(), project, missing, changed })
     }
     pub fn backup_list(&self, id: &str) -> Vec<(String, i64)> {
-        let mut v: Vec<(String, i64)> = std::fs::read_dir(self.backups(id)).into_iter().flatten().flatten().filter_map(|f| Some((f.path().to_string_lossy().into_owned(), f.path().file_stem()?.to_str()?.parse().ok()?))).collect();
+        let mut v: Vec<(String, i64)> = std::fs::read_dir(self.backups(id))
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter_map(|f| Some((f.path().to_string_lossy().into_owned(), f.path().file_stem()?.to_str()?.parse().ok()?)))
+            .collect();
         v.sort_by_key(|x| -x.1);
         v
     }
@@ -256,7 +281,8 @@ pub fn archive(p: &Project, to: &Path, h: &Handle) -> Result<Archived> {
             drop(std::fs::remove_file(to.with_extension("part")));
             return Err(Error::NotFound(format!("The media file {}", from.display())));
         }
-        let clean: String = m.name.chars().map(|c| if c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | ' ') { c } else { '_' }).collect();
+        let clean: String =
+            m.name.chars().map(|c| if c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | ' ') { c } else { '_' }).collect();
         let clean = clean.trim_matches(['.', ' ']).to_string();
         let name = format!("media/{:03}-{}", i + 1, if clean.is_empty() { "file" } else { &clean });
         h.progress(done as f64 / total as f64, format!("Packing {}", m.name));

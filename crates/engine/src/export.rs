@@ -2,8 +2,7 @@
 
 use crate::{
     audio::{
-        RATE, Sample,
-        analyze,
+        RATE, Sample, analyze,
         mixer::{Mixer, sounding},
         store::Store,
     },
@@ -100,7 +99,9 @@ impl Settings {
             }
         }
         let ok = match self.format.as_str() {
-            "mp4" => matches!(self.video.as_str(), "h264" | "hevc" | "av1") && matches!(self.audio.as_str(), "aac" | "mp3" | "opus" | "none"),
+            "mp4" => {
+                matches!(self.video.as_str(), "h264" | "hevc" | "av1") && matches!(self.audio.as_str(), "aac" | "mp3" | "opus" | "none")
+            }
             "mov" => matches!(self.video.as_str(), "h264" | "hevc" | "prores") && matches!(self.audio.as_str(), "aac" | "pcm" | "none"),
             "webm" => matches!(self.video.as_str(), "vp9" | "av1") && matches!(self.audio.as_str(), "opus" | "none"),
             "mkv" => matches!(self.video.as_str(), "h264" | "hevc" | "av1" | "vp9" | "prores"),
@@ -110,7 +111,10 @@ impl Settings {
         if !ok {
             return invalid(format!("{} files cannot hold {} with {}.", self.format.to_uppercase(), self.video, self.audio));
         }
-        if self.transparent && self.has_video() && !(self.format == "png" || self.video == "prores" || (self.video == "vp9" && self.format == "webm")) {
+        if self.transparent
+            && self.has_video()
+            && !(self.format == "png" || self.video == "prores" || (self.video == "vp9" && self.format == "webm"))
+        {
             return invalid("Transparency needs ProRes in MOV, VP9 in WebM, or a PNG sequence.");
         }
         Ok(())
@@ -130,7 +134,14 @@ fn video_encoder(s: &Settings, caps: &Capabilities, log: &mut Vec<String>) -> Re
     let q = s.quality.clamp(1, 100) as f64 / 100.0;
     let rate = |a: &mut Vec<String>| {
         if s.bitrate > 0 {
-            a.extend(["-b:v".into(), format!("{}k", s.bitrate), "-maxrate".into(), format!("{}k", s.bitrate * 3 / 2), "-bufsize".into(), format!("{}k", s.bitrate * 2)]);
+            a.extend([
+                "-b:v".into(),
+                format!("{}k", s.bitrate),
+                "-maxrate".into(),
+                format!("{}k", s.bitrate * 3 / 2),
+                "-bufsize".into(),
+                format!("{}k", s.bitrate * 2),
+            ]);
             true
         } else {
             false
@@ -174,13 +185,28 @@ fn video_encoder(s: &Settings, caps: &Capabilities, log: &mut Vec<String>) -> Re
         x => return invalid(format!("The codec {x} is not known.")),
     };
     let Some(name) = names.iter().find(|n| caps.encoders.contains(**n)) else {
-        return Err(Error::Unavailable(format!("This FFmpeg cannot write {}. Install a build with {}, or choose another codec.", s.video, names[0])));
+        return Err(Error::Unavailable(format!(
+            "This FFmpeg cannot write {}. Install a build with {}, or choose another codec.",
+            s.video, names[0]
+        )));
     };
     if *name != names[0] {
         log.push(format!("{} is not part of this FFmpeg. Using {name}.", names[0]));
     }
     match *name {
-        "prores_ks" => a.extend(["-profile:v".into(), if s.transparent { "4444" } else if q > 0.75 { "hq" } else { "standard" }.into(), "-vendor".into(), "apl0".into()]),
+        "prores_ks" => a.extend([
+            "-profile:v".into(),
+            if s.transparent {
+                "4444"
+            } else if q > 0.75 {
+                "hq"
+            } else {
+                "standard"
+            }
+            .into(),
+            "-vendor".into(),
+            "apl0".into(),
+        ]),
         "libx264" | "libx265" => {
             a.extend(["-preset".into(), "medium".into()]);
             if !rate(&mut a) {
@@ -255,7 +281,9 @@ pub fn mixdown(p: &Project, sequence: &str, store: &Arc<Store>, from: Ticks, to:
     let clips = sounding(p, sequence);
     let n = clips.len().max(1) as f64;
     for (i, (c, m)) in clips.iter().enumerate() {
-        store.prepare(c, m, &h.cancel, &mut |x| h.progress(share * 0.6 * (i as f64 + x) / n, format!("Preparing the sound of {}", m.name)))?;
+        store.prepare(c, m, &h.cancel, &mut |x| {
+            h.progress(share * 0.6 * (i as f64 + x) / n, format!("Preparing the sound of {}", m.name))
+        })?;
     }
     let mut mixer = Mixer::new(store.clone());
     let (a, b) = (to_samples(from, RATE), to_samples(to, RATE));
@@ -290,7 +318,12 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     if to <= from {
         return invalid("There is nothing to export in this range.");
     }
-    let missing: Vec<&str> = p.media.iter().filter(|m| m.placeholder.is_none() && !Path::new(&m.path).is_file() && used(&p, &m.id)).map(|m| m.name.as_str()).collect();
+    let missing: Vec<&str> = p
+        .media
+        .iter()
+        .filter(|m| m.placeholder.is_none() && !Path::new(&m.path).is_file() && used(&p, &m.id))
+        .map(|m| m.name.as_str())
+        .collect();
     if !missing.is_empty() {
         return invalid(format!("These files are missing: {}. Relink them before the export.", missing.join(", ")));
     }
@@ -345,7 +378,18 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     let mut encoder = String::from("sound only");
     let (iw, ih) = inner(&p, s);
     if s.has_video() {
-        c.args(["-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{iw}x{ih}"), "-framerate", &format!("{}/{}", s.fps.num, s.fps.den), "-i", "pipe:0"]);
+        c.args([
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgba",
+            "-s",
+            &format!("{iw}x{ih}"),
+            "-framerate",
+            &format!("{}/{}", s.fps.num, s.fps.den),
+            "-i",
+            "pipe:0",
+        ]);
     }
     if with_sound {
         c.args(["-f", "f32le", "-ar", "48000", "-ac", "2", "-i"]).arg(ffmpeg::url(&mix));
@@ -363,13 +407,26 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
         } else {
             let b = crate::model::color(&p.settings.background).map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8);
             log.push(format!("The project has another shape. It is drawn at {iw}×{ih} with bars around it."));
-            format!("pad={}:{}:(ow-iw)/2:(oh-ih)/2:color=0x{:02x}{:02x}{:02x}@{},", s.width, s.height, b[0], b[1], b[2], if s.transparent { 0 } else { 1 })
+            format!(
+                "pad={}:{}:(ow-iw)/2:(oh-ih)/2:color=0x{:02x}{:02x}{:02x}@{},",
+                s.width,
+                s.height,
+                b[0],
+                b[1],
+                b[2],
+                if s.transparent { 0 } else { 1 }
+            )
         };
         let color = "scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int";
         match s.format.as_str() {
             "gif" => {
                 encoder = "gif".into();
-                c.args(["-filter_complex", &format!("[0:v]{pad}split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a"), "-loop", "0"]);
+                c.args([
+                    "-filter_complex",
+                    &format!("[0:v]{pad}split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a"),
+                    "-loop",
+                    "0",
+                ]);
             }
             "png" => {
                 encoder = "png".into();
@@ -410,20 +467,37 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     }
     if embed {
         let i = sound_index + usize::from(with_sound);
-        c.args(["-map", &format!("{i}:s"), "-c:s", match s.format.as_str() { "mp4" | "mov" => "mov_text", "webm" => "webvtt", _ => "srt" }]);
+        c.args([
+            "-map",
+            &format!("{i}:s"),
+            "-c:s",
+            match s.format.as_str() {
+                "mp4" | "mov" => "mov_text",
+                "webm" => "webvtt",
+                _ => "srt",
+            },
+        ]);
     }
     if matches!(s.format.as_str(), "mp4" | "mov" | "m4a") {
         c.args(["-movflags", "+faststart"]);
     }
     c.args(["-metadata", &format!("title={}", p.name), "-metadata", "comment=Made with BakuEdit"]);
     // Written beside the target and renamed at the end, so that a failed export never looks like a finished one.
-    let part = if s.format == "png" { folder.join("frame_%06d.png") } else { folder.join(format!(".bakuedit-{}.part.{}", uuid::Uuid::new_v4().simple(), s.format)) };
+    let part = if s.format == "png" {
+        folder.join("frame_%06d.png")
+    } else {
+        folder.join(format!(".bakuedit-{}.part.{}", uuid::Uuid::new_v4().simple(), s.format))
+    };
     c.arg("-y").arg(ffmpeg::url(&part));
     for l in log {
         h.log(l);
     }
     h.log(format!("Encoder: {encoder}, {frames} frames at {}×{}", s.width, s.height));
-    let r = if s.has_video() { pictures(&p, sequence, s, from, frames, c, memory_mb, h, share) } else { ffmpeg::run(c, &h.cancel, |x| h.progress(share + (1.0 - share) * x / seconds(to - from), "Writing sound")).map(drop) };
+    let r = if s.has_video() {
+        pictures(&p, sequence, s, from, frames, c, memory_mb, h, share)
+    } else {
+        ffmpeg::run(c, &h.cancel, |x| h.progress(share + (1.0 - share) * x / seconds(to - from), "Writing sound")).map(drop)
+    };
     if let Err(e) = r {
         if s.format == "png" {
             for f in std::fs::read_dir(&folder)?.flatten().filter(|f| f.file_name().to_string_lossy().starts_with("frame_")) {
@@ -442,7 +516,14 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     } else {
         let checked = crate::media::probe::probe(&part);
         match checked {
-            Ok(m) => h.log(format!("Checked the file: {:.3} s, {}×{}, {} {}", seconds(m.duration), m.width, m.height, m.video_codec, m.audio_codec)),
+            Ok(m) => h.log(format!(
+                "Checked the file: {:.3} s, {}×{}, {} {}",
+                seconds(m.duration),
+                m.width,
+                m.height,
+                m.video_codec,
+                m.audio_codec
+            )),
             Err(e) => {
                 drop(std::fs::remove_file(&part));
                 return Err(Error::Ffmpeg(format!("The finished file could not be read back: {e}")));
@@ -469,7 +550,16 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     }
     let took = began.elapsed().as_secs_f64();
     h.log(format!("Finished in {took:.1} s."));
-    Ok(Report { path: s.path.clone(), size, frames: if s.has_video() { frames } else { 0 }, duration: seconds(if s.has_video() { length } else { to - from }), seconds: took, fps: frames as f64 / took, encoder, extra })
+    Ok(Report {
+        path: s.path.clone(),
+        size,
+        frames: if s.has_video() { frames } else { 0 },
+        duration: seconds(if s.has_video() { length } else { to - from }),
+        seconds: took,
+        fps: frames as f64 / took,
+        encoder,
+        extra,
+    })
 }
 
 /// Whether a clip that can be seen or heard uses this media
@@ -478,7 +568,17 @@ fn used(p: &Project, media: &str) -> bool {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn pictures(p: &Project, sequence: &str, s: &Settings, from: Ticks, frames: i64, mut c: std::process::Command, memory_mb: usize, h: &Handle, share: f64) -> Result<()> {
+fn pictures(
+    p: &Project,
+    sequence: &str,
+    s: &Settings,
+    from: Ticks,
+    frames: i64,
+    mut c: std::process::Command,
+    memory_mb: usize,
+    h: &Handle,
+    share: f64,
+) -> Result<()> {
     let mut r = Renderer::new(memory_mb << 20, false)?;
     h.log(format!("Graphics: {} ({}){}", r.gpu.name, r.gpu.backend, if r.gpu.software { ", software rendering" } else { "" }));
     c.stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped());

@@ -5,7 +5,10 @@ use serde_json::Value;
 use std::time::{Duration, Instant};
 
 fn info(path: &str) -> Value {
-    let o = ffmpeg::command(&ffmpeg::ffprobe().unwrap()).args(["-v", "error", "-show_streams", "-show_format", "-of", "json", path]).output().unwrap();
+    let o = ffmpeg::command(&ffmpeg::ffprobe().unwrap())
+        .args(["-v", "error", "-show_streams", "-show_format", "-of", "json", path])
+        .output()
+        .unwrap();
     serde_json::from_slice(&o.stdout).unwrap()
 }
 fn stream<'a>(i: &'a Value, kind: &str) -> Option<&'a Value> {
@@ -51,7 +54,13 @@ fn colors_survive_an_export() {
 fn formats_and_codecs() {
     let m = numbered("fmt.mp4", 128, 72, "30", 30, &H264);
     let s = tone("fmts.wav", 440.0, 1.0, 0.4);
-    let mut p = project(128, 72, rate(30, 1), &[&m, &s], vec![track("v", TrackKind::Video, vec![clip("a", &m, 0, SEC)]), track("s", TrackKind::Audio, vec![clip("b", &s, 0, SEC)])]);
+    let mut p = project(
+        128,
+        72,
+        rate(30, 1),
+        &[&m, &s],
+        vec![track("v", TrackKind::Video, vec![clip("a", &m, 0, SEC)]), track("s", TrackKind::Audio, vec![clip("b", &s, 0, SEC)])],
+    );
     p.settings.background = "#102030".into();
     let lab = lab();
     let caps = ffmpeg::capabilities().unwrap();
@@ -70,7 +79,17 @@ fn formats_and_codecs() {
         ("f.flac", "flac", "", "flac", "", "flac"),
         ("f.ogg", "ogg", "", "opus", "", "opus"),
     ] {
-        let r = lab.export(&p, export::Settings { format: format.into(), video: video.into(), audio: audio.into(), ..settings(file, 128, 72, rate(30, 1)) }).unwrap_or_else(|e| panic!("{file}: {e}"));
+        let r = lab
+            .export(
+                &p,
+                export::Settings {
+                    format: format.into(),
+                    video: video.into(),
+                    audio: audio.into(),
+                    ..settings(file, 128, 72, rate(30, 1))
+                },
+            )
+            .unwrap_or_else(|e| panic!("{file}: {e}"));
         let i = info(&r.path);
         assert_eq!(stream(&i, "video").map_or("", |s| s["codec_name"].as_str().unwrap()), vname, "{file}");
         let a = stream(&i, "audio").map_or("", |s| s["codec_name"].as_str().unwrap());
@@ -103,7 +122,8 @@ fn other_sizes_rates_and_ranges() {
     let m = numbered("sz.mp4", 320, 180, "30", 90, &H264);
     let p = project(320, 180, rate(30, 1), &[&m], vec![track("v", TrackKind::Video, vec![clip("a", &m, 0, 3 * SEC)])]);
     let lab = lab();
-    let r = lab.export(&p, export::Settings { start: Some(SEC), end: Some(2 * SEC), ..settings("half.mp4", 640, 360, rate(60, 1)) }).unwrap();
+    let r =
+        lab.export(&p, export::Settings { start: Some(SEC), end: Some(2 * SEC), ..settings("half.mp4", 640, 360, rate(60, 1)) }).unwrap();
     let f = decode(&r.path, 640, 360);
     assert_eq!(f.len(), 60);
     assert_eq!((number(&f[0], 640, 360), number(&f[59], 640, 360)), (30, 59));
@@ -119,22 +139,57 @@ fn transparency() {
     let p = project(64, 64, rate(30, 1), &[], vec![track("v", TrackKind::Overlay, vec![c])]);
     let lab = lab();
     for (file, format, video) in [("t.mov", "mov", "prores"), ("t.webm", "webm", "vp9")] {
-        let r = lab.export(&p, export::Settings { format: format.into(), video: video.into(), transparent: true, audio: "none".into(), ..settings(file, 64, 64, rate(30, 1)) }).unwrap();
+        let r = lab
+            .export(
+                &p,
+                export::Settings {
+                    format: format.into(),
+                    video: video.into(),
+                    transparent: true,
+                    audio: "none".into(),
+                    ..settings(file, 64, 64, rate(30, 1))
+                },
+            )
+            .unwrap();
         let m = media(std::path::Path::new(&r.path));
         assert!(m.has_alpha, "{file}: {m:?}");
         // Read back by the app itself, over blue
-        let q = project(64, 64, rate(30, 1), &[&m], vec![track("b", TrackKind::Video, vec![solid("b", "#0000ff", 0, SEC / 3)]), track("v", TrackKind::Overlay, vec![clip("m", &m, 0, SEC / 3)])]);
+        let q = project(
+            64,
+            64,
+            rate(30, 1),
+            &[&m],
+            vec![
+                track("b", TrackKind::Video, vec![solid("b", "#0000ff", 0, SEC / 3)]),
+                track("v", TrackKind::Overlay, vec![clip("m", &m, 0, SEC / 3)]),
+            ],
+        );
         let b = renderer().pixels(&q, "main", 0, 64, 64, &Options::default()).unwrap();
         assert!(near(px(&b, 64, 3, 3), [0, 0, 255, 255], 4), "{file} {:?}", px(&b, 64, 3, 3));
         assert!(near(px(&b, 64, 32, 32), [128, 0, 128, 255], 8), "{file} {:?}", px(&b, 64, 32, 32));
     }
-    assert!(lab.export(&p, export::Settings { transparent: true, ..settings("t.mp4", 64, 64, rate(30, 1)) }).is_err(), "H.264 has no transparency");
+    assert!(
+        lab.export(&p, export::Settings { transparent: true, ..settings("t.mp4", 64, 64, rate(30, 1)) }).is_err(),
+        "H.264 has no transparency"
+    );
 }
 
 #[test]
 fn captions_embedded_beside_and_burned() {
-    let words = |id: &str, s: &str, from: Ticks| Clip { kind: ClipKind::Caption, ..title(id, Text { content: s.into(), ..Default::default() }, from, SEC) };
-    let p = project(320, 180, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("b", "#202020", 0, 2 * SEC)]), track("c", TrackKind::Caption, vec![words("x", "Hello there", 0), words("y", "Second line", SEC)])]);
+    let words = |id: &str, s: &str, from: Ticks| Clip {
+        kind: ClipKind::Caption,
+        ..title(id, Text { content: s.into(), ..Default::default() }, from, SEC)
+    };
+    let p = project(
+        320,
+        180,
+        rate(30, 1),
+        &[],
+        vec![
+            track("v", TrackKind::Video, vec![solid("b", "#202020", 0, 2 * SEC)]),
+            track("c", TrackKind::Caption, vec![words("x", "Hello there", 0), words("y", "Second line", SEC)]),
+        ],
+    );
     let lab = lab();
     let bright = |path: &str| decode(path, 320, 180)[10].as_chunks::<4>().0.iter().filter(|p| p[0] > 200).count();
     let r = lab.export(&p, export::Settings { captions: "burn".into(), ..settings("cb.mp4", 320, 180, rate(30, 1)) }).unwrap();
@@ -144,7 +199,8 @@ fn captions_embedded_beside_and_burned() {
     let srt = r.extra.iter().find(|e| e.ends_with(".srt")).unwrap();
     assert!(std::fs::read_to_string(srt).unwrap().contains("00:00:01,000 --> 00:00:02,000\nSecond line"));
     for (f, x) in [("ce.mp4", "mp4"), ("ce.mkv", "mkv")] {
-        let r = lab.export(&p, export::Settings { captions: "embed".into(), format: x.into(), ..settings(f, 320, 180, rate(30, 1)) }).unwrap();
+        let r =
+            lab.export(&p, export::Settings { captions: "embed".into(), format: x.into(), ..settings(f, 320, 180, rate(30, 1)) }).unwrap();
         assert!(stream(&info(&r.path), "subtitle").is_some(), "{f}");
         assert_eq!(bright(&r.path), 0);
     }
@@ -166,18 +222,23 @@ fn cancelling_and_failing_leave_nothing_behind() {
     l.jobs.cancel(id);
     assert_eq!(l.jobs.wait(id).unwrap().state, State::Cancelled);
     assert!(t.elapsed() < Duration::from_secs(5));
-    let left: Vec<_> = std::fs::read_dir(DIR.path()).unwrap().flatten().filter(|f| f.file_name().to_string_lossy().starts_with("cancel")).collect();
+    let left: Vec<_> =
+        std::fs::read_dir(DIR.path()).unwrap().flatten().filter(|f| f.file_name().to_string_lossy().starts_with("cancel")).collect();
     assert!(left.is_empty() && !std::path::Path::new(&path).exists(), "{left:?}");
 
     // An existing file survives a failed export.
     let m = Media { path: "/nowhere/x.mp4".into(), ..numbered("fail.mp4", 64, 36, "30", 30, &H264) };
     let keep = settings("keep.mp4", 64, 36, rate(30, 1));
     std::fs::write(&keep.path, "precious").unwrap();
-    let e = l.export(&project(64, 36, rate(30, 1), &[&m], vec![track("v", TrackKind::Video, vec![clip("a", &m, 0, SEC)])]), keep.clone()).unwrap_err();
+    let e = l
+        .export(&project(64, 36, rate(30, 1), &[&m], vec![track("v", TrackKind::Video, vec![clip("a", &m, 0, SEC)])]), keep.clone())
+        .unwrap_err();
     assert!(e.contains("Failed"), "{e}");
     assert_eq!(std::fs::read(&keep.path).unwrap(), b"precious");
     let bad = export::Settings { path: "/nowhere/at/all.mp4".into(), ..keep };
-    assert!(l.export(&project(64, 36, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("a", "#fff", 0, SEC)])]), bad).is_err());
+    assert!(
+        l.export(&project(64, 36, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("a", "#fff", 0, SEC)])]), bad).is_err()
+    );
 }
 
 #[test]
@@ -192,5 +253,8 @@ fn another_shape_gets_bars_and_no_distortion() {
     for y in [10, 60, 260, 310] {
         assert!(near(px(&f, 320, 160, y), [0, 255, 0, 255], 12), "{y} {:?}", px(&f, 320, 160, y));
     }
-    assert!(near(px(&f, 320, 160, 80), [255, 0, 0, 255], 12) && near(px(&f, 320, 160, 240), [255, 0, 0, 255], 12), "the picture keeps its shape");
+    assert!(
+        near(px(&f, 320, 160, 80), [255, 0, 0, 255], 12) && near(px(&f, 320, 160, 240), [255, 0, 0, 255], 12),
+        "the picture keeps its shape"
+    );
 }

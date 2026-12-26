@@ -6,7 +6,10 @@ use crate::{
     model::{Shape, ShapeKind, color},
 };
 use std::{path::Path, sync::LazyLock};
-use tiny_skia::{Color, FillRule, GradientStop, LineCap, LineJoin, LinearGradient, Paint, PathBuilder, Pixmap, Point, Rect, Shader, SpreadMode, Stroke, Transform};
+use tiny_skia::{
+    Color, FillRule, GradientStop, LineCap, LineJoin, LinearGradient, Paint, PathBuilder, Pixmap, Point, Rect, Shader, SpreadMode, Stroke,
+    Transform,
+};
 
 pub fn paint_color(c: [f32; 4]) -> Color {
     let u = |v: f32| v.clamp(0.0, 1.0);
@@ -98,9 +101,13 @@ pub fn render(s: &Shape, unit: f32) -> Result<(Frame, f32)> {
             b.move_to(x, y);
             b.line_to(m + w, y);
         }
-        ShapeKind::Arrow => polygon(&mut b, [at(0.0, 0.35), at(0.62, 0.35), at(0.62, 0.05), at(1.0, 0.5), at(0.62, 0.95), at(0.62, 0.65), at(0.0, 0.65)]),
+        ShapeKind::Arrow => {
+            polygon(&mut b, [at(0.0, 0.35), at(0.62, 0.35), at(0.62, 0.05), at(1.0, 0.5), at(0.62, 0.95), at(0.62, 0.65), at(0.0, 0.65)])
+        }
         ShapeKind::Heart => {
-            let c = |b: &mut PathBuilder, q: [f32; 6]| b.cubic_to(m + q[0] * w, m + q[1] * h, m + q[2] * w, m + q[3] * h, m + q[4] * w, m + q[5] * h);
+            let c = |b: &mut PathBuilder, q: [f32; 6]| {
+                b.cubic_to(m + q[0] * w, m + q[1] * h, m + q[2] * w, m + q[3] * h, m + q[4] * w, m + q[5] * h)
+            };
             b.move_to(m + 0.5 * w, m + h);
             c(&mut b, [0.1, 0.7, 0.0, 0.5, 0.0, 0.3]);
             c(&mut b, [0.0, -0.05, 0.42, -0.08, 0.5, 0.24]);
@@ -131,12 +138,24 @@ pub fn render(s: &Shape, unit: f32) -> Result<(Frame, f32)> {
     let area = (m, m, w, h);
     if let Some(f) = s.fill.as_deref().filter(|_| s.kind != ShapeKind::Line) {
         let paint = Paint { shader: shader(f, s.fill2.as_deref(), s.angle, area), anti_alias: true, ..Default::default() };
-        p.fill_path(&path, &paint, if s.kind == ShapeKind::Ring { FillRule::EvenOdd } else { FillRule::Winding }, Transform::identity(), None);
+        p.fill_path(
+            &path,
+            &paint,
+            if s.kind == ShapeKind::Ring { FillRule::EvenOdd } else { FillRule::Winding },
+            Transform::identity(),
+            None,
+        );
     }
     let edge = s.stroke.as_deref().or(if s.kind == ShapeKind::Line { s.fill.as_deref() } else { None });
     if let Some(c) = edge.filter(|_| line > 0.0) {
         let paint = Paint { shader: shader(c, None, 0.0, area), anti_alias: true, ..Default::default() };
-        p.stroke_path(&path, &paint, &Stroke { width: line, line_cap: LineCap::Round, line_join: LineJoin::Round, ..Default::default() }, Transform::identity(), None);
+        p.stroke_path(
+            &path,
+            &paint,
+            &Stroke { width: line, line_cap: LineCap::Round, line_join: LineJoin::Round, ..Default::default() },
+            Transform::identity(),
+            None,
+        );
     }
     Ok((Frame { w: pw, h: ph, data: p.take() }, m))
 }
@@ -172,6 +191,10 @@ pub fn render_svg(path: &Path, w: u32, h: u32) -> Result<Frame> {
     let t = load_svg(path)?;
     let mut p = Pixmap::new(w, h).ok_or_else(|| Error::Invalid("The picture has no size.".into()))?;
     let s = t.size();
-    resvg::render(&t, resvg::tiny_skia::Transform::from_scale(w as f32 / s.width(), h as f32 / s.height()), &mut resvg::tiny_skia::PixmapMut::from_bytes(p.data_mut(), w, h).expect("same size"));
+    resvg::render(
+        &t,
+        resvg::tiny_skia::Transform::from_scale(w as f32 / s.width(), h as f32 / s.height()),
+        &mut resvg::tiny_skia::PixmapMut::from_bytes(p.data_mut(), w, h).expect("same size"),
+    );
     Ok(Frame { w, h, data: p.take() })
 }

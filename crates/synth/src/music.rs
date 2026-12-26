@@ -67,46 +67,332 @@ use Inst::*;
 
 macro_rules! style {
     ($cat:expr, $moods:expr, $bpm:expr, $minor:expr, $chords:expr, $harm:expr, $comp:expr, $lead:expr, $bass:expr, $line:expr, $arp:expr, $beat:expr, $swing:expr, $room:expr, $names:expr) => {
-        Style { category: $cat, moods: &$moods, bpm: $bpm, minor: $minor, chords: &$chords, harmony: &$harm, comp: &$comp, lead: &$lead, bass: &$bass, line: &$line, arp: &$arp, beat: &$beat, swing: $swing, room: $room, names: &$names }
+        Style {
+            category: $cat,
+            moods: &$moods,
+            bpm: $bpm,
+            minor: $minor,
+            chords: &$chords,
+            harmony: &$harm,
+            comp: &$comp,
+            lead: &$lead,
+            bass: &$bass,
+            line: &$line,
+            arp: &$arp,
+            beat: &$beat,
+            swing: $swing,
+            room: $room,
+            names: &$names,
+        }
     };
 }
 pub const STYLES: [Style; 18] = [
-    style!("Cinematic", ["epic", "dramatic", "powerful"], (76.0, 100.0), true, [[0, 5, 2, 6], [0, 3, 5, 4], [0, 6, 5, 6], [0, 2, 3, 5]], [Strings, Choir, Brass], [Hold, Chug], [Brass, Strings, Cello], [Cello, SubBass], [Long, Pulse], [Strings, Piano], [Epic], 0.0, 3.2,
-        ["Iron Horizon", "The Last Ascent", "Ember Throne", "Storm Over Aldermoor", "Hollow Crown", "Thousand Sails"]),
-    style!("Hip-hop", ["confident", "cool", "gritty"], (82.0, 146.0), true, [[0, 5, 3, 4], [0, 0, 5, 6], [0, 3, 0, 4], [5, 4, 0, 0]], [Rhodes, Piano, Strings], [Broken, Stabs, Hold], [Bell, Flute, Pluck], [SubBass], [Synco, Root], [Bell, Marimba], [Trap, BoomBap], 0.08, 1.0,
-        ["Concrete Bloom", "Late Shift", "Copper Chain", "Corner Seat", "Night Receipts", "Two Trains"]),
-    style!("Electronic", ["energetic", "bright", "driving"], (120.0, 130.0), true, [[5, 6, 0, 0], [0, 5, 2, 6], [0, 2, 6, 3], [3, 5, 0, 6]], [Super, Pad], [Offbeat, Stabs, Hold], [Super, Lead, Pluck], [SynthBass, Acid], [Octave, Synco], [Pluck], [House, Break], 0.0, 1.8,
-        ["Voltage Garden", "Prism Line", "After the Signal", "Neon Tides", "Parallel Lights", "Kinetic Bloom"]),
-    style!("Ambient", ["calm", "dreamy", "floating"], (58.0, 72.0), false, [[0, 4, 5, 3], [0, 2, 3, 3], [3, 0, 4, 5], [0, 5, 1, 3]], [Pad, Glass, Choir], [Hold], [Glass, Bell, Piano], [SubBass], [Long, Bass::None], [Glass, Bell], [Beat::None], 0.0, 5.5,
-        ["Slow Weather", "Salt Lamp", "Drift Glass", "Above the Fog", "Paper Moons", "Still Water, Far Light"]),
-    style!("Lo-fi", ["relaxed", "nostalgic", "cozy"], (70.0, 86.0), false, [[1, 4, 0, 5], [3, 2, 1, 0], [0, 5, 1, 4], [3, 4, 2, 5]], [Rhodes, Piano, Guitar], [Broken, Quarters, Hold], [Piano, Flute, Rhodes], [PickBass, SubBass], [Root, Synco], [Rhodes, Muted], [BoomBap, Brushes], 0.14, 1.2,
-        ["Rain on the Awning", "Second Cup", "Window Seat", "Quiet Commute", "Library Hours", "Orange Peel"]),
-    style!("Fitness and motivation", ["powerful", "energetic", "aggressive"], (124.0, 150.0), true, [[0, 0, 5, 6], [0, 5, 6, 0], [0, 3, 5, 6], [0, 6, 5, 4]], [Power, Super, Brass], [Stabs, Chug, Offbeat], [Brass, Lead, Super], [SynthBass, Acid], [Octave, Pulse], [Pluck, Lead], [Rock, House, Trap], 0.0, 1.2,
-        ["One More Set", "Iron Hour", "Personal Best", "No Days Off", "Heavy Weather", "Redline Heart"]),
-    style!("Corporate", ["positive", "professional", "optimistic"], (104.0, 122.0), false, [[0, 4, 5, 3], [0, 3, 5, 4], [3, 0, 4, 5], [0, 5, 3, 4]], [Piano, Muted, Pad], [Quarters, Offbeat, Broken], [Piano, Marimba, Bell], [PickBass, SynthBass], [Pulse, Root], [Muted, Pluck, Marimba], [Pop, Soft], 0.0, 1.6,
-        ["Clear Agenda", "Good Quarter", "Common Ground", "First Principles", "Open Office", "Steady Hands"]),
-    style!("Acoustic", ["warm", "friendly", "organic"], (88.0, 116.0), false, [[0, 3, 0, 4], [0, 4, 5, 3], [0, 2, 3, 4], [5, 3, 0, 4]], [Guitar], [Strum, Broken], [Guitar, Flute, Piano], [PickBass], [Root, Walk], [Guitar], [Folk, Soft, Beat::None], 0.03, 1.4,
-        ["Porch Light", "Mapleside", "Letters from Home", "Barefoot June", "Wooden Boats", "Honey and Thyme"]),
-    style!("Rock", ["bold", "energetic", "raw"], (112.0, 148.0), true, [[0, 6, 5, 6], [0, 2, 6, 3], [0, 5, 2, 6], [0, 3, 6, 0]], [Power], [Chug, Strum, Hold], [Power, Lead, Organ], [PickBass], [Pulse, Root], [Organ], [Rock], 0.0, 1.1,
-        ["Broken Speedometer", "Gravel Road", "Static and Chrome", "Loud Neighbors", "Rust Belt Radio", "Second Encore"]),
-    style!("Upbeat", ["happy", "playful", "bright"], (112.0, 132.0), false, [[0, 5, 3, 4], [0, 3, 4, 3], [0, 4, 3, 4], [3, 4, 0, 5]], [Piano, Guitar, Organ], [Offbeat, Stabs, Strum], [Marimba, Flute, Bell], [PickBass, SynthBass], [Octave, Walk], [Marimba, Pluck], [Pop, House], 0.04, 1.0,
-        ["Lemon Bicycle", "Hop, Skip", "Picnic Rules", "Polka Dot Sky", "Best Foot", "Sunday Parade"]),
-    style!("Suspense", ["tense", "dark", "mysterious"], (68.0, 96.0), true, [[0, 0, 5, 4], [0, 1, 0, 6], [0, 5, 0, 1], [0, 3, 1, 4]], [Cello, Strings, Pad], [Hold, Chug], [Cello, Piano, Bell], [SubBass, Cello], [Pulse, Long], [Piano, Pluck], [Clock, Epic, Beat::None], 0.0, 3.6,
-        ["The Third Door", "Cold Archive", "Someone Was Here", "Under the Floorboards", "Unmarked Van", "Seven Missed Calls"]),
-    style!("Documentary", ["thoughtful", "curious", "serious"], (76.0, 98.0), true, [[0, 5, 2, 4], [0, 3, 5, 2], [0, 2, 5, 3], [5, 3, 0, 4]], [Piano, Strings, Pad], [Broken, Hold, Quarters], [Cello, Piano, Flute], [Cello, SubBass], [Long, Root], [Piano, Muted], [Soft, Clock, Beat::None], 0.0, 2.8,
-        ["Field Notes", "Archive of Rivers", "What the Map Left Out", "Slow Migration", "Glass Laboratory", "The Long Study"]),
-    style!("Technology", ["modern", "focused", "innovative"], (108.0, 126.0), true, [[0, 5, 3, 6], [0, 2, 5, 6], [5, 0, 6, 3], [0, 6, 3, 5]], [Pad, Pluck, Glass], [Hold, Offbeat], [Pluck, Bell, Lead], [SynthBass, SubBass], [Pulse, Synco], [Pluck, Square], [House, Break, Soft], 0.0, 1.9,
-        ["Compile Time", "Soft Launch", "Latency Zero", "Blue Diode", "Logic Garden", "Vector Field"]),
-    style!("Travel", ["adventurous", "free", "sunny"], (98.0, 120.0), false, [[0, 4, 1, 3], [0, 3, 5, 4], [5, 3, 0, 4], [0, 2, 3, 4]], [Guitar, Piano, Pad], [Strum, Broken, Offbeat], [Flute, Guitar, Marimba], [PickBass, SubBass], [Root, Synco], [Marimba, Guitar], [Folk, Pop, House], 0.03, 1.8,
-        ["Window Over the Wing", "Coastline Postcard", "Night Bus South", "Passport Stamps", "Red Dirt Road", "Harbor Morning"]),
-    style!("Emotional", ["sad", "tender", "reflective"], (60.0, 78.0), true, [[0, 5, 2, 6], [0, 3, 5, 4], [5, 2, 6, 0], [0, 4, 5, 3]], [Piano, Strings], [Broken, Hold], [Cello, Piano, Strings], [Cello, SubBass], [Long], [Piano], [Beat::None, Soft], 0.0, 3.6,
-        ["The Empty Chair", "Before You Go", "Unsent", "Old Photographs", "Where We Left It", "Smaller Rooms"]),
-    style!("Gaming", ["retro", "playful", "intense"], (126.0, 160.0), true, [[0, 5, 6, 4], [0, 3, 6, 2], [0, 6, 5, 4], [0, 2, 3, 4]], [Square, Super], [Offbeat, Stabs], [Square, Lead], [SynthBass, Square], [Octave, Pulse], [Square], [House, Rock, Break], 0.0, 0.7,
-        ["Boss at the Gate", "Pixel Harvest", "Extra Life", "Save Point", "Dungeon Sprint", "Bonus Stage"]),
-    style!("Relaxing", ["peaceful", "soothing", "gentle"], (60.0, 76.0), false, [[0, 3, 0, 3], [0, 2, 3, 4], [3, 0, 1, 4], [0, 5, 3, 0]], [Piano, Guitar, Glass], [Broken, Hold], [Flute, Piano, Glass], [SubBass], [Long, Bass::None], [Glass, Guitar], [Beat::None, Brushes], 0.0, 4.2,
-        ["Warm Stones", "Lavender Field", "Tidepool", "Slow Breath", "Afternoon Hammock", "Candle Hour"]),
-    style!("Inspirational", ["hopeful", "uplifting", "triumphant"], (84.0, 112.0), false, [[0, 4, 5, 3], [3, 4, 5, 0], [0, 2, 3, 4], [5, 3, 0, 4]], [Piano, Strings, Pad], [Quarters, Broken, Hold], [Strings, Bell, Piano], [SubBass, PickBass], [Root, Pulse], [Piano, Muted], [Pop, Epic, Soft], 0.0, 2.6,
-        ["First Light Climb", "Begin Again", "Taller Than Yesterday", "Open Sky Promise", "Carry the Torch", "What We Build"]),
+    style!(
+        "Cinematic",
+        ["epic", "dramatic", "powerful"],
+        (76.0, 100.0),
+        true,
+        [[0, 5, 2, 6], [0, 3, 5, 4], [0, 6, 5, 6], [0, 2, 3, 5]],
+        [Strings, Choir, Brass],
+        [Hold, Chug],
+        [Brass, Strings, Cello],
+        [Cello, SubBass],
+        [Long, Pulse],
+        [Strings, Piano],
+        [Epic],
+        0.0,
+        3.2,
+        ["Iron Horizon", "The Last Ascent", "Ember Throne", "Storm Over Aldermoor", "Hollow Crown", "Thousand Sails"]
+    ),
+    style!(
+        "Hip-hop",
+        ["confident", "cool", "gritty"],
+        (82.0, 146.0),
+        true,
+        [[0, 5, 3, 4], [0, 0, 5, 6], [0, 3, 0, 4], [5, 4, 0, 0]],
+        [Rhodes, Piano, Strings],
+        [Broken, Stabs, Hold],
+        [Bell, Flute, Pluck],
+        [SubBass],
+        [Synco, Root],
+        [Bell, Marimba],
+        [Trap, BoomBap],
+        0.08,
+        1.0,
+        ["Concrete Bloom", "Late Shift", "Copper Chain", "Corner Seat", "Night Receipts", "Two Trains"]
+    ),
+    style!(
+        "Electronic",
+        ["energetic", "bright", "driving"],
+        (120.0, 130.0),
+        true,
+        [[5, 6, 0, 0], [0, 5, 2, 6], [0, 2, 6, 3], [3, 5, 0, 6]],
+        [Super, Pad],
+        [Offbeat, Stabs, Hold],
+        [Super, Lead, Pluck],
+        [SynthBass, Acid],
+        [Octave, Synco],
+        [Pluck],
+        [House, Break],
+        0.0,
+        1.8,
+        ["Voltage Garden", "Prism Line", "After the Signal", "Neon Tides", "Parallel Lights", "Kinetic Bloom"]
+    ),
+    style!(
+        "Ambient",
+        ["calm", "dreamy", "floating"],
+        (58.0, 72.0),
+        false,
+        [[0, 4, 5, 3], [0, 2, 3, 3], [3, 0, 4, 5], [0, 5, 1, 3]],
+        [Pad, Glass, Choir],
+        [Hold],
+        [Glass, Bell, Piano],
+        [SubBass],
+        [Long, Bass::None],
+        [Glass, Bell],
+        [Beat::None],
+        0.0,
+        5.5,
+        ["Slow Weather", "Salt Lamp", "Drift Glass", "Above the Fog", "Paper Moons", "Still Water, Far Light"]
+    ),
+    style!(
+        "Lo-fi",
+        ["relaxed", "nostalgic", "cozy"],
+        (70.0, 86.0),
+        false,
+        [[1, 4, 0, 5], [3, 2, 1, 0], [0, 5, 1, 4], [3, 4, 2, 5]],
+        [Rhodes, Piano, Guitar],
+        [Broken, Quarters, Hold],
+        [Piano, Flute, Rhodes],
+        [PickBass, SubBass],
+        [Root, Synco],
+        [Rhodes, Muted],
+        [BoomBap, Brushes],
+        0.14,
+        1.2,
+        ["Rain on the Awning", "Second Cup", "Window Seat", "Quiet Commute", "Library Hours", "Orange Peel"]
+    ),
+    style!(
+        "Fitness and motivation",
+        ["powerful", "energetic", "aggressive"],
+        (124.0, 150.0),
+        true,
+        [[0, 0, 5, 6], [0, 5, 6, 0], [0, 3, 5, 6], [0, 6, 5, 4]],
+        [Power, Super, Brass],
+        [Stabs, Chug, Offbeat],
+        [Brass, Lead, Super],
+        [SynthBass, Acid],
+        [Octave, Pulse],
+        [Pluck, Lead],
+        [Rock, House, Trap],
+        0.0,
+        1.2,
+        ["One More Set", "Iron Hour", "Personal Best", "No Days Off", "Heavy Weather", "Redline Heart"]
+    ),
+    style!(
+        "Corporate",
+        ["positive", "professional", "optimistic"],
+        (104.0, 122.0),
+        false,
+        [[0, 4, 5, 3], [0, 3, 5, 4], [3, 0, 4, 5], [0, 5, 3, 4]],
+        [Piano, Muted, Pad],
+        [Quarters, Offbeat, Broken],
+        [Piano, Marimba, Bell],
+        [PickBass, SynthBass],
+        [Pulse, Root],
+        [Muted, Pluck, Marimba],
+        [Pop, Soft],
+        0.0,
+        1.6,
+        ["Clear Agenda", "Good Quarter", "Common Ground", "First Principles", "Open Office", "Steady Hands"]
+    ),
+    style!(
+        "Acoustic",
+        ["warm", "friendly", "organic"],
+        (88.0, 116.0),
+        false,
+        [[0, 3, 0, 4], [0, 4, 5, 3], [0, 2, 3, 4], [5, 3, 0, 4]],
+        [Guitar],
+        [Strum, Broken],
+        [Guitar, Flute, Piano],
+        [PickBass],
+        [Root, Walk],
+        [Guitar],
+        [Folk, Soft, Beat::None],
+        0.03,
+        1.4,
+        ["Porch Light", "Mapleside", "Letters from Home", "Barefoot June", "Wooden Boats", "Honey and Thyme"]
+    ),
+    style!(
+        "Rock",
+        ["bold", "energetic", "raw"],
+        (112.0, 148.0),
+        true,
+        [[0, 6, 5, 6], [0, 2, 6, 3], [0, 5, 2, 6], [0, 3, 6, 0]],
+        [Power],
+        [Chug, Strum, Hold],
+        [Power, Lead, Organ],
+        [PickBass],
+        [Pulse, Root],
+        [Organ],
+        [Rock],
+        0.0,
+        1.1,
+        ["Broken Speedometer", "Gravel Road", "Static and Chrome", "Loud Neighbors", "Rust Belt Radio", "Second Encore"]
+    ),
+    style!(
+        "Upbeat",
+        ["happy", "playful", "bright"],
+        (112.0, 132.0),
+        false,
+        [[0, 5, 3, 4], [0, 3, 4, 3], [0, 4, 3, 4], [3, 4, 0, 5]],
+        [Piano, Guitar, Organ],
+        [Offbeat, Stabs, Strum],
+        [Marimba, Flute, Bell],
+        [PickBass, SynthBass],
+        [Octave, Walk],
+        [Marimba, Pluck],
+        [Pop, House],
+        0.04,
+        1.0,
+        ["Lemon Bicycle", "Hop, Skip", "Picnic Rules", "Polka Dot Sky", "Best Foot", "Sunday Parade"]
+    ),
+    style!(
+        "Suspense",
+        ["tense", "dark", "mysterious"],
+        (68.0, 96.0),
+        true,
+        [[0, 0, 5, 4], [0, 1, 0, 6], [0, 5, 0, 1], [0, 3, 1, 4]],
+        [Cello, Strings, Pad],
+        [Hold, Chug],
+        [Cello, Piano, Bell],
+        [SubBass, Cello],
+        [Pulse, Long],
+        [Piano, Pluck],
+        [Clock, Epic, Beat::None],
+        0.0,
+        3.6,
+        ["The Third Door", "Cold Archive", "Someone Was Here", "Under the Floorboards", "Unmarked Van", "Seven Missed Calls"]
+    ),
+    style!(
+        "Documentary",
+        ["thoughtful", "curious", "serious"],
+        (76.0, 98.0),
+        true,
+        [[0, 5, 2, 4], [0, 3, 5, 2], [0, 2, 5, 3], [5, 3, 0, 4]],
+        [Piano, Strings, Pad],
+        [Broken, Hold, Quarters],
+        [Cello, Piano, Flute],
+        [Cello, SubBass],
+        [Long, Root],
+        [Piano, Muted],
+        [Soft, Clock, Beat::None],
+        0.0,
+        2.8,
+        ["Field Notes", "Archive of Rivers", "What the Map Left Out", "Slow Migration", "Glass Laboratory", "The Long Study"]
+    ),
+    style!(
+        "Technology",
+        ["modern", "focused", "innovative"],
+        (108.0, 126.0),
+        true,
+        [[0, 5, 3, 6], [0, 2, 5, 6], [5, 0, 6, 3], [0, 6, 3, 5]],
+        [Pad, Pluck, Glass],
+        [Hold, Offbeat],
+        [Pluck, Bell, Lead],
+        [SynthBass, SubBass],
+        [Pulse, Synco],
+        [Pluck, Square],
+        [House, Break, Soft],
+        0.0,
+        1.9,
+        ["Compile Time", "Soft Launch", "Latency Zero", "Blue Diode", "Logic Garden", "Vector Field"]
+    ),
+    style!(
+        "Travel",
+        ["adventurous", "free", "sunny"],
+        (98.0, 120.0),
+        false,
+        [[0, 4, 1, 3], [0, 3, 5, 4], [5, 3, 0, 4], [0, 2, 3, 4]],
+        [Guitar, Piano, Pad],
+        [Strum, Broken, Offbeat],
+        [Flute, Guitar, Marimba],
+        [PickBass, SubBass],
+        [Root, Synco],
+        [Marimba, Guitar],
+        [Folk, Pop, House],
+        0.03,
+        1.8,
+        ["Window Over the Wing", "Coastline Postcard", "Night Bus South", "Passport Stamps", "Red Dirt Road", "Harbor Morning"]
+    ),
+    style!(
+        "Emotional",
+        ["sad", "tender", "reflective"],
+        (60.0, 78.0),
+        true,
+        [[0, 5, 2, 6], [0, 3, 5, 4], [5, 2, 6, 0], [0, 4, 5, 3]],
+        [Piano, Strings],
+        [Broken, Hold],
+        [Cello, Piano, Strings],
+        [Cello, SubBass],
+        [Long],
+        [Piano],
+        [Beat::None, Soft],
+        0.0,
+        3.6,
+        ["The Empty Chair", "Before You Go", "Unsent", "Old Photographs", "Where We Left It", "Smaller Rooms"]
+    ),
+    style!(
+        "Gaming",
+        ["retro", "playful", "intense"],
+        (126.0, 160.0),
+        true,
+        [[0, 5, 6, 4], [0, 3, 6, 2], [0, 6, 5, 4], [0, 2, 3, 4]],
+        [Square, Super],
+        [Offbeat, Stabs],
+        [Square, Lead],
+        [SynthBass, Square],
+        [Octave, Pulse],
+        [Square],
+        [House, Rock, Break],
+        0.0,
+        0.7,
+        ["Boss at the Gate", "Pixel Harvest", "Extra Life", "Save Point", "Dungeon Sprint", "Bonus Stage"]
+    ),
+    style!(
+        "Relaxing",
+        ["peaceful", "soothing", "gentle"],
+        (60.0, 76.0),
+        false,
+        [[0, 3, 0, 3], [0, 2, 3, 4], [3, 0, 1, 4], [0, 5, 3, 0]],
+        [Piano, Guitar, Glass],
+        [Broken, Hold],
+        [Flute, Piano, Glass],
+        [SubBass],
+        [Long, Bass::None],
+        [Glass, Guitar],
+        [Beat::None, Brushes],
+        0.0,
+        4.2,
+        ["Warm Stones", "Lavender Field", "Tidepool", "Slow Breath", "Afternoon Hammock", "Candle Hour"]
+    ),
+    style!(
+        "Inspirational",
+        ["hopeful", "uplifting", "triumphant"],
+        (84.0, 112.0),
+        false,
+        [[0, 4, 5, 3], [3, 4, 5, 0], [0, 2, 3, 4], [5, 3, 0, 4]],
+        [Piano, Strings, Pad],
+        [Quarters, Broken, Hold],
+        [Strings, Bell, Piano],
+        [SubBass, PickBass],
+        [Root, Pulse],
+        [Piano, Muted],
+        [Pop, Epic, Soft],
+        0.0,
+        2.6,
+        ["First Light Climb", "Begin Again", "Taller Than Yesterday", "Open Sky Promise", "Carry the Torch", "What We Build"]
+    ),
 ];
 
 pub struct Track {
@@ -194,7 +480,20 @@ struct Note {
 
 /// Four bars: an idea, its answer, the idea again on the new chord, and an ending.
 fn theme(chords: &[usize; 4], busy: f32, r: &mut Rng) -> Vec<Note> {
-    const RHYTHMS: [&[usize]; 12] = [&[0, 4, 8, 12], &[0, 6, 8, 12], &[0, 3, 6, 8, 12], &[0, 8], &[0, 6, 12], &[0, 2, 4, 8, 10, 12], &[2, 4, 8, 14], &[0, 4, 6, 8, 12, 14], &[4, 6, 8, 12], &[0, 10, 12], &[0, 3, 6, 10, 12], &[0, 8, 11, 14]];
+    const RHYTHMS: [&[usize]; 12] = [
+        &[0, 4, 8, 12],
+        &[0, 6, 8, 12],
+        &[0, 3, 6, 8, 12],
+        &[0, 8],
+        &[0, 6, 12],
+        &[0, 2, 4, 8, 10, 12],
+        &[2, 4, 8, 14],
+        &[0, 4, 6, 8, 12, 14],
+        &[4, 6, 8, 12],
+        &[0, 10, 12],
+        &[0, 3, 6, 10, 12],
+        &[0, 8, 11, 14],
+    ];
     let choose = |r: &mut Rng| loop {
         let x = *r.pick(&RHYTHMS);
         let n = x.len() as f32;
@@ -265,7 +564,15 @@ pub fn compose(s: &Style, n: usize) -> Track {
     let total: usize = blocks.iter().map(|b| b.1).sum();
     let length = samples(bar * total as f32 + s.room + 1.0);
     let blank = || vec![[0.0f32; 2]; length];
-    let mut st = Studio { cache: HashMap::new(), r: Rng::new(&(seed + "-play")), dry: blank(), wet: blank(), delay: blank(), music: blank(), kicks: vec![] };
+    let mut st = Studio {
+        cache: HashMap::new(),
+        r: Rng::new(&(seed + "-play")),
+        dry: blank(),
+        wet: blank(),
+        delay: blank(),
+        music: blank(),
+        kicks: vec![],
+    };
     let mut used = vec![];
     let mut at_bar = 0;
     for (bi, (kind, bars)) in blocks.iter().enumerate() {
@@ -317,21 +624,39 @@ pub fn compose(s: &Style, n: usize) -> Track {
             } else {
                 let chord = |st: &mut Studio, x: f32, d: f32, v: f32, strum: f32| {
                     for (k, p) in tones.iter().enumerate() {
-                        st.play(harmony, *p, time(x) + k as f32 * strum, d * sixteenth, v, Slot { pan: (k as f32 / (tones.len() - 1) as f32 - 0.5) * 0.7, ..slot });
+                        st.play(
+                            harmony,
+                            *p,
+                            time(x) + k as f32 * strum,
+                            d * sixteenth,
+                            v,
+                            Slot { pan: (k as f32 / (tones.len() - 1) as f32 - 0.5) * 0.7, ..slot },
+                        );
                     }
                 };
                 match comp {
                     Hold => chord(&mut st, 0.0, 15.8, 0.6, 0.0),
                     Quarters => (0..4).for_each(|k| chord(&mut st, k as f32 * 4.0, 3.6, if k % 2 == 0 { 0.7 } else { 0.5 }, 0.0)),
                     Offbeat => (0..4).for_each(|k| chord(&mut st, k as f32 * 4.0 + 2.0, 1.7, 0.7, 0.0)),
-                    Stabs => [(0.0, 2.5), (3.0, 2.0), (6.0, 1.5), (10.0, 2.5), (12.0, 1.5)].iter().for_each(|(x, d)| chord(&mut st, *x, *d, 0.75, 0.0)),
-                    Strum => [(0.0, 4.0, 0.8), (4.0, 2.0, 0.55), (6.0, 4.0, 0.7), (10.0, 2.0, 0.5), (12.0, 2.0, 0.65), (14.0, 2.0, 0.5)].iter().for_each(|(x, d, v)| chord(&mut st, *x, *d, *v, 0.012)),
+                    Stabs => [(0.0, 2.5), (3.0, 2.0), (6.0, 1.5), (10.0, 2.5), (12.0, 1.5)]
+                        .iter()
+                        .for_each(|(x, d)| chord(&mut st, *x, *d, 0.75, 0.0)),
+                    Strum => [(0.0, 4.0, 0.8), (4.0, 2.0, 0.55), (6.0, 4.0, 0.7), (10.0, 2.0, 0.5), (12.0, 2.0, 0.65), (14.0, 2.0, 0.5)]
+                        .iter()
+                        .for_each(|(x, d, v)| chord(&mut st, *x, *d, *v, 0.012)),
                     Chug => (0..8).for_each(|k| chord(&mut st, k as f32 * 2.0, 1.4, if k % 4 == 0 { 0.85 } else { 0.5 }, 0.0)),
                     Broken => {
                         let up: Vec<f32> = tones.iter().copied().chain([tones[0] + 12.0]).collect();
                         let order = [0, 2, 1, up.len() - 1, 2, 1, up.len() - 1, 2];
                         for (k, o) in order.iter().enumerate() {
-                            st.play(harmony, up[*o % up.len()], time(k as f32 * 2.0), 5.0 * sixteenth, if k % 4 == 0 { 0.75 } else { 0.5 }, Slot { pan: *o as f32 * 0.15 - 0.2, gain: slot.gain * 1.25, ..slot });
+                            st.play(
+                                harmony,
+                                up[*o % up.len()],
+                                time(k as f32 * 2.0),
+                                5.0 * sixteenth,
+                                if k % 4 == 0 { 0.75 } else { 0.5 },
+                                Slot { pan: *o as f32 * 0.15 - 0.2, gain: slot.gain * 1.25, ..slot },
+                            );
                         }
                     }
                 }
@@ -360,7 +685,12 @@ pub fn compose(s: &Style, n: usize) -> Track {
                         Long | Bass::None => vec![(0.0, 15.5, 0.0)],
                         Root => vec![(0.0, 7.0, 0.0), (8.0, 5.0, 0.0), (14.0, 2.0, fifth)],
                         Pulse => (0..8).map(|k| (k as f32 * 2.0, 1.7, 0.0)).collect(),
-                        Walk => vec![(0.0, 3.6, 0.0), (4.0, 3.6, pitch(deg + 2) - pitch(deg)), (8.0, 3.6, fifth), (12.0, 3.6, pitch(deg + 2) - pitch(deg))],
+                        Walk => vec![
+                            (0.0, 3.6, 0.0),
+                            (4.0, 3.6, pitch(deg + 2) - pitch(deg)),
+                            (8.0, 3.6, fifth),
+                            (12.0, 3.6, pitch(deg + 2) - pitch(deg)),
+                        ],
                         Octave => (0..8).map(|k| (k as f32 * 2.0, 1.6, if k % 2 == 1 { 12.0 } else { 0.0 })).collect(),
                         Synco => vec![(0.0, 2.8, 0.0), (3.0, 2.6, 0.0), (6.0, 3.6, 0.0), (10.0, 1.7, fifth), (12.0, 3.0, 0.0)],
                     }
@@ -376,7 +706,14 @@ pub fn compose(s: &Style, n: usize) -> Track {
                 let up: Vec<f32> = tones.iter().map(|p| p + 12.0).chain([tones[0] + 24.0]).collect();
                 for k in (0..16).step_by(every) {
                     let i = (k / every) * if n % 2 == 0 { 1 } else { 3 } % up.len();
-                    st.play(arp, up[i % up.len()], time(k as f32), sixteenth * every as f32 * 1.2, if k % 4 == 0 { 0.6 } else { 0.4 }, Slot { gain: 0.1, pan: if k % 2 == 0 { -0.45 } else { 0.45 }, room: 0.4, echo: 0.35 });
+                    st.play(
+                        arp,
+                        up[i % up.len()],
+                        time(k as f32),
+                        sixteenth * every as f32 * 1.2,
+                        if k % 4 == 0 { 0.6 } else { 0.4 },
+                        Slot { gain: 0.1, pan: if k % 2 == 0 { -0.45 } else { 0.45 }, room: 0.4, echo: 0.35 },
+                    );
                 }
             }
             // Drums
@@ -408,7 +745,14 @@ pub fn compose(s: &Style, n: usize) -> Track {
                     // The second time around, some notes jump up.
                     let lift = if p % 2 == 1 && x.at % 16 == 8 && *kind == 'b' { 2 } else { 0 };
                     let t = (at_bar + p * 4) as f32 * bar + (x.at as f32 + if x.at % 2 == 1 { s.swing * 2.0 } else { 0.0 }) * sixteenth;
-                    st.play(lead, pitch(x.step + 7 + lift) + octave, t, x.len as f32 * sixteenth * 0.95, x.v, Slot { gain: 0.27 * loud, pan: 0.06, room: 0.4, echo: 0.22 });
+                    st.play(
+                        lead,
+                        pitch(x.step + 7 + lift) + octave,
+                        t,
+                        x.len as f32 * sixteenth * 0.95,
+                        x.v,
+                        Slot { gain: 0.27 * loud, pan: 0.06, room: 0.4, echo: 0.22 },
+                    );
                 }
             }
         }
@@ -523,7 +867,14 @@ fn groove(st: &mut Studio, beat: Beat, level: f32, fill: bool, bar: usize, time:
             play(Shaker, &eighths);
         }
         Epic => {
-            play(Taiko, if bar % 2 == 0 { &[(0.0, 1.0), (6.0, 0.6), (8.0, 0.8), (12.0, 0.7)] } else { &[(0.0, 1.0), (3.0, 0.5), (6.0, 0.6), (10.0, 0.7), (12.0, 0.8), (14.0, 0.8)] });
+            play(
+                Taiko,
+                if bar % 2 == 0 {
+                    &[(0.0, 1.0), (6.0, 0.6), (8.0, 0.8), (12.0, 0.7)]
+                } else {
+                    &[(0.0, 1.0), (3.0, 0.5), (6.0, 0.6), (10.0, 0.7), (12.0, 0.8), (14.0, 0.8)]
+                },
+            );
             if full {
                 play(Tom, &[(2.0, 0.4), (4.0, 0.55), (10.0, 0.45)]);
             }
@@ -548,7 +899,13 @@ fn groove(st: &mut Studio, beat: Beat, level: f32, fill: bool, bar: usize, time:
         Beat::None => {}
     }
     if fill {
-        let d = if beat == Epic { Taiko } else if matches!(beat, Rock | Break) { Tom } else { Snare };
+        let d = if beat == Epic {
+            Taiko
+        } else if matches!(beat, Rock | Break) {
+            Tom
+        } else {
+            Snare
+        };
         for k in 0..4 {
             st.hit(d, time(12.0 + k as f32), (0.5 + k as f32 * 0.14) * level);
         }

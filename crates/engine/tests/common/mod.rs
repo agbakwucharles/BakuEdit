@@ -30,7 +30,10 @@ pub fn numbered(name: &str, w: u32, h: u32, fps: &str, frames: u32, codec: &[&st
     let p = DIR.path().join(name);
     let size = format!("{w}x{h}");
     let mut c = ffmpeg::command(&ffmpeg::ffmpeg().unwrap());
-    c.args(["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", &size, "-r", fps, "-i", "-"]).args(codec).arg(&p).stdin(Stdio::piped());
+    c.args(["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", &size, "-r", fps, "-i", "-"])
+        .args(codec)
+        .arg(&p)
+        .stdin(Stdio::piped());
     let mut child = c.spawn().unwrap();
     {
         let mut i = child.stdin.take().unwrap();
@@ -63,13 +66,27 @@ pub fn media(p: &Path) -> Media {
 }
 pub fn tone(name: &str, hz: f64, seconds: f64, amplitude: f64) -> Media {
     let p = DIR.path().join(name);
-    ff(&["-f", "lavfi", "-i", &format!("aevalsrc={amplitude}*sin(2*PI*{hz}*t)|{amplitude}*sin(2*PI*{hz}*t):s=48000:d={seconds}"), p.to_str().unwrap()]);
+    ff(&[
+        "-f",
+        "lavfi",
+        "-i",
+        &format!("aevalsrc={amplitude}*sin(2*PI*{hz}*t)|{amplitude}*sin(2*PI*{hz}*t):s=48000:d={seconds}"),
+        p.to_str().unwrap(),
+    ]);
     media(&p)
 }
 /// A colorful picture
 pub fn picture(name: &str, w: u32, h: u32, source: &str) -> Media {
     let p = DIR.path().join(name);
-    ff(&["-f", "lavfi", "-i", &format!("{source}{}s={w}x{h}", if source.contains('=') { ":" } else { "=" }), "-frames:v", "1", p.to_str().unwrap()]);
+    ff(&[
+        "-f",
+        "lavfi",
+        "-i",
+        &format!("{source}{}s={w}x{h}", if source.contains('=') { ":" } else { "=" }),
+        "-frames:v",
+        "1",
+        p.to_str().unwrap(),
+    ]);
     media(&p)
 }
 
@@ -139,18 +156,36 @@ impl Lab {
     }
 }
 pub fn settings(name: &str, w: u32, h: u32, fps: Rate) -> export::Settings {
-    export::Settings { path: DIR.path().join(name).to_string_lossy().into_owned(), width: w, height: h, fps, quality: 90, ..Default::default() }
+    export::Settings {
+        path: DIR.path().join(name).to_string_lossy().into_owned(),
+        width: w,
+        height: h,
+        fps,
+        quality: 90,
+        ..Default::default()
+    }
 }
 /// All frames of a file as RGBA
 pub fn decode(path: &str, w: u32, h: u32) -> Vec<Vec<u8>> {
-    let o = ffmpeg::command(&ffmpeg::ffmpeg().unwrap()).args(["-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgba", "-fps_mode", "passthrough", "-"]).output().unwrap();
+    let o = ffmpeg::command(&ffmpeg::ffmpeg().unwrap())
+        .args(["-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgba", "-fps_mode", "passthrough", "-"])
+        .output()
+        .unwrap();
     assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
     o.stdout.chunks_exact((w * h * 4) as usize).map(<[u8]>::to_vec).collect()
 }
 pub fn sound(path: &str) -> Vec<[f32; 2]> {
-    let o = ffmpeg::command(&ffmpeg::ffmpeg().unwrap()).args(["-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", "48000", "-"]).output().unwrap();
+    let o = ffmpeg::command(&ffmpeg::ffmpeg().unwrap())
+        .args(["-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", "48000", "-"])
+        .output()
+        .unwrap();
     assert!(o.status.success());
-    o.stdout.as_chunks::<8>().0.iter().map(|b| [f32::from_le_bytes(b[..4].try_into().unwrap()), f32::from_le_bytes(b[4..].try_into().unwrap())]).collect()
+    o.stdout
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .map(|b| [f32::from_le_bytes(b[..4].try_into().unwrap()), f32::from_le_bytes(b[4..].try_into().unwrap())])
+        .collect()
 }
 pub fn rms(b: &[[f32; 2]]) -> f64 {
     (b.iter().map(|s| (s[0] as f64).powi(2)).sum::<f64>() / b.len().max(1) as f64).sqrt()

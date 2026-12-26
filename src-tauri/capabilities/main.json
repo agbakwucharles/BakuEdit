@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the window may do: call the engine of BakuEdit, show the file dialogs of the system, open web pages with HTTPS in the browser, show a file in its folder, and change its own title and size. It has no shell and no direct access to files or the network.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-destroy",
+    "core:window:allow-set-title",
+    "core:window:allow-set-fullscreen",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://*" }] },
+    "opener:allow-reveal-item-in-dir",
+    "allow-engine",
+    "allow-opened-files",
+    "allow-open-media"
+  ]
+}

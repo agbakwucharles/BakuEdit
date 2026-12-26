@@ -14,7 +14,13 @@ const BYTE: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
 
 const COMMON: &str = include_str!("common.wgsl");
 const PARTS: [(&str, &str); 3] = [
-    ("fs_", concat!(include_str!("compose.wgsl"), "\n@fragment fn fs_final(v: V) -> @location(0) vec4f { let c = A(v.uv); return select(c, vec4f(straight(c), c.a), u.p[0].x > 0.5); }\n")),
+    (
+        "fs_",
+        concat!(
+            include_str!("compose.wgsl"),
+            "\n@fragment fn fs_final(v: V) -> @location(0) vec4f { let c = A(v.uv); return select(c, vec4f(straight(c), c.a), u.p[0].x > 0.5); }\n"
+        ),
+    ),
     ("fx_", include_str!("effects.wgsl")),
     ("tr_", include_str!("transitions.wgsl")),
 ];
@@ -102,19 +108,33 @@ pub fn prefer(wish: &str) {
 /// Lists every adapter, for the settings page.
 pub fn adapters() -> Vec<(String, String)> {
     let i = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
-    pollster::block_on(i.enumerate_adapters(wgpu::Backends::PRIMARY)).iter().map(|a| (a.get_info().name, format!("{:?}", a.get_info().backend))).collect()
+    pollster::block_on(i.enumerate_adapters(wgpu::Backends::PRIMARY))
+        .iter()
+        .map(|a| (a.get_info().name, format!("{:?}", a.get_info().backend)))
+        .collect()
 }
 
 impl Gpu {
     /// The shared device. `BAKUEDIT_SOFTWARE_GPU=1` asks for the software renderer of the system.
     pub fn get() -> Result<Arc<Gpu>> {
-        GPU.get_or_init(|| pollster::block_on(Gpu::open(std::env::var_os("BAKUEDIT_SOFTWARE_GPU").is_some() || *WISH.lock() == "software")).map(Arc::new).map_err(|e| e.to_string())).clone().map_err(Error::Gpu)
+        GPU.get_or_init(|| {
+            pollster::block_on(Gpu::open(std::env::var_os("BAKUEDIT_SOFTWARE_GPU").is_some() || *WISH.lock() == "software"))
+                .map(Arc::new)
+                .map_err(|e| e.to_string())
+        })
+        .clone()
+        .map_err(Error::Gpu)
     }
 
     async fn open(software: bool) -> Result<Gpu> {
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let power = if *WISH.lock() == "saving" { wgpu::PowerPreference::LowPower } else { wgpu::PowerPreference::HighPerformance };
-        let ask = |fallback| wgpu::RequestAdapterOptions { power_preference: power, force_fallback_adapter: fallback, compatible_surface: None, apply_limit_buckets: false };
+        let ask = |fallback| wgpu::RequestAdapterOptions {
+            power_preference: power,
+            force_fallback_adapter: fallback,
+            compatible_surface: None,
+            apply_limit_buckets: false,
+        };
         let adapter = match instance.request_adapter(&ask(software)).await {
             Ok(a) => a,
             Err(first) => instance.request_adapter(&ask(!software)).await.map_err(|_| {
@@ -143,7 +163,11 @@ impl Gpu {
         let tex = |binding, view_dimension| wgpu::BindGroupLayoutEntry {
             binding,
             visibility: wgpu::ShaderStages::FRAGMENT,
-            ty: wgpu::BindingType::Texture { sample_type: wgpu::TextureSampleType::Float { filterable: true }, view_dimension, multisampled: false },
+            ty: wgpu::BindingType::Texture {
+                sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                view_dimension,
+                multisampled: false,
+            },
             count: None,
         };
         let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
@@ -152,23 +176,43 @@ impl Gpu {
                 wgpu::BindGroupLayoutEntry {
                     binding: 0,
                     visibility: wgpu::ShaderStages::VERTEX_FRAGMENT,
-                    ty: wgpu::BindingType::Buffer { ty: wgpu::BufferBindingType::Uniform, has_dynamic_offset: false, min_binding_size: None },
+                    ty: wgpu::BindingType::Buffer {
+                        ty: wgpu::BufferBindingType::Uniform,
+                        has_dynamic_offset: false,
+                        min_binding_size: None,
+                    },
                     count: None,
                 },
-                wgpu::BindGroupLayoutEntry { binding: 1, visibility: wgpu::ShaderStages::FRAGMENT, ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering), count: None },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 1,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                    count: None,
+                },
                 tex(2, wgpu::TextureViewDimension::D2),
                 tex(3, wgpu::TextureViewDimension::D2),
                 tex(4, wgpu::TextureViewDimension::D2),
                 tex(5, wgpu::TextureViewDimension::D3),
             ],
         });
-        let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor { label: None, bind_group_layouts: &[Some(&layout)], ..Default::default() });
-        let sampler = device.create_sampler(&wgpu::SamplerDescriptor { mag_filter: wgpu::FilterMode::Linear, min_filter: wgpu::FilterMode::Linear, ..Default::default() });
+        let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: None,
+            bind_group_layouts: &[Some(&layout)],
+            ..Default::default()
+        });
+        let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
         let modules = PARTS
             .iter()
             .map(|(p, s)| {
                 let source = format!("{COMMON}\n{s}");
-                let m = device.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some(p), source: wgpu::ShaderSource::Wgsl(source.as_str().into()) });
+                let m = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+                    label: Some(p),
+                    source: wgpu::ShaderSource::Wgsl(source.as_str().into()),
+                });
                 #[cfg(debug_assertions)]
                 for x in pollster::block_on(m.get_compilation_info()).messages {
                     let line = x.location.map_or(0, |l| l.line_number as usize);
@@ -249,7 +293,12 @@ impl Gpu {
                     primitive: Default::default(),
                     depth_stencil: None,
                     multisample: Default::default(),
-                    fragment: Some(wgpu::FragmentState { module, entry_point: Some(entry), compilation_options: Default::default(), targets: &[Some((if bytes { BYTE } else { WORK }).into())] }),
+                    fragment: Some(wgpu::FragmentState {
+                        module,
+                        entry_point: Some(entry),
+                        compilation_options: Default::default(),
+                        targets: &[Some((if bytes { BYTE } else { WORK }).into())],
+                    }),
                     multiview_mask: None,
                     cache: None,
                 })
@@ -257,13 +306,27 @@ impl Gpu {
             .clone()
     }
 
-    fn draw(&self, enc: &mut wgpu::CommandEncoder, entry: &str, mut u: Uniforms, inputs: [Option<&Tex>; 3], lut: Option<&wgpu::TextureView>, view: &wgpu::TextureView, size: (u32, u32), bytes: bool) {
+    fn draw(
+        &self,
+        enc: &mut wgpu::CommandEncoder,
+        entry: &str,
+        mut u: Uniforms,
+        inputs: [Option<&Tex>; 3],
+        lut: Option<&wgpu::TextureView>,
+        view: &wgpu::TextureView,
+        size: (u32, u32),
+        bytes: bool,
+    ) {
         u.size[0] = size.0 as f32;
         u.size[1] = size.1 as f32;
         if u.t[2] == 0.0 {
             u.t[2] = size.0 as f32 / size.1 as f32;
         }
-        let buffer = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: None, contents: bytemuck::bytes_of(&u), usage: wgpu::BufferUsages::UNIFORM });
+        let buffer = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: None,
+            contents: bytemuck::bytes_of(&u),
+            usage: wgpu::BufferUsages::UNIFORM,
+        });
         let v = |i: usize| wgpu::BindingResource::TextureView(&inputs[i].unwrap_or(&self.blank).0.view);
         let e = |binding, resource| wgpu::BindGroupEntry { binding, resource };
         let group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -281,7 +344,12 @@ impl Gpu {
         let pipeline = self.pipeline(entry, bytes);
         let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
             label: Some(entry),
-            color_attachments: &[Some(wgpu::RenderPassColorAttachment { view, depth_slice: None, resolve_target: None, ops: wgpu::Operations { load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT), store: wgpu::StoreOp::Store } })],
+            color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                view,
+                depth_slice: None,
+                resolve_target: None,
+                ops: wgpu::Operations { load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT), store: wgpu::StoreOp::Store },
+            })],
             ..Default::default()
         });
         pass.set_pipeline(&pipeline);
@@ -293,7 +361,16 @@ impl Gpu {
     pub fn pass(&self, enc: &mut wgpu::CommandEncoder, entry: &str, u: Uniforms, inputs: [Option<&Tex>; 3], w: u32, h: u32) -> Tex {
         self.pass_lut(enc, entry, u, inputs, None, w, h)
     }
-    pub fn pass_lut(&self, enc: &mut wgpu::CommandEncoder, entry: &str, u: Uniforms, inputs: [Option<&Tex>; 3], lut: Option<&wgpu::TextureView>, w: u32, h: u32) -> Tex {
+    pub fn pass_lut(
+        &self,
+        enc: &mut wgpu::CommandEncoder,
+        entry: &str,
+        u: Uniforms,
+        inputs: [Option<&Tex>; 3],
+        lut: Option<&wgpu::TextureView>,
+        w: u32,
+        h: u32,
+    ) -> Tex {
         let out = self.target(w, h);
         self.draw(enc, entry, u, inputs, lut, &out.0.view, (out.w(), out.h()), false);
         out
@@ -303,12 +380,29 @@ impl Gpu {
     pub fn submit(self: &Arc<Self>, mut enc: wgpu::CommandEncoder, tex: &Tex, straight: bool) -> Readback {
         let (w, h) = (tex.w(), tex.h());
         let out = make(&self.device, w, h, BYTE, wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC);
-        self.draw(&mut enc, "fs_final", Uniforms::with(&[straight as u8 as f32]), [Some(tex), None, None], None, &out.create_view(&Default::default()), (w, h), true);
+        self.draw(
+            &mut enc,
+            "fs_final",
+            Uniforms::with(&[straight as u8 as f32]),
+            [Some(tex), None, None],
+            None,
+            &out.create_view(&Default::default()),
+            (w, h),
+            true,
+        );
         let row = (w * 4).next_multiple_of(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT);
-        let buffer = self.device.create_buffer(&wgpu::BufferDescriptor { label: None, size: row as u64 * h as u64, usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ, mapped_at_creation: false });
+        let buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: None,
+            size: row as u64 * h as u64,
+            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+            mapped_at_creation: false,
+        });
         enc.copy_texture_to_buffer(
             out.as_image_copy(),
-            wgpu::TexelCopyBufferInfo { buffer: &buffer, layout: wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(row), rows_per_image: None } },
+            wgpu::TexelCopyBufferInfo {
+                buffer: &buffer,
+                layout: wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(row), rows_per_image: None },
+            },
             out.size(),
         );
         let index = self.queue.submit([enc.finish()]);
@@ -333,7 +427,10 @@ impl Readback {
         let e = |m: String| Error::Gpu(m);
         // Without an index the work never started.
         let index = self.index.ok_or_else(|| e(self.gpu.errors.lock().take().unwrap_or_else(|| "The graphics device was lost.".into())))?;
-        self.gpu.device.poll(wgpu::PollType::Wait { submission_index: Some(index), timeout: Some(std::time::Duration::from_secs(60)) }).map_err(|x| e(x.to_string()))?;
+        self.gpu
+            .device
+            .poll(wgpu::PollType::Wait { submission_index: Some(index), timeout: Some(std::time::Duration::from_secs(60)) })
+            .map_err(|x| e(x.to_string()))?;
         self.rx.recv().map_err(|_| e("The graphics device was lost.".into()))?.map_err(|x| e(x.to_string()))?;
         if let Some(x) = self.gpu.errors.lock().take() {
             return Err(e(x));
@@ -361,7 +458,12 @@ fn make(d: &wgpu::Device, w: u32, h: u32, format: wgpu::TextureFormat, usage: wg
     })
 }
 fn write(q: &wgpu::Queue, t: &wgpu::Texture, data: &[u8], w: u32, h: u32, texel: u32) {
-    q.write_texture(t.as_image_copy(), data, wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(w * texel), rows_per_image: Some(h) }, t.size());
+    q.write_texture(
+        t.as_image_copy(),
+        data,
+        wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(w * texel), rows_per_image: Some(h) },
+        t.size(),
+    );
 }
 fn upload(d: &wgpu::Device, q: &wgpu::Queue, w: u32, h: u32, data: &[u8]) -> Tex {
     let t = make(d, w, h, BYTE, wgpu::TextureUsages::COPY_DST | wgpu::TextureUsages::TEXTURE_BINDING);

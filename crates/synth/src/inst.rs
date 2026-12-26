@@ -87,7 +87,8 @@ fn string(f: f32, sec: f32, bright: f32, damp: f32, r: &mut Rng) -> Mono {
     })
 }
 fn voices(f: f32, sec: f32, n: usize, spread: f32, w: Wave, r: &mut Rng) -> Mono {
-    let mut o: Vec<(Osc, f32)> = (0..n).map(|i| (Osc { phase: r.f() }, f * 2f32.powf((i as f32 / (n.max(2) - 1) as f32 - 0.5) * spread / 1200.0))).collect();
+    let mut o: Vec<(Osc, f32)> =
+        (0..n).map(|i| (Osc { phase: r.f() }, f * 2f32.powf((i as f32 / (n.max(2) - 1) as f32 - 0.5) * spread / 1200.0))).collect();
     let g = 1.0 / (n as f32).sqrt();
     let drift = r.range(4.5, 6.0);
     gen_mono(sec, |t, _| {
@@ -100,7 +101,9 @@ fn voices(f: f32, sec: f32, n: usize, spread: f32, w: Wave, r: &mut Rng) -> Mono
 pub fn note(inst: Inst, midi: f32, d: f32, v: f32, r: &mut Rng) -> Mono {
     use Inst::*;
     let f = hz(midi);
-    let env = |b: &mut Mono, a: f32, dec: f32, s: f32, rel: f32| b.iter_mut().enumerate().for_each(|(i, x)| *x *= adsr(i as f32 / SR, d, a, dec, s, rel));
+    let env = |b: &mut Mono, a: f32, dec: f32, s: f32, rel: f32| {
+        b.iter_mut().enumerate().for_each(|(i, x)| *x *= adsr(i as f32 / SR, d, a, dec, s, rel))
+    };
     match inst {
         Piano => {
             // Stretched partials that fade faster the higher they are, and a soft hammer
@@ -114,7 +117,12 @@ pub fn note(inst: Inst, midi: f32, d: f32, v: f32, r: &mut Rng) -> Mono {
                     (f * k * stretch, level, 2.6 * (220.0 / f).powf(0.5) / (1.0 + 0.35 * k), r.f())
                 })
                 .collect();
-            let mut out = gen_mono(sec, |t, _| p.iter().map(|(f, l, d, ph)| ((t * f + ph) * TAU).sin() * l * (-t / d).exp() * (1.0 + 0.15 * (t * TAU * 0.7 * ph).sin())).sum::<f32>() * 0.4);
+            let mut out = gen_mono(sec, |t, _| {
+                p.iter()
+                    .map(|(f, l, d, ph)| ((t * f + ph) * TAU).sin() * l * (-t / d).exp() * (1.0 + 0.15 * (t * TAU * 0.7 * ph).sin()))
+                    .sum::<f32>()
+                    * 0.4
+            });
             let mut h = white(0.03, r);
             lowpass(&mut h, 1200.0 + v * 1500.0, 0.7);
             shape(&mut h, 0.001, 0.007);
@@ -180,11 +188,18 @@ pub fn note(inst: Inst, midi: f32, d: f32, v: f32, r: &mut Rng) -> Mono {
         Bell => {
             let sec = 3.0;
             let p = [(1.0, 1.0, 1.6), (2.0, 0.35, 1.0), (2.76, 0.4, 0.8), (5.4, 0.22, 0.35), (8.93, 0.1, 0.15)];
-            gen_mono(sec, |t, _| p.iter().map(|(k, l, d)| (t * f * k * TAU).sin() * l * (-t / d).exp()).sum::<f32>() * 0.5 * (t * 900.0).min(1.0) * ((sec - t) * 4.0).min(1.0))
+            gen_mono(sec, |t, _| {
+                p.iter().map(|(k, l, d)| (t * f * k * TAU).sin() * l * (-t / d).exp()).sum::<f32>()
+                    * 0.5
+                    * (t * 900.0).min(1.0)
+                    * ((sec - t) * 4.0).min(1.0)
+            })
         }
         Marimba => {
             let p = [(1.0, 1.0, 0.35), (3.93, 0.3, 0.1), (9.2, 0.12, 0.03)];
-            gen_mono(0.9, |t, _| p.iter().map(|(k, l, d)| (t * f * k * TAU).sin() * l * (-t / d).exp()).sum::<f32>() * 0.8 * (t * 1500.0).min(1.0))
+            gen_mono(0.9, |t, _| {
+                p.iter().map(|(k, l, d)| (t * f * k * TAU).sin() * l * (-t / d).exp()).sum::<f32>() * 0.8 * (t * 1500.0).min(1.0)
+            })
         }
         Flute => {
             let mut o = Osc { phase: 0.0 };
@@ -235,7 +250,9 @@ pub fn note(inst: Inst, midi: f32, d: f32, v: f32, r: &mut Rng) -> Mono {
         }
         Organ => {
             let bars = [(0.5, 0.5), (1.0, 1.0), (1.5, 0.4), (2.0, 0.6), (3.0, 0.3), (4.0, 0.25)];
-            let mut b = gen_mono(d + 0.08, |t, _| bars.iter().map(|(k, l)| ((t * f * k + 0.002 * (t * TAU * 6.3).sin()) * TAU).sin() * l).sum::<f32>() * 0.25);
+            let mut b = gen_mono(d + 0.08, |t, _| {
+                bars.iter().map(|(k, l)| ((t * f * k + 0.002 * (t * TAU * 6.3).sin()) * TAU).sin() * l).sum::<f32>() * 0.25
+            });
             env(&mut b, 0.008, 1.0, 1.0, 0.08);
             b
         }
@@ -263,7 +280,9 @@ pub fn note(inst: Inst, midi: f32, d: f32, v: f32, r: &mut Rng) -> Mono {
         }
         PickBass => {
             let mut b = string(f, d + 0.15, 0.35 + v * 0.2, 2.2, r);
-            b.iter_mut().enumerate().for_each(|(i, x)| *x = (*x * 1.6).tanh() * 0.7 + (i as f32 / SR * f * TAU).sin() * 0.45 * (-(i as f32) / SR / 0.9).exp());
+            b.iter_mut()
+                .enumerate()
+                .for_each(|(i, x)| *x = (*x * 1.6).tanh() * 0.7 + (i as f32 / SR * f * TAU).sin() * 0.45 * (-(i as f32) / SR / 0.9).exp());
             lowpass(&mut b, 1500.0, 0.7);
             env(&mut b, 0.003, 9.0, 1.0, 0.12);
             b
@@ -345,7 +364,8 @@ pub fn drum(d: Drum, v: f32, r: &mut Rng) -> Mono {
             bandpass(&mut n, 1300.0, 1.1);
             n.iter_mut().enumerate().for_each(|(i, x)| {
                 let t = i as f32 / SR;
-                let e = [0.0, 0.011, 0.023].iter().map(|s| if t >= *s { (-(t - s) / 0.004).exp() } else { 0.0 }).sum::<f32>() + if t > 0.03 { (-(t - 0.03) / 0.07).exp() } else { 0.0 };
+                let e = [0.0, 0.011, 0.023].iter().map(|s| if t >= *s { (-(t - s) / 0.004).exp() } else { 0.0 }).sum::<f32>()
+                    + if t > 0.03 { (-(t - 0.03) / 0.07).exp() } else { 0.0 };
                 *x *= e * 1.4;
             });
             n

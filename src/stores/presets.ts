@@ -5,7 +5,7 @@ import type { Animations, Clip, Effect, Grade, TextStyle, Transform } from "@/ty
 
 /** What a preset of the user can hold */
 export interface Body { effects?: Effect[]; grade?: Grade; text?: Partial<TextStyle>; animations?: Animations; keyframes?: Clip["keyframes"]; transform?: Partial<Transform>; export?: Record<string, unknown> }
-export interface Preset { id: string; kind: "look" | "text" | "animation" | "export"; name: string; body: Body }
+export interface Preset { id: string; kind: "look" | "text" | "animation" | "export"; name: string; body: Body; /** Set when it came with a pack */ pack?: string }
 export const usePresets = create<{ list: Preset[] }>(() => ({ list: [] }));
 
 export const loadPresets = async () => usePresets.setState({ list: await call<Preset[]>("presets") });

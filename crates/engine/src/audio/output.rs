@@ -29,7 +29,10 @@ pub fn devices() -> Devices {
         v.dedup();
         v
     };
-    Devices { outputs: h.output_devices().map(|d| list(d.collect())).unwrap_or_default(), inputs: h.input_devices().map(|d| list(d.collect())).unwrap_or_default() }
+    Devices {
+        outputs: h.output_devices().map(|d| list(d.collect())).unwrap_or_default(),
+        inputs: h.input_devices().map(|d| list(d.collect())).unwrap_or_default(),
+    }
 }
 
 #[derive(Default)]
@@ -72,7 +75,13 @@ impl Output {
         let mut c = d.default_output_config().map_err(e)?;
         if c.sample_rate() != RATE
             && let Ok(mut l) = d.supported_output_configs()
-            && let Some(x) = l.find_map(|r| if r.channels() == c.channels() && r.sample_format() == cpal::SampleFormat::F32 { r.try_with_sample_rate(RATE) } else { None })
+            && let Some(x) = l.find_map(|r| {
+                if r.channels() == c.channels() && r.sample_format() == cpal::SampleFormat::F32 {
+                    r.try_with_sample_rate(RATE)
+                } else {
+                    None
+                }
+            })
         {
             c = x;
         }
@@ -132,7 +141,13 @@ impl Output {
                         fill(n, &mut |i, s| {
                             for (k, v) in o[i * channels..(i + 1) * channels].iter_mut().enumerate() {
                                 #[allow(clippy::redundant_closure_call)]
-                                let x = $conv(if channels == 1 { (s[0] + s[1]) * 0.5 } else if k < 2 { s[k] } else { 0.0 });
+                                let x = $conv(if channels == 1 {
+                                    (s[0] + s[1]) * 0.5
+                                } else if k < 2 {
+                                    s[k]
+                                } else {
+                                    0.0
+                                });
                                 *v = x;
                             }
                         });
@@ -195,7 +210,12 @@ impl Recorder {
         let chosen = if wanted.is_empty() { None } else { h.input_devices().map_err(e)?.find(|d| name(d) == wanted) };
         let d = chosen.or_else(|| h.default_input_device()).ok_or_else(|| Error::Audio("No microphone was found.".into()))?;
         let c = d.default_input_config().map_err(e)?;
-        let mut w = WavWriter { file: std::io::BufWriter::new(std::fs::File::create(path)?), bytes: 0, channels: c.channels(), rate: c.sample_rate() };
+        let mut w = WavWriter {
+            file: std::io::BufWriter::new(std::fs::File::create(path)?),
+            bytes: 0,
+            channels: c.channels(),
+            rate: c.sample_rate(),
+        };
         let head = w.header();
         w.file.write_all(&head)?;
         let writer = Arc::new(Mutex::new(Some(w)));
@@ -216,9 +236,18 @@ impl Recorder {
         };
         let on_error = |x: cpal::Error| log::warn!("audio input: {x}");
         let stream = match c.sample_format() {
-            cpal::SampleFormat::F32 => d.build_input_stream::<f32, _, _>(c.config(), move |b, _| put(&mut b.iter().copied()), on_error, None),
-            cpal::SampleFormat::I16 => d.build_input_stream::<i16, _, _>(c.config(), move |b, _| put(&mut b.iter().map(|v| *v as f32 / 32768.0)), on_error, None),
-            cpal::SampleFormat::I32 => d.build_input_stream::<i32, _, _>(c.config(), move |b, _| put(&mut b.iter().map(|v| (*v as f64 / 2147483648.0) as f32)), on_error, None),
+            cpal::SampleFormat::F32 => {
+                d.build_input_stream::<f32, _, _>(c.config(), move |b, _| put(&mut b.iter().copied()), on_error, None)
+            }
+            cpal::SampleFormat::I16 => {
+                d.build_input_stream::<i16, _, _>(c.config(), move |b, _| put(&mut b.iter().map(|v| *v as f32 / 32768.0)), on_error, None)
+            }
+            cpal::SampleFormat::I32 => d.build_input_stream::<i32, _, _>(
+                c.config(),
+                move |b, _| put(&mut b.iter().map(|v| (*v as f64 / 2147483648.0) as f32)),
+                on_error,
+                None,
+            ),
             x => return Err(Error::Audio(format!("The microphone uses the unsupported format {x}."))),
         }
         .map_err(e)?;

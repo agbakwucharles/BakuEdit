@@ -54,7 +54,10 @@ fn levels_fades_pan_and_keyframes() {
     }));
     assert!(rms(at(&b, 0.0, 0.05)) < 0.03 && rms(at(&b, 1.1, 1.4)) > 0.34 && rms(at(&b, 1.96, 2.0)) < 0.05);
     let b = mix(&one(&m, |c| {
-        c.keyframes.insert("volume".into(), vec![Keyframe { t: 0, v: 0.0, ..Default::default() }, Keyframe { t: 2 * SEC, v: 1.0, ..Default::default() }]);
+        c.keyframes.insert(
+            "volume".into(),
+            vec![Keyframe { t: 0, v: 0.0, ..Default::default() }, Keyframe { t: 2 * SEC, v: 1.0, ..Default::default() }],
+        );
     }));
     assert!((rms(at(&b, 0.98, 1.02)) - sine(0.25)).abs() < 0.02);
 }
@@ -83,7 +86,16 @@ fn speed_and_pitch() {
 #[test]
 fn tracks_solo_ducking_and_limiter() {
     let (a, b) = (tone("ta.wav", 300.0, 3.0, 0.7), tone("tb.wav", 500.0, 1.0, 0.7));
-    let mut p = project(64, 64, rate(30, 1), &[&a, &b], vec![track("music", TrackKind::Audio, vec![clip("a", &a, 0, 3 * SEC)]), track("voice", TrackKind::Audio, vec![clip("b", &b, SEC, SEC)])]);
+    let mut p = project(
+        64,
+        64,
+        rate(30, 1),
+        &[&a, &b],
+        vec![
+            track("music", TrackKind::Audio, vec![clip("a", &a, 0, 3 * SEC)]),
+            track("voice", TrackKind::Audio, vec![clip("b", &b, SEC, SEC)]),
+        ],
+    );
     p.settings.limiter = false;
     assert!(mix(&p).iter().any(|s| s[0].abs() > 1.2));
     p.settings.limiter = true;
@@ -115,7 +127,9 @@ fn effects_change_the_sound() {
     let plain = rms(at(&mix(&one(&n, |_| {})), 1.0, 2.5));
     let quiet = rms(at(&mix(&one(&n, |c| c.audio.denoise = 1.0)), 1.0, 2.5));
     assert!(quiet < plain * 0.6, "{quiet} of {plain}");
-    for f in [|c: &mut Clip| c.audio.voice = true, |c: &mut Clip| c.audio.compress = 1.0, |c: &mut Clip| c.audio.limit = true] as [fn(&mut Clip); 3] {
+    for f in [|c: &mut Clip| c.audio.voice = true, |c: &mut Clip| c.audio.compress = 1.0, |c: &mut Clip| c.audio.limit = true]
+        as [fn(&mut Clip); 3]
+    {
         assert!(rms(at(&mix(&one(&m, f)), 0.5, 1.5)) > 0.01);
     }
 }
@@ -138,7 +152,13 @@ fn crossfade_keeps_the_level() {
 fn finds_beats_silence_and_loudness() {
     // 120 beats per minute
     let p = DIR.path().join("beats.wav");
-    ff(&["-f", "lavfi", "-i", "aevalsrc=0.8*sin(2*PI*60*t)*exp(-18*mod(t\\,0.5))+0.02*random(0)*exp(-40*mod(t\\,0.5)):s=48000:d=16", p.to_str().unwrap()]);
+    ff(&[
+        "-f",
+        "lavfi",
+        "-i",
+        "aevalsrc=0.8*sin(2*PI*60*t)*exp(-18*mod(t\\,0.5))+0.02*random(0)*exp(-40*mod(t\\,0.5)):s=48000:d=16",
+        p.to_str().unwrap(),
+    ]);
     let m = media(&p);
     let l = lab();
     let pcm = l.store.base(&m, &Cancel::default(), &mut |_| {}).unwrap();

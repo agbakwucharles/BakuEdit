@@ -301,7 +301,8 @@ pub fn echo(s: &Stereo, time: f32, feedback: f32, repeats: usize) -> Stereo {
 pub fn master(s: &mut Stereo, level: f32) {
     let mean = s.iter().fold([0f64; 2], |a, x| [a[0] + x[0] as f64, a[1] + x[1] as f64]).map(|v| (v / s.len().max(1) as f64) as f32);
     s.iter_mut().for_each(|x| *x = [x[0] - mean[0], x[1] - mean[1]]);
-    let mut e: Vec<f32> = s.chunks(samples(0.1)).map(|c| c.iter().map(|x| x[0] * x[0] + x[1] * x[1]).sum::<f32>() / c.len() as f32 / 2.0).collect();
+    let mut e: Vec<f32> =
+        s.chunks(samples(0.1)).map(|c| c.iter().map(|x| x[0] * x[0] + x[1] * x[1]).sum::<f32>() / c.len() as f32 / 2.0).collect();
     e.sort_by(|a, b| b.total_cmp(a));
     let half = &e[..e.len().div_ceil(2)];
     let rms = (half.iter().sum::<f32>() / half.len().max(1) as f32).sqrt().max(1e-6);

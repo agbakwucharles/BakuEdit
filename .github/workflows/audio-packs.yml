@@ -1,0 +1,27 @@
+name: Audio packs
+# Makes the whole library again and compares it with the license records in the repository.
+on:
+  pull_request:
+    paths: ["crates/synth/**", "crates/engine/src/library/**", "licenses/**", "catalogs/**", "assets/audio/**", "docs/AUDIO_LICENSES.md", ".github/workflows/audio-packs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libasound2-dev
+      # Checks licenses, checksums, lengths and that every sound can be decoded.
+      - run: cargo run --release --locked -p bakuedit-engine --bin bakuedit-cli -- check assets/audio/*.bakupack
+      - run: cargo run --release --locked -p bakuedit-synth -- release/audio
+      - run: cargo run --release --locked -p bakuedit-engine --bin bakuedit-cli -- check release/audio/*.bakupack
+      - uses: actions/upload-artifact@v7
+        with: { name: packs, path: "release/audio/*.bakupack", if-no-files-found: error }

@@ -98,7 +98,10 @@ impl Placement {
         let (ax, ay) = (v("anchorX", f.anchor_x), v("anchorY", f.anchor_y));
         let (x, y) = (cw * (0.5 + v("x", f.x) + pose.x), ch * (0.5 + v("y", f.y) + pose.y) + shift);
         let pivot = (x + (ax - 0.5) * w, y + (ay - 0.5) * h);
-        let mut m = Mat::shift(pivot.0, pivot.1).mul(&Mat::turn(v("rotation", f.rotation) + pose.rotation)).then_scale(sx * w, sy * h).mul(&Mat::shift(-ax, -ay));
+        let mut m = Mat::shift(pivot.0, pivot.1)
+            .mul(&Mat::turn(v("rotation", f.rotation) + pose.rotation))
+            .then_scale(sx * w, sy * h)
+            .mul(&Mat::shift(-ax, -ay));
         if let Some(q) = &f.corners {
             m = m.mul(&Mat::quad([(q[0], q[1]), (1.0 + q[2], q[3]), (1.0 + q[4], 1.0 + q[5]), (q[6], 1.0 + q[7])]));
         }
@@ -108,7 +111,8 @@ impl Placement {
         if f.flip_v {
             m = m.mul(&Mat([[1.0, 0.0, 0.0], [0.0, -1.0, 1.0], [0.0, 0.0, 1.0]]));
         }
-        let crop = [v("cropL", f.crop_l), v("cropT", f.crop_t), 1.0 - v("cropR", f.crop_r), 1.0 - v("cropB", f.crop_b)].map(|n| n.clamp(0.0, 1.0));
+        let crop =
+            [v("cropL", f.crop_l), v("cropT", f.crop_t), 1.0 - v("cropR", f.crop_r), 1.0 - v("cropB", f.crop_b)].map(|n| n.clamp(0.0, 1.0));
         Placement { matrix: m, opacity: (v("opacity", f.opacity) * pose.opacity).clamp(0.0, 1.0), crop, center: pivot }
     }
     /// The layer got a margin on every side, as a share of its size. What was there stays in its place.
@@ -116,7 +120,15 @@ impl Placement {
         let (kx, ky) = (1.0 + 2.0 * mx, 1.0 + 2.0 * my);
         self.matrix = self.matrix.mul(&Mat::shift(-mx, -my)).then_scale(kx, ky);
         // A cut edge stays where it is, and an uncut one lets the margin show.
-        let at = |v: f64, m: f64, k: f64| if v <= 0.0 { 0.0 } else if v >= 1.0 { 1.0 } else { (v + m) / k };
+        let at = |v: f64, m: f64, k: f64| {
+            if v <= 0.0 {
+                0.0
+            } else if v >= 1.0 {
+                1.0
+            } else {
+                (v + m) / k
+            }
+        };
         self.crop = [at(self.crop[0], mx, kx), at(self.crop[1], my, ky), at(self.crop[2], mx, kx), at(self.crop[3], my, ky)];
     }
     pub fn anchor(&self, cw: f64, ch: f64) -> [f64; 2] {
@@ -154,7 +166,8 @@ pub fn card(label: &str, w: u32, h: u32, hue: u32) -> Result<Frame> {
     };
     let (fw, fh) = (w as f32, h as f32);
     let area = Rect::from_xywh(0.0, 0.0, fw, fh).expect("positive size");
-    let paint = |a: &str, b: Option<&str>| Paint { shader: shape::shader(a, b, 55.0, (0.0, 0.0, fw, fh)), anti_alias: true, ..Default::default() };
+    let paint =
+        |a: &str, b: Option<&str>| Paint { shader: shape::shader(a, b, 55.0, (0.0, 0.0, fw, fh)), anti_alias: true, ..Default::default() };
     p.fill_rect(area, &paint(&hex(0.36, 0.42), Some(&hex(0.13, 0.5))), Transform::identity(), None);
     let s = fw.min(fh);
     for (x, y, r, a) in [(0.24, 0.3, 0.42, "14"), (0.8, 0.72, 0.55, "10"), (0.62, 0.18, 0.2, "18")] {
@@ -164,7 +177,15 @@ pub fn card(label: &str, w: u32, h: u32, hue: u32) -> Result<Frame> {
             p.fill_path(&q, &paint(&format!("#ffffff{a}"), None), tiny_skia::FillRule::Winding, Transform::identity(), None);
         }
     }
-    let t = Text { content: label.into(), size: (0.075 * s / fh) as f64, weight: 600, color: "#ffffffd8".into(), align: Align::Center, width: 0.86, ..Default::default() };
+    let t = Text {
+        content: label.into(),
+        size: (0.075 * s / fh) as f64,
+        weight: 600,
+        color: "#ffffffd8".into(),
+        align: Align::Center,
+        width: 0.86,
+        ..Default::default()
+    };
     let l = text::layout(&t, fw, fh)?;
     let f = text::draw(&t, &l, 0, 1)?;
     if let Some(q) = tiny_skia::PixmapRef::from_bytes(&f.data, f.w, f.h) {

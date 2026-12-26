@@ -8,7 +8,7 @@ use crate::{
     error::{Error, Result, invalid},
     jobs::{Cancel, Handle},
     media::probe::hex,
-    model::Project,
+    model::{Animations, Effect, Grade, Keyframe, Project, Text, Transform},
     zipsafe::{Archive, PACK, Writer, safe_name},
 };
 use rusqlite::params;
@@ -97,9 +97,76 @@ pub struct Catalog {
     pub assets: Vec<Asset>,
 }
 
+/// A preset that someone passes on: `{"format":"bakuedit-preset","kind":"look","name":"…","body":{…}}`
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Shared {
+    pub format: String,
+    pub kind: String,
+    pub name: String,
+    pub body: serde_json::Value,
+}
+/// What the body may hold. Everything else is refused.
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "camelCase", default, deny_unknown_fields)]
+struct Body {
+    effects: Vec<Effect>,
+    grade: Option<Grade>,
+    #[serde(rename = "text")]
+    _text: Option<Text>,
+    #[serde(rename = "animations")]
+    _animations: Animations,
+    keyframes: BTreeMap<String, Vec<Keyframe>>,
+    #[serde(rename = "transform")]
+    _transform: Option<Transform>,
+}
+impl Shared {
+    pub const FORMAT: &str = "bakuedit-preset";
+    pub fn parse(s: &str) -> Result<Shared> {
+        let p: Shared = serde_json::from_str(s)?;
+        if p.format != Shared::FORMAT
+            || !matches!(p.kind.as_str(), "look" | "text" | "animation")
+            || p.name.trim().is_empty()
+            || p.name.len() > 200
+        {
+            return invalid("This is not a preset that this BakuEdit can read.");
+        }
+        let b: Body = serde_json::from_value(p.body.clone())?;
+        if b.grade.is_some_and(|g| g.lut.is_some()) {
+            return invalid("A preset cannot refer to a file on the computer of its author. Share the color table itself.");
+        }
+        if let Some(e) = b.effects.iter().find(|e| !crate::defs::EFFECTS.contains_key(&e.kind)) {
+            return invalid(format!("The preset “{}” uses the effect “{}”, which this version does not have.", p.name, e.kind));
+        }
+        if b.keyframes.values().any(|k| !k.is_sorted_by(|a, b| a.t < b.t)) {
+            return invalid(format!("The preset “{}” has keyframes out of order.", p.name));
+        }
+        Ok(p)
+    }
+}
+/// Reads color tables and presets completely, because a checksum only says that a file arrived unchanged.
+fn check_content(a: &Asset, f: &Path) -> Result<()> {
+    match a.kind.as_str() {
+        "lut" => crate::scene::parse_cube(&std::fs::read_to_string(f)?).map(drop),
+        "preset" => Shared::parse(&std::fs::read_to_string(f)?).map(drop),
+        _ => Ok(()),
+    }
+}
+
 fn check_id(s: &str) -> Result<()> {
-    let ok = !s.is_empty() && s.len() <= 80 && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'.' | b'_')) && !s.starts_with('.') && !s.contains("..");
-    if ok { Ok(()) } else { invalid(format!("“{}” is not a valid identifier. Use lower-case letters, digits and dashes.", s.chars().take(80).collect::<String>())) }
+    let ok = !s.is_empty()
+        && s.len() <= 80
+        && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'.' | b'_'))
+        && !s.starts_with('.')
+        && !s.contains("..");
+    if ok {
+        Ok(())
+    } else {
+        invalid(format!(
+            "“{}” is not a valid identifier. Use lower-case letters, digits and dashes.",
+            s.chars().take(80).collect::<String>()
+        ))
+    }
 }
 fn check_sha(s: &str) -> Result<()> {
     if s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()) { Ok(()) } else { invalid("A checksum is missing or malformed.") }
@@ -216,7 +283,8 @@ pub fn sha256_file(p: &Path, cancel: &Cancel) -> Result<String> {
 
 impl Library<'_> {
     pub fn installed(&self) -> Result<Vec<(Asset, PathBuf)>> {
-        let r = self.db.rows("SELECT info, path FROM assets ORDER BY added", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+        let r =
+            self.db.rows("SELECT info, path FROM assets ORDER BY added", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
         Ok(r.into_iter().filter_map(|(i, p)| Some((serde_json::from_str(&i).ok()?, PathBuf::from(p)))).collect())
     }
 
@@ -230,14 +298,18 @@ impl Library<'_> {
             have.insert(a.id.clone(), out.assets.len());
             out.assets.push(Entry { path: p.is_file().then(|| p.to_string_lossy().into_owned()), asset: a, remote: None });
         }
-        for (info, version) in self.db.rows("SELECT info, version FROM packs ORDER BY added", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))? {
+        for (info, version) in
+            self.db.rows("SELECT info, version FROM packs ORDER BY added", [], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
+        {
             let pack: Pack = serde_json::from_str(&info)?;
             let b = bytes.get(&pack.id).copied().unwrap_or(0);
             out.packs.push(PackEntry { pack, installed: Some(version), update: false, remote: None, bytes: b });
         }
         let url: Option<String> = self.db.get("catalogUrl")?;
         let Some(url) = url.filter(|u| !u.is_empty()) else { return Ok(out) };
-        let row = self.db.rows("SELECT body, fetched FROM catalogs WHERE url = ?1", [&url], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?;
+        let row = self
+            .db
+            .rows("SELECT body, fetched FROM catalogs WHERE url = ?1", [&url], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?;
         if let Some((body, at)) = row.into_iter().next() {
             let c = Catalog::parse(&body)?;
             for a in c.assets {
@@ -266,14 +338,22 @@ impl Library<'_> {
     pub fn fetch_catalog(&self, url: &str, cancel: &Cancel) -> Result<usize> {
         let s = download::text(url, 32 << 20, cancel)?;
         let c = Catalog::parse(&s)?;
-        self.db.exec("INSERT INTO catalogs VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET fetched = excluded.fetched, body = excluded.body", params![url, now(), s])?;
+        self.db.exec(
+            "INSERT INTO catalogs VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET fetched = excluded.fetched, body = excluded.body",
+            params![url, now(), s],
+        )?;
         self.db.set("catalogUrl", &url)?;
         Ok(c.assets.len())
     }
 
     fn remote(&self) -> Result<(String, Catalog)> {
         let url: String = self.db.get("catalogUrl")?.ok_or_else(|| Error::NotFound("An online catalog".into()))?;
-        let body = self.db.rows("SELECT body FROM catalogs WHERE url = ?1", [&url], |r| r.get::<_, String>(0))?.into_iter().next().ok_or_else(|| Error::NotFound("The online catalog".into()))?;
+        let body = self
+            .db
+            .rows("SELECT body FROM catalogs WHERE url = ?1", [&url], |r| r.get::<_, String>(0))?
+            .into_iter()
+            .next()
+            .ok_or_else(|| Error::NotFound("The online catalog".into()))?;
         Ok((url, Catalog::parse(&body)?))
     }
 
@@ -365,6 +445,7 @@ impl Library<'_> {
                 if !sha256_file(&tmp, cancel)?.eq_ignore_ascii_case(&a.sha256) {
                     return invalid(format!("The file of {} is damaged: its checksum does not match.", a.id));
                 }
+                check_content(a, &tmp)?;
                 let mut a = a.clone();
                 a.pack = p.id.clone();
                 let to = self.place(&a);
@@ -400,7 +481,8 @@ impl Library<'_> {
         for path in self.db.rows("SELECT path FROM recent", [], |r| r.get::<_, String>(0))? {
             let Ok(s) = std::fs::read_to_string(&path) else { continue };
             let Ok(p) = Project::parse(&s) else { continue };
-            let hit: Vec<String> = p.media.iter().filter_map(|m| m.asset.as_ref()).filter(|a| ids.contains(&a.id)).map(|a| a.id.clone()).collect();
+            let hit: Vec<String> =
+                p.media.iter().filter_map(|m| m.asset.as_ref()).filter(|a| ids.contains(&a.id)).map(|a| a.id.clone()).collect();
             if !hit.is_empty() {
                 out.push((path, hit));
             }
@@ -410,7 +492,8 @@ impl Library<'_> {
 
     /// Deletes a pack or a single asset. Files that known projects use are only deleted with `force`.
     pub fn remove(&self, pack: Option<&str>, asset: Option<&str>, force: bool) -> Result<Vec<(String, Vec<String>)>> {
-        let mine: Vec<(Asset, PathBuf)> = self.installed()?.into_iter().filter(|(a, _)| Some(a.pack.as_str()) == pack || Some(a.id.as_str()) == asset).collect();
+        let mine: Vec<(Asset, PathBuf)> =
+            self.installed()?.into_iter().filter(|(a, _)| Some(a.pack.as_str()) == pack || Some(a.id.as_str()) == asset).collect();
         let users = self.users(&mine.iter().map(|(a, _)| a.id.clone()).collect())?;
         if !users.is_empty() && !force {
             return Ok(users);
@@ -430,7 +513,9 @@ impl Library<'_> {
 
 /// Compares versions such as 1.10.0 number by number.
 pub fn newer(a: &str, b: &str) -> bool {
-    let n = |s: &str| -> Vec<u64> { s.split('.').map(|p| p.chars().take_while(char::is_ascii_digit).collect::<String>().parse().unwrap_or(0)).collect() };
+    let n = |s: &str| -> Vec<u64> {
+        s.split('.').map(|p| p.chars().take_while(char::is_ascii_digit).collect::<String>().parse().unwrap_or(0)).collect()
+    };
     n(a) > n(b)
 }
 
@@ -448,11 +533,27 @@ pub fn build_pack(mut pack: Pack, files: &[PathBuf], to: &Path, cancel: &Cancel)
         a.sha256 = sha256_file(f, cancel)?;
         a.pack = pack.id.clone();
         a.check()?;
+        check_content(a, f)?;
     }
     check_id(&pack.id)?;
     let mut w = Writer::create(to)?;
     w.text("pack.json", &serde_json::to_string_pretty(&pack)?)?;
-    let licenses: String = pack.assets.iter().map(|a| format!("{} ({})\n  Author: {}\n  License: {} {}\n  Source: {}\n{}\n", a.name, a.file, a.author, a.license.id, a.license.url, a.source, if a.license.attribution.is_empty() { String::new() } else { format!("  Attribution: {}\n", a.license.attribution) })).collect();
+    let licenses: String = pack
+        .assets
+        .iter()
+        .map(|a| {
+            format!(
+                "{} ({})\n  Author: {}\n  License: {} {}\n  Source: {}\n{}\n",
+                a.name,
+                a.file,
+                a.author,
+                a.license.id,
+                a.license.url,
+                a.source,
+                if a.license.attribution.is_empty() { String::new() } else { format!("  Attribution: {}\n", a.license.attribution) }
+            )
+        })
+        .collect();
     w.text("LICENSES.txt", &licenses)?;
     for (a, f) in pack.assets.iter().zip(files) {
         w.file(&a.file, f, cancel)?;
@@ -464,7 +565,8 @@ pub fn build_pack(mut pack: Pack, files: &[PathBuf], to: &Path, cancel: &Cancel)
 /// Credits for everything from the library that a project uses
 pub fn attribution(p: &Project) -> String {
     let mut by: BTreeMap<&str, Vec<&crate::model::Media>> = BTreeMap::new();
-    let used: HashSet<&str> = p.sequences.iter().flat_map(|q| &q.tracks).flat_map(|t| &t.clips).filter_map(|c| c.media.as_deref()).collect();
+    let used: HashSet<&str> =
+        p.sequences.iter().flat_map(|q| &q.tracks).flat_map(|t| &t.clips).filter_map(|c| c.media.as_deref()).collect();
     for m in p.media.iter().filter(|m| m.asset.is_some() && used.contains(m.id.as_str())) {
         by.entry(&m.asset.as_ref().expect("filtered").license).or_default().push(m);
     }

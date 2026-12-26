@@ -214,7 +214,9 @@ impl Mixer {
         let (p0, p1) = (source(s0), source(s0 + out.len() as i64));
         match c.kind {
             ClipKind::Media => {
-                let Some(m) = c.media.as_deref().and_then(|m| p.media_by_id(m)).filter(|m| m.has_audio && m.placeholder.is_none()) else { return Ok(false) };
+                let Some(m) = c.media.as_deref().and_then(|m| p.media_by_id(m)).filter(|m| m.has_audio && m.placeholder.is_none()) else {
+                    return Ok(false);
+                };
                 let Some(a) = self.store.get(c, m) else {
                     if !self.missing.contains(&c.id) {
                         self.missing.push(c.id.clone());

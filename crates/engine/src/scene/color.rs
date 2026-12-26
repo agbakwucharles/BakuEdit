@@ -109,7 +109,10 @@ fn curve(p: &[[f64; 2]], x: f64) -> f64 {
     let h = p[i + 1][0] - p[i][0];
     let t = (x - p[i][0]) / h;
     let (t2, t3) = (t * t, t * t * t);
-    (2.0 * t3 - 3.0 * t2 + 1.0) * p[i][1] + (t3 - 2.0 * t2 + t) * h * slope(i) + (3.0 * t2 - 2.0 * t3) * p[i + 1][1] + (t3 - t2) * h * slope(i + 1)
+    (2.0 * t3 - 3.0 * t2 + 1.0) * p[i][1]
+        + (t3 - 2.0 * t2 + t) * h * slope(i)
+        + (3.0 * t2 - 2.0 * t3) * p[i + 1][1]
+        + (t3 - t2) * h * slope(i + 1)
 }
 
 pub fn curve_table(c: &BTreeMap<String, Vec<[f64; 2]>>) -> Vec<[f32; 4]> {

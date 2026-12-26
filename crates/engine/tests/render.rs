@@ -10,13 +10,24 @@ fn every_frame_is_the_right_one() {
     for (name, fps, r, codec) in [
         ("n30.mp4", "30", rate(30, 1), &H264[..]),
         ("n2997.mov", "30000/1001", rate(30000, 1001), &H264[..]),
-        ("n24.webm", "24", rate(24, 1), &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-g", "40", "-pix_fmt", "yuv420p"][..]),
-        ("n60.mkv", "60", rate(60, 1), &["-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error", "-pix_fmt", "yuv420p"][..]),
+        (
+            "n24.webm",
+            "24",
+            rate(24, 1),
+            &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-g", "40", "-pix_fmt", "yuv420p"][..],
+        ),
+        (
+            "n60.mkv",
+            "60",
+            rate(60, 1),
+            &["-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error", "-pix_fmt", "yuv420p"][..],
+        ),
     ] {
         let m = numbered(name, 320, 180, fps, 150, codec);
         assert_eq!((m.width, m.height), (320, 180));
         let f = |n: i64| r.frame_to_ticks(n);
-        let p = project(320, 180, r, &[&m], vec![track("v", TrackKind::Video, vec![Clip { source_in: f(10), ..clip("a", &m, 0, f(100)) }])]);
+        let p =
+            project(320, 180, r, &[&m], vec![track("v", TrackKind::Video, vec![Clip { source_in: f(10), ..clip("a", &m, 0, f(100)) }])]);
         let mut g = renderer();
         // In order, then jumping in both directions
         for n in (0..40).chain([99, 3, 70, 69, 68, 20, 98]) {
@@ -101,8 +112,27 @@ fn placement_crop_opacity_and_blending() {
 #[test]
 fn masks_and_chroma_key() {
     let mut g = renderer();
-    let mut draw = |c: Clip| g.pixels(&project(200, 100, rate(30, 1), &[], vec![track("bg", TrackKind::Video, vec![solid("bg", "#0000ff", 0, SEC)]), track("v", TrackKind::Overlay, vec![c])]), "main", 0, 200, 100, &O).unwrap();
-    let mask = |kind, invert| Clip { masks: vec![Mask { id: "m".into(), kind, invert, points: vec![[0.0, 0.0], [1.0, 0.0], [0.5, 1.0]], ..Default::default() }], ..solid("r", "#ff0000", 0, SEC) };
+    let mut draw = |c: Clip| {
+        g.pixels(
+            &project(
+                200,
+                100,
+                rate(30, 1),
+                &[],
+                vec![track("bg", TrackKind::Video, vec![solid("bg", "#0000ff", 0, SEC)]), track("v", TrackKind::Overlay, vec![c])],
+            ),
+            "main",
+            0,
+            200,
+            100,
+            &O,
+        )
+        .unwrap()
+    };
+    let mask = |kind, invert| Clip {
+        masks: vec![Mask { id: "m".into(), kind, invert, points: vec![[0.0, 0.0], [1.0, 0.0], [0.5, 1.0]], ..Default::default() }],
+        ..solid("r", "#ff0000", 0, SEC)
+    };
     let (red, blue) = ([255, 0, 0, 255], [0, 0, 255, 255]);
     let b = draw(mask(MaskKind::Rectangle, false));
     assert_eq!((px(&b, 200, 100, 50), px(&b, 200, 10, 50), px(&b, 200, 100, 5)), (red, blue, blue));
@@ -184,7 +214,19 @@ fn every_preset_has_an_effect() {
     }
     for e in presets("transitions") {
         let id = e["id"].as_str().unwrap();
-        let two = |t: Option<Transition>| project(640, 360, rate(30, 1), &[&a, &b], vec![track("v", TrackKind::Video, vec![clip("c", &a, 0, 2 * SEC), Clip { transition_in: t, ..clip("d", &b, 2 * SEC, 2 * SEC) }])]);
+        let two = |t: Option<Transition>| {
+            project(
+                640,
+                360,
+                rate(30, 1),
+                &[&a, &b],
+                vec![track(
+                    "v",
+                    TrackKind::Video,
+                    vec![clip("c", &a, 0, 2 * SEC), Clip { transition_in: t, ..clip("d", &b, 2 * SEC, 2 * SEC) }],
+                )],
+            )
+        };
         let with = two(Some(Transition { kind: id.into(), duration: SEC, ..Default::default() }));
         check(format!("transition {id}"), two(None), with.clone(), &[SEC * 9 / 5, SEC * 21 / 10]);
         // It starts at the first clip and ends at the second one.
@@ -205,7 +247,8 @@ fn renderer_pixels(p: &Project) -> Vec<u8> {
 fn text_presets_and_reveals() {
     let mut g = renderer();
     let mut lit = |c: Clip, t: Ticks| {
-        let b = g.pixels(&project(640, 360, rate(30, 1), &[], vec![track("t", TrackKind::Text, vec![c])]), "main", t, 640, 360, &O).unwrap();
+        let b =
+            g.pixels(&project(640, 360, rate(30, 1), &[], vec![track("t", TrackKind::Text, vec![c])]), "main", t, 640, 360, &O).unwrap();
         b.as_chunks::<4>().0.iter().filter(|p| p[0].max(p[1]).max(p[2]) > 60).count()
     };
     for e in presets("text") {
@@ -214,7 +257,11 @@ fn text_presets_and_reveals() {
     }
     for unit in [Unit::Char, Unit::Word, Unit::Line] {
         for style in ["type", "fade", "rise", "pop", "slide", "blur", "wave"] {
-            let t = Text { content: "One two three\nfour five six".into(), reveal: Some(Reveal { unit, style: style.into(), ..Default::default() }), ..Default::default() };
+            let t = Text {
+                content: "One two three\nfour five six".into(),
+                reveal: Some(Reveal { unit, style: style.into(), ..Default::default() }),
+                ..Default::default()
+            };
             let end = lit(title("t", t.clone(), 0, 6 * SEC), 5 * SEC);
             assert!(end > 1000, "{unit:?} {style}: {end}");
             // The first line is typed at once.
@@ -232,7 +279,12 @@ fn text_presets_and_reveals() {
 #[test]
 fn nested_sequences_adjustments_and_hidden_tracks() {
     let mut p = project(200, 100, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("n", "#ffffff", 0, SEC)])]);
-    p.sequences.push(Sequence { id: "inner".into(), name: "Inner".into(), tracks: vec![track("i", TrackKind::Video, vec![solid("x", "#00ff00", 0, SEC)])], ..Default::default() });
+    p.sequences.push(Sequence {
+        id: "inner".into(),
+        name: "Inner".into(),
+        tracks: vec![track("i", TrackKind::Video, vec![solid("x", "#00ff00", 0, SEC)])],
+        ..Default::default()
+    });
     let c = &mut p.sequences[0].tracks[0].clips[0];
     c.kind = ClipKind::Sequence;
     c.sequence = Some("inner".into());
@@ -278,7 +330,16 @@ fn soft_effects_reach_past_the_edge_of_a_shape() {
     let shape = Shape { kind: ShapeKind::Rectangle, w: 0.4, h: 0.4, fill: Some("#ff0000".into()), ..Shape::default() };
     let mut draw = |effects: Vec<(&str, &[(&str, f64)])>, more: &dyn Fn(&mut Clip)| {
         let mut c = Clip { kind: ClipKind::Shape, shape: Some(shape.clone()), color: None, ..solid("s", "#000000", 0, SEC) };
-        c.effects = effects.iter().enumerate().map(|(i, (k, v))| Effect { id: format!("e{i}"), kind: k.to_string(), enabled: true, params: v.iter().map(|(k, v)| (k.to_string(), *v)).collect() }).collect();
+        c.effects = effects
+            .iter()
+            .enumerate()
+            .map(|(i, (k, v))| Effect {
+                id: format!("e{i}"),
+                kind: k.to_string(),
+                enabled: true,
+                params: v.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
+            })
+            .collect();
         more(&mut c);
         g.pixels(&project(300, 200, rate(30, 1), &[], vec![track("o", TrackKind::Overlay, vec![c])]), "main", 0, 300, 200, &O).unwrap()
     };

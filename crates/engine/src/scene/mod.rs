@@ -129,13 +129,24 @@ impl Renderer {
                         None => Ok(blank.clone()),
                     };
                     let (a, b) = (side(self, from)?, side(self, to)?);
-                    let def = TRANSITIONS.get(&spec.kind).ok_or_else(|| Error::Invalid(format!("The transition “{}” is not known.", spec.kind)))?;
+                    let def = TRANSITIONS
+                        .get(&spec.kind)
+                        .ok_or_else(|| Error::Invalid(format!("The transition “{}” is not known.", spec.kind)))?;
                     let mut u = Uniforms::with(&def.values(|k| spec.params.get(k).copied()));
                     u.size[2] = c.h as f32 / 1000.0;
                     u.t = [0.0, anim::ease(&spec.ease, x) as f32, 0.0, 0.0];
                     let mix = self.gpu.pass(enc, &format!("tr_{}", def.shader), u, [Some(&a), Some(&b), None], c.w, c.h);
                     let blend = to.or(from).map_or(Blend::Normal, |k| k.blend);
-                    canvas = self.place(enc, &canvas, &mix, &Mat::scale(c.w as f64, c.h as f64), 1.0, blend, &Pose::default(), [0.0, 0.0, 1.0, 1.0]);
+                    canvas = self.place(
+                        enc,
+                        &canvas,
+                        &mix,
+                        &Mat::scale(c.w as f64, c.h as f64),
+                        1.0,
+                        blend,
+                        &Pose::default(),
+                        [0.0, 0.0, 1.0, 1.0],
+                    );
                 }
             }
         }
@@ -151,9 +162,25 @@ impl Renderer {
             let pose = anim::pose(clip, inner);
             let opacity = value(clip, "opacity", inner, clip.transform.opacity) * pose.opacity;
             if clip.masks.is_empty() && pose.wipe >= 1.0 && pose.iris >= 1.0 && clip.blend == Blend::Normal {
-                return Ok(self.gpu.pass(enc, "fs_adjust", Uniforms::with(&[opacity as f32]), [Some(&canvas), Some(&layer), None], c.w, c.h));
+                return Ok(self.gpu.pass(
+                    enc,
+                    "fs_adjust",
+                    Uniforms::with(&[opacity as f32]),
+                    [Some(&canvas), Some(&layer), None],
+                    c.w,
+                    c.h,
+                ));
             }
-            return Ok(self.place(enc, &canvas, &layer, &Mat::scale(c.w as f64, c.h as f64), opacity, clip.blend, &pose, [0.0, 0.0, 1.0, 1.0]));
+            return Ok(self.place(
+                enc,
+                &canvas,
+                &layer,
+                &Mat::scale(c.w as f64, c.h as f64),
+                opacity,
+                clip.blend,
+                &pose,
+                [0.0, 0.0, 1.0, 1.0],
+            ));
         }
         let Some(layer) = self.layer(enc, c, clip, t)? else { return Ok(canvas) };
         let pose = anim::pose(clip, inner);
@@ -173,7 +200,16 @@ impl Renderer {
                 let (fw, fh) = (w + 2.0 * room, h + 2.0 * room);
                 if fw.max(fh) <= self.gpu.max_size as f64 {
                     let none = self.fill(enc, [0.0; 4], fw as u32, fh as u32);
-                    source = self.place(enc, &none, &source, &Mat::shift(room, room).then_scale(w, h), 1.0, Blend::Normal, &Pose::default(), [0.0, 0.0, 1.0, 1.0]);
+                    source = self.place(
+                        enc,
+                        &none,
+                        &source,
+                        &Mat::shift(room, room).then_scale(w, h),
+                        1.0,
+                        Blend::Normal,
+                        &Pose::default(),
+                        [0.0, 0.0, 1.0, 1.0],
+                    );
                     place.widen(room / w, room / h);
                 }
             }
@@ -187,7 +223,16 @@ impl Renderer {
             canvas = match b.kind {
                 BackdropKind::Color => {
                     let f = self.fill(enc, model::color(&b.color), c.w, c.h);
-                    self.place(enc, &canvas, &f, &Mat::scale(c.w as f64, c.h as f64), place.opacity, Blend::Normal, &Pose::default(), [0.0, 0.0, 1.0, 1.0])
+                    self.place(
+                        enc,
+                        &canvas,
+                        &f,
+                        &Mat::scale(c.w as f64, c.h as f64),
+                        place.opacity,
+                        Blend::Normal,
+                        &Pose::default(),
+                        [0.0, 0.0, 1.0, 1.0],
+                    )
                 }
                 BackdropKind::Blur => {
                     // A quarter of the size is enough for something this soft.
@@ -197,7 +242,16 @@ impl Renderer {
                     let none = self.fill(enc, [0.0; 4], w, h);
                     let small = self.place(enc, &none, &tex, &m, 1.0, Blend::Normal, &Pose::default(), [0.0, 0.0, 1.0, 1.0]);
                     let soft = self.blur(enc, &small, b.amount as f32, h as f32 / 1000.0);
-                    self.place(enc, &canvas, &soft, &Mat::scale(c.w as f64, c.h as f64), place.opacity, Blend::Normal, &Pose::default(), [0.0, 0.0, 1.0, 1.0])
+                    self.place(
+                        enc,
+                        &canvas,
+                        &soft,
+                        &Mat::scale(c.w as f64, c.h as f64),
+                        place.opacity,
+                        Blend::Normal,
+                        &Pose::default(),
+                        [0.0, 0.0, 1.0, 1.0],
+                    )
                 }
             };
         }
@@ -208,7 +262,9 @@ impl Renderer {
     fn floating(&self, c: &Ctx, clip: &Clip) -> bool {
         match clip.kind {
             ClipKind::Text | ClipKind::Caption | ClipKind::Shape => true,
-            ClipKind::Media => clip.backdrop.is_none() && clip.media.as_deref().and_then(|m| c.p.media_by_id(m)).is_some_and(|m| m.has_alpha),
+            ClipKind::Media => {
+                clip.backdrop.is_none() && clip.media.as_deref().and_then(|m| c.p.media_by_id(m)).is_some_and(|m| m.has_alpha)
+            }
             _ => false,
         }
     }
@@ -222,12 +278,19 @@ impl Renderer {
         let mut sum = 0.0;
         for e in clip.effects.iter().filter(|e| e.enabled) {
             let Some(def) = EFFECTS.get(&e.kind) else { continue };
-            let v = |k: &str| def.params.iter().find(|p| p.key == k).map_or(0.0, |p| value(clip, &format!("fx.{}.{k}", e.id), t, e.params.get(k).copied().unwrap_or(p.default)));
+            let v = |k: &str| {
+                def.params
+                    .iter()
+                    .find(|p| p.key == k)
+                    .map_or(0.0, |p| value(clip, &format!("fx.{}.{k}", e.id), t, e.params.get(k).copied().unwrap_or(p.default)))
+            };
             sum += match def.shader.as_str() {
                 "blur" => v("amount") * 1.5,
                 "glow" | "bloom" => v("radius") * 1.5,
                 "motion" => v("amount") * 0.55,
-                "mirror" | "kaleido" | "vignette" | "lens" | "ripple" | "tilt" | "zoomblur" | "leaks" | "glitch" | "vhs" | "scratches" => return 0.0,
+                "mirror" | "kaleido" | "vignette" | "lens" | "ripple" | "tilt" | "zoomblur" | "leaks" | "glitch" | "vhs" | "scratches" => {
+                    return 0.0;
+                }
                 _ => 0.0,
             };
         }
@@ -245,7 +308,17 @@ impl Renderer {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn place(&self, enc: &mut CommandEncoder, canvas: &Tex, layer: &Tex, m: &Mat, opacity: f64, blend: Blend, pose: &Pose, crop: [f64; 4]) -> Tex {
+    fn place(
+        &self,
+        enc: &mut CommandEncoder,
+        canvas: &Tex,
+        layer: &Tex,
+        m: &Mat,
+        opacity: f64,
+        blend: Blend,
+        pose: &Pose,
+        crop: [f64; 4],
+    ) -> Tex {
         let Some(i) = m.invert() else { return canvas.clone() };
         if opacity <= 0.0 || crop[0] >= crop[2] || crop[1] >= crop[3] {
             return canvas.clone();
@@ -264,7 +337,16 @@ impl Renderer {
 
     /// Keying, color, effects and masks, in this order
     #[allow(clippy::too_many_arguments)]
-    fn process(&mut self, enc: &mut CommandEncoder, c: &Ctx, clip: &Clip, t: Ticks, tex: Tex, unit: f32, cut: Option<(Tex, f32, f32)>) -> Result<Tex> {
+    fn process(
+        &mut self,
+        enc: &mut CommandEncoder,
+        c: &Ctx,
+        clip: &Clip,
+        t: Ticks,
+        tex: Tex,
+        unit: f32,
+        cut: Option<(Tex, f32, f32)>,
+    ) -> Result<Tex> {
         let (w, h) = (tex.w(), tex.h());
         let mut tex = tex;
         let grade = match clip.grade.as_ref().filter(|_| !c.o.plain) {
@@ -279,7 +361,9 @@ impl Renderer {
         };
         let grade = grade.as_ref();
         let animated = |k: &str| clip.keyframes.contains_key(&format!("grade.{k}"));
-        let graded = grade.is_some_and(|g| g.values.values().any(|v| *v != 0.0) || !g.curves.is_empty() || g.lut.is_some() || GRADE.iter().any(|k| animated(k)));
+        let graded = grade.is_some_and(|g| {
+            g.values.values().any(|v| *v != 0.0) || !g.curves.is_empty() || g.lut.is_some() || GRADE.iter().any(|k| animated(k))
+        });
         if clip.chroma.is_some() || graded || cut.is_some() {
             let mut u = Uniforms::default();
             u.size[2] = unit;
@@ -323,14 +407,25 @@ impl Renderer {
                     }
                 }
             }
-            tex = self.gpu.pass_lut(enc, "fs_base", u, [Some(&tex), curves.as_ref(), cut.as_ref().map(|x| &x.0)], lut.as_ref().map(|l| &l.view), w, h);
+            tex = self.gpu.pass_lut(
+                enc,
+                "fs_base",
+                u,
+                [Some(&tex), curves.as_ref(), cut.as_ref().map(|x| &x.0)],
+                lut.as_ref().map(|l| &l.view),
+                w,
+                h,
+            );
         }
         for e in clip.effects.iter().filter(|e| e.enabled && !c.o.plain) {
             let Some(def) = EFFECTS.get(&e.kind) else {
                 self.trouble(c, format!("The effect “{}” is not known.", e.kind))?;
                 continue;
             };
-            let values = def.values(|k| Some(value(clip, &format!("fx.{}.{k}", e.id), t, e.params.get(k).copied()?)).or_else(|| clip.keyframes.get(&format!("fx.{}.{k}", e.id)).and_then(|q| anim::keyframes(q, t))));
+            let values = def.values(|k| {
+                Some(value(clip, &format!("fx.{}.{k}", e.id), t, e.params.get(k).copied()?))
+                    .or_else(|| clip.keyframes.get(&format!("fx.{}.{k}", e.id)).and_then(|q| anim::keyframes(q, t)))
+            });
             let entry = format!("fx_{}", def.shader);
             let source = tex.clone();
             for i in 0..def.passes {
@@ -452,7 +547,11 @@ impl Renderer {
                 }
                 let k = boost.min(m.width as f64 / w).max(0.01);
                 let (dw, dh) = (((w * k).round() as u32).clamp(2, m.width.max(2)), ((h * k).round() as u32).clamp(2, m.height.max(2)));
-                let (dw, dh) = if m.kind == MediaKind::Svg { (((w * boost) as u32).clamp(2, 8192), ((h * boost) as u32).clamp(2, 8192)) } else { (dw, dh) };
+                let (dw, dh) = if m.kind == MediaKind::Svg {
+                    (((w * boost) as u32).clamp(2, 8192), ((h * boost) as u32).clamp(2, 8192))
+                } else {
+                    (dw, dh)
+                };
                 let limit = self.gpu.max_size;
                 let (dw, dh) = (dw.min(limit), dh.min(limit));
                 let proxy = m.proxy.as_deref().filter(|p| c.o.proxies && std::path::Path::new(p).is_file());
@@ -484,9 +583,18 @@ impl Renderer {
                 let (w, h) = (tex.w() as f64 / k, tex.h() as f64 / k);
                 Some(Layer { tex, w, h, shift: 0.0 })
             }
-            ClipKind::Solid => Some(Layer { tex: self.fill(enc, model::color(clip.color.as_deref().unwrap_or("#000000")), c.w, c.h), w: cw, h: ch, shift: 0.0 }),
+            ClipKind::Solid => Some(Layer {
+                tex: self.fill(enc, model::color(clip.color.as_deref().unwrap_or("#000000")), c.w, c.h),
+                w: cw,
+                h: ch,
+                shift: 0.0,
+            }),
             ClipKind::Sequence => {
-                let q = clip.sequence.as_deref().and_then(|s| c.p.sequence(s)).ok_or_else(|| Error::NotFound(format!("The sequence of “{}”", clip.name)))?;
+                let q = clip
+                    .sequence
+                    .as_deref()
+                    .and_then(|s| c.p.sequence(s))
+                    .ok_or_else(|| Error::NotFound(format!("The sequence of “{}”", clip.name)))?;
                 let at = anim::picture_time(clip, t);
                 let sub = Ctx { depth: c.depth + 1, ..*c };
                 Some(Layer { tex: self.sequence(enc, &sub, q, at, [0.0; 4])?, w: cw, h: ch, shift: 0.0 })
@@ -534,7 +642,12 @@ impl Renderer {
             };
             // Without the animation, so that the handles stay still while it plays
             let place = place::Placement::of(clip, at, &Pose::default(), w, h, shift, (cw, ch));
-            let r = [content[0].max(place.crop[0]), content[1].max(place.crop[1]), content[2].min(place.crop[2]), content[3].min(place.crop[3])];
+            let r = [
+                content[0].max(place.crop[0]),
+                content[1].max(place.crop[1]),
+                content[2].min(place.crop[2]),
+                content[3].min(place.crop[3]),
+            ];
             let at = |x: f64, y: f64| {
                 let (x, y) = place.matrix.apply(x, y);
                 [x / cw, y / ch]
@@ -583,7 +696,12 @@ pub fn active(track: &Track, t: Ticks) -> Active<'_> {
         if let Some((a, b)) = transition_span(prev, c)
             && (a..b).contains(&t)
         {
-            return Active::Transition { from: prev, to: Some(c), spec: c.transition_in.as_ref().expect("checked"), x: (t - a) as f64 / (b - a) as f64 };
+            return Active::Transition {
+                from: prev,
+                to: Some(c),
+                spec: c.transition_in.as_ref().expect("checked"),
+                x: (t - a) as f64 / (b - a) as f64,
+            };
         }
     }
     let Some(c) = live().find(|c| c.start <= t && t < c.end()) else { return Active::None };

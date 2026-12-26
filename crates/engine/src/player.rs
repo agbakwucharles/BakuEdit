@@ -348,7 +348,9 @@ impl Player {
             }
             let o = Options { proxies: config.proxies, plain: config.plain, ..Default::default() };
             let mut rgba = Vec::new();
-            let done = r.frame(&project, &sequence, fps.frame_to_ticks(n), w, h, &o).and_then(|(enc, tex)| r.gpu.clone().submit(enc, &tex, false).read_into(&mut rgba));
+            let done = r
+                .frame(&project, &sequence, fps.frame_to_ticks(n), w, h, &o)
+                .and_then(|(enc, tex)| r.gpu.clone().submit(enc, &tex, false).read_into(&mut rgba));
             {
                 let mut s = self.shared.lock();
                 if playing && jump == last_jump && last != i64::MIN {

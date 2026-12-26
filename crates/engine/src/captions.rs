@@ -22,10 +22,23 @@ fn stamp(t: Ticks, sep: char) -> String {
     format!("{:02}:{:02}:{:02}{sep}{:03}", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000)
 }
 pub fn to_srt(c: &[Cue]) -> String {
-    c.iter().enumerate().map(|(i, c)| format!("{}\n{} --> {}\n{}\n\n", i + 1, stamp(c.start, ','), stamp(c.end, ','), c.text.trim())).collect()
+    c.iter()
+        .enumerate()
+        .map(|(i, c)| format!("{}\n{} --> {}\n{}\n\n", i + 1, stamp(c.start, ','), stamp(c.end, ','), c.text.trim()))
+        .collect()
 }
 pub fn to_vtt(c: &[Cue]) -> String {
-    let body: String = c.iter().map(|c| format!("{} --> {}\n{}\n\n", stamp(c.start, '.'), stamp(c.end, '.'), c.text.trim().replace("-->", "→").replace('&', "&amp;").replace('<', "&lt;"))).collect();
+    let body: String = c
+        .iter()
+        .map(|c| {
+            format!(
+                "{} --> {}\n{}\n\n",
+                stamp(c.start, '.'),
+                stamp(c.end, '.'),
+                c.text.trim().replace("-->", "→").replace('&', "&amp;").replace('<', "&lt;")
+            )
+        })
+        .collect();
     format!("WEBVTT\n\n{body}")
 }
 
@@ -87,7 +100,14 @@ pub fn from_sequence(q: &Sequence, from: Ticks, to: Ticks) -> Vec<Cue> {
         .filter(|t| t.kind == TrackKind::Caption && !t.hidden)
         .flat_map(|t| &t.clips)
         .filter(|c| c.kind == ClipKind::Caption && !c.disabled && c.end() > from && c.start < to)
-        .filter_map(|c| Some(Cue { start: c.start.max(from) - from, end: c.end().min(to) - from, text: c.text.as_ref()?.content.clone(), words: c.text.as_ref()?.words.clone() }))
+        .filter_map(|c| {
+            Some(Cue {
+                start: c.start.max(from) - from,
+                end: c.end().min(to) - from,
+                text: c.text.as_ref()?.content.clone(),
+                words: c.text.as_ref()?.words.clone(),
+            })
+        })
         .collect();
     out.sort_by_key(|c| c.start);
     out

@@ -21,17 +21,29 @@ type Net = Arc<TypedRunnableModel>;
 
 fn load(path: &Path) -> Result<Net> {
     let e = |x: TractError| Error::Invalid(format!("The model could not be loaded: {x}"));
-    tract_onnx::onnx().model_for_path(path).map_err(e)?.with_input_fact(0, f32::fact([1, 3, N, N]).into()).map_err(e)?.with_outputs_by_name(["1959"]).or_else(|_| {
-        // The name differs between exports. The first output is the finest one.
-        tract_onnx::onnx().model_for_path(path)?.with_input_fact(0, f32::fact([1, 3, N, N]).into())
-    }).map_err(e)?.into_optimized().map_err(e)?.into_runnable().map_err(e)
+    tract_onnx::onnx()
+        .model_for_path(path)
+        .map_err(e)?
+        .with_input_fact(0, f32::fact([1, 3, N, N]).into())
+        .map_err(e)?
+        .with_outputs_by_name(["1959"])
+        .or_else(|_| {
+            // The name differs between exports. The first output is the finest one.
+            tract_onnx::onnx().model_for_path(path)?.with_input_fact(0, f32::fact([1, 3, N, N]).into())
+        })
+        .map_err(e)?
+        .into_optimized()
+        .map_err(e)?
+        .into_runnable()
+        .map_err(e)
 }
 
 fn infer(net: &Net, rgb: &[u8]) -> Result<Vec<u8>> {
     let e = |x: TractError| Error::Invalid(format!("The model failed: {x}"));
     let top = rgb.iter().copied().max().unwrap_or(255).max(1) as f32;
     let (mean, std) = ([0.485f32, 0.456, 0.406], [0.229f32, 0.224, 0.225]);
-    let input = tract_ndarray::Array4::from_shape_fn((1, 3, N, N), |(_, c, y, x)| (rgb[(y * N + x) * 3 + c] as f32 / top - mean[c]) / std[c]);
+    let input =
+        tract_ndarray::Array4::from_shape_fn((1, 3, N, N), |(_, c, y, x)| (rgb[(y * N + x) * 3 + c] as f32 / top - mean[c]) / std[c]);
     let out = net.run(tvec!(Tensor::from(input).into())).map_err(e)?;
     let v = out[0].to_plain_array_view::<f32>().map_err(e)?;
     let (lo, hi) = v.iter().fold((f32::MAX, f32::MIN), |(a, b), x| (a.min(*x), b.max(*x)));
@@ -71,7 +83,11 @@ impl MaskFile {
 
 /// Runs the network over a range of the source and returns the folder with the masks.
 pub fn cutout(cache: &Path, model: &Path, m: &Media, from: Ticks, to: Ticks, h: &Handle) -> Result<PathBuf> {
-    let (first, last) = if m.kind == MediaKind::Image { (0, 0) } else { (m.fps.ticks_to_frame(from.max(0)), m.fps.ticks_to_frame(to.clamp(1, m.duration) - 1)) };
+    let (first, last) = if m.kind == MediaKind::Image {
+        (0, 0)
+    } else {
+        (m.fps.ticks_to_frame(from.max(0)), m.fps.ticks_to_frame(to.clamp(1, m.duration) - 1))
+    };
     let count = (last - first + 1).max(1);
     let dir = cache.join("masks").join(format!("{}-{first}-{count}", m.fingerprint));
     if dir.join("meta.json").is_file() {
@@ -94,7 +110,10 @@ pub fn cutout(cache: &Path, model: &Path, m: &Media, from: Ticks, to: Ticks, h: 
             f.write_all(&a)?;
             before = Some(a);
             done += 1;
-            h.progress(done as f64 / count as f64, format!("Frame {done} of {count}, {:.1} per second", done as f64 / began.elapsed().as_secs_f64()));
+            h.progress(
+                done as f64 / count as f64,
+                format!("Frame {done} of {count}, {:.1} per second", done as f64 / began.elapsed().as_secs_f64()),
+            );
             Ok(true)
         })?;
         f.flush()?;

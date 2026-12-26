@@ -8,7 +8,9 @@ use crate::{
     shape::{paint_color, round_rect, shader},
     time::Ticks,
 };
-use cosmic_text::{Attrs, Buffer, CacheKeyFlags, Family, FontSystem, LetterSpacing, Metrics, Shaping, Style, SwashCache, SwashContent, Weight, Wrap};
+use cosmic_text::{
+    Attrs, Buffer, CacheKeyFlags, Family, FontSystem, LetterSpacing, Metrics, Shaping, Style, SwashCache, SwashContent, Weight, Wrap,
+};
 use parking_lot::Mutex;
 use std::{collections::BTreeSet, path::Path as FsPath, sync::LazyLock};
 use tiny_skia::{FillRule, LineJoin, Paint, Path, PathBuilder, Pixmap, PixmapPaint, Stroke, Transform};
@@ -40,7 +42,13 @@ static ENGINE: LazyLock<Mutex<Engine>> = LazyLock::new(|| {
 
 pub fn families() -> Vec<String> {
     let mut e = ENGINE.lock();
-    let all: BTreeSet<String> = e.fonts.db_mut().faces().filter_map(|f| f.families.first().map(|n| n.0.clone())).filter(|n| !n.starts_with('.') && !BUNDLED.contains(&n.as_str())).collect();
+    let all: BTreeSet<String> = e
+        .fonts
+        .db_mut()
+        .faces()
+        .filter_map(|f| f.families.first().map(|n| n.0.clone()))
+        .filter(|n| !n.starts_with('.') && !BUNDLED.contains(&n.as_str()))
+        .collect();
     BUNDLED.iter().map(|s| s.to_string()).chain(all).collect()
 }
 
@@ -55,7 +63,12 @@ pub fn load_font(path: &FsPath) -> Result<Vec<String>> {
     if ids.is_empty() {
         return Err(Error::Invalid("The file contains no font that BakuEdit can read.".into()));
     }
-    Ok(ids.iter().filter_map(|i| e.fonts.db_mut().face(*i).and_then(|f| f.families.first().map(|n| n.0.clone()))).collect::<BTreeSet<_>>().into_iter().collect())
+    Ok(ids
+        .iter()
+        .filter_map(|i| e.fonts.db_mut().face(*i).and_then(|f| f.families.first().map(|n| n.0.clone())))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect())
 }
 
 struct Glyph {
@@ -110,11 +123,16 @@ pub fn layout(t: &Text, cw: f32, ch: f32) -> Result<Layout> {
     let mut b = Buffer::new(fonts, Metrics::new(size, line));
     b.set_wrap(Wrap::WordOrGlyph);
     b.set_size(Some(width), None);
-    b.set_text(&content, &attrs, Shaping::Advanced, Some(match t.align {
-        Align::Left => cosmic_text::Align::Left,
-        Align::Center => cosmic_text::Align::Center,
-        Align::Right => cosmic_text::Align::Right,
-    }));
+    b.set_text(
+        &content,
+        &attrs,
+        Shaping::Advanced,
+        Some(match t.align {
+            Align::Left => cosmic_text::Align::Left,
+            Align::Center => cosmic_text::Align::Center,
+            Align::Right => cosmic_text::Align::Right,
+        }),
+    );
     b.shape_until_scroll(fonts, false);
     let pad = (ch * 0.06 + size * (0.6 + t.outline as f32 + t.shadow as f32 * 2.0 + t.padding as f32)).ceil();
     let mut glyphs = vec![];
@@ -126,7 +144,10 @@ pub fn layout(t: &Text, cw: f32, ch: f32) -> Result<Layout> {
         for g in run.glyphs {
             let blank = run.text.get(g.start..g.end).is_none_or(|s| s.trim().is_empty());
             // Words are counted in the text, so that a word broken over two lines stays one word.
-            let ord = run.text.get(..g.start).map_or(0, |s| s.split_whitespace().count() - usize::from(!s.is_empty() && !s.ends_with(char::is_whitespace) && !blank));
+            let ord = run
+                .text
+                .get(..g.start)
+                .map_or(0, |s| s.split_whitespace().count() - usize::from(!s.is_empty() && !s.ends_with(char::is_whitespace) && !blank));
             if blank {
                 continue;
             }
@@ -161,7 +182,14 @@ pub fn layout(t: &Text, cw: f32, ch: f32) -> Result<Layout> {
             }
             let x = g.x + g.x_offset * size;
             (x0, x1) = (x0.min(g.x), x1.max(g.x + g.w));
-            glyphs.push(Glyph { path, image, x: x + pad, y: run.line_y + g.y - g.y_offset * size + pad, w: g.w, unit: [chars, words.len() - 1, lines] });
+            glyphs.push(Glyph {
+                path,
+                image,
+                x: x + pad,
+                y: run.line_y + g.y - g.y_offset * size + pad,
+                w: g.w,
+                unit: [chars, words.len() - 1, lines],
+            });
             chars += 1;
         }
         lines += 1;
@@ -296,7 +324,10 @@ pub fn draw(t: &Text, l: &Layout, at: Ticks, duration: Ticks) -> Result<Frame> {
             continue;
         }
         let (mx, my) = (g.w / 2.0, -l.size * 0.35);
-        let m = Transform::from_translate(g.x + dx * l.size + mx, g.y + dy * l.size + my).pre_rotate(rot).pre_scale(s, s).pre_translate(-mx, -my);
+        let m = Transform::from_translate(g.x + dx * l.size + mx, g.y + dy * l.size + my)
+            .pre_rotate(rot)
+            .pre_scale(s, s)
+            .pre_translate(-mx, -my);
         placed.push((i, m, a));
     }
     let faded = |c: &str, a: f32| {
@@ -304,7 +335,8 @@ pub fn draw(t: &Text, l: &Layout, at: Ticks, duration: Ticks) -> Result<Frame> {
         c[3] *= a;
         c
     };
-    let stroke = (t.outline > 0.0).then(|| Stroke { width: t.outline as f32 * l.size * 2.0, line_join: LineJoin::Round, ..Default::default() });
+    let stroke =
+        (t.outline > 0.0).then(|| Stroke { width: t.outline as f32 * l.size * 2.0, line_join: LineJoin::Round, ..Default::default() });
     let solid = |c: [f32; 4]| Paint { shader: tiny_skia::Shader::SolidColor(paint_color(c)), anti_alias: true, ..Default::default() };
     if t.shadow > 0.0 || t.shadow_x != 0.0 && t.shadow_color.len() > 1 && t.shadow >= 0.001 {
         let mut s = Pixmap::new(l.w.max(1), l.h.max(1)).expect("same size");
@@ -331,7 +363,14 @@ pub fn draw(t: &Text, l: &Layout, at: Ticks, duration: Ticks) -> Result<Frame> {
     for (i, m, a) in &placed {
         let g = &l.glyphs[*i];
         if let Some((image, x, y)) = &g.image {
-            p.draw_pixmap(*x, *y, image.as_ref(), &PixmapPaint { opacity: *a, quality: tiny_skia::FilterQuality::Bilinear, ..Default::default() }, *m, None);
+            p.draw_pixmap(
+                *x,
+                *y,
+                image.as_ref(),
+                &PixmapPaint { opacity: *a, quality: tiny_skia::FilterQuality::Bilinear, ..Default::default() },
+                *m,
+                None,
+            );
             continue;
         }
         let Some(q) = &g.path else { continue };
