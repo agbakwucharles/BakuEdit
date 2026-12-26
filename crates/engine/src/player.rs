@@ -88,6 +88,8 @@ struct Shared {
     change: u64,
     /// Counts seeks and starts
     jump: u64,
+    /// The last jump that the sound thread has followed. Until then the clock stands still.
+    ready: u64,
     has_audio: bool,
     status: Status,
     stop: bool,
@@ -122,6 +124,7 @@ impl Player {
                 time: 0,
                 change: 0,
                 jump: 0,
+                ready: 0,
                 has_audio: false,
                 status: Status::default(),
                 stop: false,
@@ -230,6 +233,9 @@ impl Player {
     fn clock(&self, s: &Shared) -> (Ticks, bool) {
         if !s.playing {
             return (s.time, false);
+        }
+        if s.ready != s.jump {
+            return (s.origin, false);
         }
         let played = self.queue.lock().as_ref().filter(|_| s.has_audio).map(|q| q.played.load(Ordering::Acquire));
         let went = match played {
@@ -396,16 +402,24 @@ impl Player {
                     Ok(o) => {
                         *self.queue.lock() = Some(o.queue.clone());
                         out = Some(o);
+                        // Continue from here on the clock of the device.
                         let mut s = self.shared.lock();
+                        s.origin = self.clock(&s).0;
                         s.has_audio = true;
-                        s.origin = s.time.max(s.origin);
+                        s.jump += 1;
+                        continue;
                     }
                     Err(e) => log::warn!("playing without sound: {e}"),
                 }
             }
             let Some(o) = &out else {
-                jump = now_jump;
-                std::thread::sleep(Duration::from_millis(20));
+                if now_jump != jump {
+                    jump = now_jump;
+                    let mut s = self.shared.lock();
+                    s.started = Instant::now();
+                    s.ready = jump;
+                }
+                std::thread::sleep(Duration::from_millis(5));
                 continue;
             };
             if now_jump != jump {
@@ -415,6 +429,7 @@ impl Player {
                 cursor = to_samples(origin, RATE);
                 mixer.seek(cursor);
                 silent = rate < 0.0;
+                self.shared.lock().ready = jump;
             }
             if !playing {
                 continue;

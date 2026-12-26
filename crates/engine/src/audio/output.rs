@@ -51,7 +51,8 @@ impl Queue {
         self.len() == 0
     }
     pub fn clear(&self) {
-        self.samples.lock().clear();
+        let mut s = self.samples.lock();
+        s.clear();
         self.played.store(0, Ordering::Release);
     }
 }
@@ -111,8 +112,9 @@ impl Output {
                 let k = phase as f32;
                 put(i, if ratio == 1.0 { b } else { [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] });
             }
-            drop(s);
+            // Still under the lock, so that a jump cannot fall between the two.
             q.played.fetch_add(taken, Ordering::Release);
+            drop(s);
             if short {
                 q.underruns.fetch_add(1, Ordering::Relaxed);
             }

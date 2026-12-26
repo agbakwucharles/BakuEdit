@@ -78,9 +78,13 @@ pub fn file(url: &str, to: &Path, size: u64, sha256: &str, h: &Handle) -> Result
                 }
                 drop(std::fs::remove_file(&part));
                 last = Error::Network("The download is damaged: its checksum does not match.".into());
+                // Twice the same answer: the server has a different file.
+                if attempt > 0 {
+                    break;
+                }
             }
             // The part stays, so that the download can go on later.
-            Err(Error::Cancelled) => return Err(Error::Cancelled),
+            Err(e @ (Error::Cancelled | Error::NotFound(_))) => return Err(e),
             Err(e) => last = e,
         }
     }
@@ -104,6 +108,7 @@ fn get(url: &str, part: &Path, size: u64, h: &Handle) -> Result<()> {
     let append = match r.status().as_u16() {
         206 => r.headers().get("content-range").and_then(|v| v.to_str().ok()).is_some_and(|v| v.starts_with(&format!("bytes {have}-"))),
         200 => false,
+        s @ (401 | 403 | 404 | 410) => return Err(Error::NotFound(format!("The file on the server (status {s})"))),
         s => return Err(Error::Network(format!("The server answered with status {s}."))),
     };
     if r.status().as_u16() == 206 && !append {
