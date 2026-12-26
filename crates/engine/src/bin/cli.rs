@@ -423,7 +423,7 @@ fn bench(out: Option<&str>) -> R<()> {
 
     eprintln!("Preview …");
     let mut preview = |name: &str, p: &Project, w: u32, h: u32| -> R<()> {
-        let mut r = Renderer::new(512 << 20, true)?;
+        let mut r = Renderer::new(512 << 20, false)?;
         let f = |n: i64| p.settings.fps.frame_to_ticks(n);
         for n in 0..5 {
             r.pixels(p, "main", f(n), w, h, &Options::default())?;
@@ -434,7 +434,7 @@ fn bench(out: Option<&str>) -> R<()> {
         }
         rows.push((format!("{name}, forward"), t.elapsed().as_secs_f64() * 5.0, "ms per frame"));
         // With an empty cache, so that every jump has to find and decode its frame
-        let mut r = Renderer::new(512 << 20, true)?;
+        let mut r = Renderer::new(512 << 20, false)?;
         r.pixels(p, "main", 0, w, h, &Options::default())?;
         let mut l: Vec<f64> = (0..20)
             .map(|k| {

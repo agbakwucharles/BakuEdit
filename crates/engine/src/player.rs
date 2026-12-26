@@ -340,7 +340,9 @@ impl Player {
                 },
             };
             r.sources.limit = config.memory << 20;
-            r.sources.hardware = config.hardware;
+            // A jump decodes everything since the last key frame. With graphics hardware each of those frames would be
+            // copied back, which makes a jump several times slower.
+            r.sources.hardware = config.hardware && playing;
             let (w, h) = preview_size(&project, config.height);
             if (w, h) != last_size {
                 r.gpu.trim();
