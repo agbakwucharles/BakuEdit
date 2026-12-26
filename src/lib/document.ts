@@ -1,6 +1,6 @@
 /** Opening, saving and importing: everything between the project in memory and files. */
 import { call } from "@/lib/engine";
-import { type Filter, pickFiles, pickFolder, pickSave, reveal, setTitle } from "@/lib/platform";
+import { type Filter, pickFiles, pickFolder, pickSave, reveal, setTitle, setUnsaved } from "@/lib/platform";
 import { extension, fileName, plural, safeName } from "@/lib/utils";
 import { job } from "@/stores/jobs";
 import { addMedia, closeDocument, current, edit, here, isDirty, markSaved, openDocument, relink, setMedia, synced, useProject } from "@/stores/project";
@@ -148,7 +148,9 @@ export function startAutosave(): () => void {
 }
 export const startTitle = () =>
   useProject.subscribe((s, o) => {
-    if (s.project !== o.project || s.saved !== o.saved) setTitle(s.project ? `${isDirty(s) ? "• " : ""}${s.project.name} — BakuEdit` : "BakuEdit");
+    if (s.project === o.project && s.saved === o.saved) return;
+    if (isDirty(s) !== isDirty(o)) setUnsaved(isDirty(s));
+    setTitle(s.project ? `${isDirty(s) ? "• " : ""}${s.project.name} — BakuEdit` : "BakuEdit");
   });
 
 // Media

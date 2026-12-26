@@ -1,4 +1,7 @@
 //! The desktop shell. It opens the window and passes requests to the engine, which knows nothing about Tauri.
+#[cfg(target_os = "macos")]
+mod quit;
+
 use bakuedit_engine::{
     api::{Engine, Reply, Request},
     error::Error,
@@ -6,7 +9,10 @@ use bakuedit_engine::{
 };
 use std::{
     path::{Path, PathBuf},
-    sync::{Arc, Mutex, Once, OnceLock},
+    sync::{
+        Arc, Mutex, Once, OnceLock,
+        atomic::{AtomicBool, Ordering},
+    },
     time::Instant,
 };
 use tauri::{
@@ -41,6 +47,13 @@ fn opened_files(files: State<'_, Opened>) -> Vec<PathBuf> {
     static READY: Once = Once::new();
     READY.call_once(|| log::info!("ready after {} ms", START.get().map_or(0, |t| t.elapsed().as_millis())));
     std::mem::take(&mut *files.0.lock().unwrap_or_else(|e| e.into_inner()))
+}
+
+/// Whether the window holds changes that are not in a file yet
+static UNSAVED: AtomicBool = AtomicBool::new(false);
+#[tauri::command]
+fn unsaved(yes: bool) {
+    UNSAVED.store(yes, Ordering::Release);
 }
 
 /// Opens a finished video, sound or picture with the program of the system. Nothing else can be started this way.
@@ -136,12 +149,14 @@ pub fn run() {
             }
             let e = Engine::new(&app.path().app_data_dir()?, &app.path().app_cache_dir()?, packs.into_iter().collect())?;
             app.manage(e);
+            #[cfg(target_os = "macos")]
+            quit::watch(app.handle());
             log::info!("BakuEdit {} started on {} {}", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH);
             let args: Vec<String> = std::env::args().collect();
             receive(app.handle(), from_arguments(&args, &std::env::current_dir().unwrap_or_default()));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![engine, opened_files, open_media])
+        .invoke_handler(tauri::generate_handler![engine, opened_files, open_media, unsaved])
         .build(tauri::generate_context!());
     match app {
         Ok(a) => a.run(|_app, e| {

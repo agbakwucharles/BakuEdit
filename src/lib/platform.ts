@@ -61,6 +61,10 @@ export function onOpened(open: (paths: string[]) => void): () => void {
   void off.then(take);
   return () => void off.then((f) => f());
 }
+/** Lets the shell know, so that quitting from the Dock asks as well */
+export const setUnsaved = (yes: boolean) => {
+  if (desktop) void invoke("unsaved", { yes }).catch(() => undefined);
+};
 /** `ask` returns false to keep the window open. */
 export function onClose(ask: () => boolean): () => void {
   if (!desktop) return () => undefined;

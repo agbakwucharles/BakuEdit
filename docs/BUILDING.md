@@ -29,6 +29,7 @@ yarn tauri dev
 | `yarn typecheck`, `yarn lint` | Types and rules |
 | `cargo test --workspace` | Tests of the engine. They draw frames and export files |
 | `yarn e2e` | The interface with the engine in a browser |
+| `node scripts/start-check.mjs` | Starts the built app and waits until its window works |
 | `yarn bridge <folder>` with `yarn dev` | Work on the interface in a normal browser |
 | `yarn bench` | Speed of edits in a project with 2000 clips |
 | `yarn audio`, `yarn templates` | Make the sound library and the templates again |
@@ -45,13 +46,15 @@ It shows the tools and graphics of the computer, exports projects without a wind
 
 ## Tests that need more
 
-Two tests need models that are not in the repository and report “skipped” without them:
+Four tests need models that are not in the repository and report “skipped” without them:
 
 ```sh
 BAKUEDIT_TEST_MODELS=<folder with u2netp.onnx and ggml-tiny.bin> \
 BAKUEDIT_TEST_PHOTO=<photo> BAKUEDIT_TEST_SPEECH=<recording> BAKUEDIT_TEST_WHISPER=<whisper-cli> \
 cargo test -p bakuedit-engine --test analysis -- --nocapture
 ```
+
+The photo should have a white background.
 
 `BAKUEDIT_SOFTWARE_GPU=1` draws without a graphics card. `BAKUEDIT_FFMPEG_DIR` names a folder with other FFmpeg programs.
 

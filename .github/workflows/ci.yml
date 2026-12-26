@@ -43,7 +43,7 @@ jobs:
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libasound2-dev mesa-vulkan-drivers libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev
+          sudo apt-get install -y ffmpeg libasound2-dev mesa-vulkan-drivers libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev xvfb
       - if: runner.os == 'macOS'
         run: brew install ffmpeg
       - if: runner.os == 'Windows'
@@ -54,8 +54,12 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
-      # Without installers, to see that the app itself builds
+      # Without installers. Then the real app has to open its window and talk to the engine.
       - run: yarn tauri build --no-bundle
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a node scripts/start-check.mjs
+      - if: runner.os != 'Linux'
+        run: node scripts/start-check.mjs
 
   # The real interface with the real engine: import, edit, play, export, reopen after a crash
   end-to-end:

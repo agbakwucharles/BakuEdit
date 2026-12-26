@@ -4,6 +4,7 @@ fn main() {
         "engine",
         "opened_files",
         "open_media",
+        "unsaved",
     ])))
     .expect("the configuration of the app");
 }

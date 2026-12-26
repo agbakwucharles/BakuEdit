@@ -47,8 +47,8 @@ Not as a finished product for everyone. As a preview for macOS on Apple Silicon:
 | Hardware encoding | Verified for VideoToolbox | NVENC, Quick Sync, AMF and VA-API are built, never tried |
 | Queue, cancel, estimate, log, history | Verified | |
 | Subtitles SRT and VTT, burned in or as a track | Verified | |
-| Captions with Whisper | Verified | With the smallest model and one English recording. whisper.cpp has to be installed |
-| Background removal | Verified | For one picture. Slow for long videos |
+| Captions with Whisper | Verified | With the smallest model: speech with music and a pause in English (all words found) and German (91 %), spoken by the computer. whisper.cpp has to be installed |
+| Background removal | Verified | For a photo and a moving subject in a video. It fails when the subject fills the whole picture, such as an extreme close-up. Slow for long videos |
 | Tracking, stabilizing, scenes, silence | Verified | With generated video |
 | Reframing for another shape | Verified in part | Finding the subject is tested with one photo. It needs the U²-Net model |
 | Voice-over, screen and camera recording | Built | Not tried with a real recording. Wayland and system sound are open |
@@ -57,10 +57,9 @@ Not as a finished product for everyone. As a preview for macOS on Apple Silicon:
 | Online library: resume, checksum, updates | Verified | Against a server in the test. No public one exists |
 | Templates: 30 built in, make, share, use | Verified | A video was exported from every one |
 | Save, autosave, recovery, backups, archives | Verified | Also after the program was killed |
-| Quitting from the Dock | Built | It does not ask about unsaved changes. Autosave offers them at the next start |
+| Quitting from the menu, the Dock or by logging out | Verified | Asks when there are unsaved changes. Tested with the quit message that the Dock sends |
 | Settings | Verified in part | Every page was looked at |
 | Keyboard use, labels, contrast, larger text, less motion | Built | Not tested with a screen reader |
-| Window at the start | Watch this | In 1 of 18 test starts in the background, the picture of the window was black after 6 seconds. It could not be repeated, and the cause is not known |
 | Other languages | Open | The choice is disabled |
 | Cached rendering of complex parts | Open | Lower preview resolution and proxies help |
 | HDR export, 10-bit processing | Open | |
@@ -77,8 +76,8 @@ Not as a finished product for everyone. As a preview for macOS on Apple Silicon:
 | Command | Result |
 | --- | --- |
 | `yarn test` | 60 passed, and 5 speed measurements that run only with `yarn bench` |
-| `cargo test --workspace` | 61 passed |
-| Two tests with real models | passed with U²-Net small and Whisper tiny. Without the models they do nothing |
+| `cargo test --workspace` | 63 passed |
+| Four tests with real models | passed with U²-Net small and Whisper tiny. Without the models they do nothing |
 | `yarn e2e` | 13 steps passed. No errors in the console, no connection to other computers |
 | `bakuedit-cli export-templates` | 30 of 30 |
 | `cargo clippy`, `yarn lint`, `yarn typecheck`, `cargo fmt --check` | clean |

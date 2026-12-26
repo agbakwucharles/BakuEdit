@@ -154,6 +154,115 @@ fn removes_a_background() {
     assert!((v[0]["x"].as_f64().unwrap() - x).abs() < 0.08, "{v} and {x}");
 }
 
+/// A subject that walks through a video has to be found in every frame, not only in a single picture.
+#[test]
+fn removes_a_background_from_a_video() {
+    let (Some(dir), Ok(img)) =
+        (std::env::var_os("BAKUEDIT_TEST_MODELS").map(std::path::PathBuf::from), std::env::var("BAKUEDIT_TEST_PHOTO"))
+    else {
+        println!("skipped, no model");
+        return;
+    };
+    let p = DIR.path().join("walk.mp4");
+    // The photo needs a white background. It gets more room, and the camera moves over it to the right.
+    let vf = "scale=360:-2,pad=1000:480:(ow-iw)/2:oh-ih:white,crop=640:480:120+60*t:0,format=yuv420p";
+    ff(&["-loop", "1", "-i", &img, "-t", "2", "-r", "15", "-vf", vf, p.to_str().unwrap()]);
+    let m = media(&p);
+    let (cache, m2, model) = (DIR.path().join("cut2"), m.clone(), dir.join("u2netp.onnx"));
+    let v = job(move |h| Ok(serde_json::to_value(ai::segment::cutout(&cache, &model, &m2, 0, m2.duration, h)?)?));
+    let c = Clip { cutout: Some(Cutout { cache: v.as_str().unwrap().into(), ..Default::default() }), ..clip("c", &m, 0, 2 * SEC) };
+    let tracks = vec![track("b", TrackKind::Video, vec![solid("b", "#00ff00", 0, 2 * SEC)]), track("v", TrackKind::Overlay, vec![c])];
+    let p = project(m.width, m.height, rate(15, 1), &[&m], tracks);
+    let mut g = renderer();
+    let mut seen = vec![];
+    for n in 0..29 {
+        let b = g.pixels(&p, "main", rate(15, 1).frame_to_ticks(n), m.width, m.height, &Options::default()).unwrap();
+        let kept: Vec<usize> = b
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| !(p[1] > 240 && p[0] < 20))
+            .map(|(i, _)| i % m.width as usize)
+            .collect();
+        let share = kept.len() as f64 / (m.width * m.height) as f64;
+        if let (Ok(o), true) = (std::env::var("BAKUEDIT_TEST_OUT"), n % 7 == 0) {
+            bakuedit_engine::media::derived::save_png(std::path::Path::new(&format!("{o}-{n}.png")), m.width, m.height, &b).unwrap();
+        }
+        seen.push((share, kept.iter().sum::<usize>() as f64 / kept.len() as f64 / m.width as f64));
+    }
+    println!("{seen:.2?}");
+    assert!(seen.iter().all(|s| (0.05..0.9).contains(&s.0)), "{seen:.2?}");
+    // No flicker, and the kept part follows the movement.
+    assert!(seen.windows(2).all(|w| (w[0].0 - w[1].0).abs() < 0.08 && (w[0].1 - w[1].1).abs() < 0.05), "{seen:.2?}");
+    assert!(seen[28].1 < seen[0].1 - 0.03, "{seen:.2?}");
+}
+
+/// Longer speech in two languages, with music under it and a pause, spoken by the voices of macOS
+#[cfg(target_os = "macos")]
+#[test]
+fn captions_stay_with_the_speech() {
+    let (Some(cli), Some(models)) = (std::env::var_os("BAKUEDIT_TEST_WHISPER"), std::env::var_os("BAKUEDIT_TEST_MODELS")) else {
+        println!("skipped, no speech engine");
+        return;
+    };
+    let words = |s: &str| -> Vec<String> {
+        s.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(String::from).collect()
+    };
+    for (language, voice, first, second) in [
+        (
+            "en",
+            "Samantha",
+            "The harbor was quiet when we arrived early in the morning. A small boat was waiting for us near the old bridge.",
+            "After breakfast we walked along the river and took many pictures of the city.",
+        ),
+        (
+            "de",
+            "Anna",
+            "Der Hafen war ruhig, als wir am Morgen ankamen. Ein kleines Boot wartete neben der alten Brücke auf uns.",
+            "Nach dem Frühstück gingen wir am Fluss entlang und machten viele Bilder von der Stadt.",
+        ),
+    ] {
+        let f = |n: &str| DIR.path().join(format!("{language}-{n}")).to_string_lossy().into_owned();
+        for (n, t) in [("1.aiff", first), ("2.aiff", second)] {
+            assert!(std::process::Command::new("say").args(["-v", voice, "-o", &f(n), t]).status().unwrap().success());
+        }
+        // Four seconds of pause between both parts, and a quiet chord below everything
+        let pause = media(std::path::Path::new(&f("1.aiff"))).duration;
+        ff(&[
+            "-i",
+            &f("1.aiff"),
+            "-i",
+            &f("2.aiff"),
+            "-f",
+            "lavfi",
+            "-i",
+            "aevalsrc='0.02*(sin(2*PI*220*t)+sin(2*PI*277*t)+sin(2*PI*330*t))':s=22050:d=60",
+            "-filter_complex",
+            "[0]apad=pad_dur=4[a];[a][1]concat=n=2:v=0:a=1[s];[s][2]amix=inputs=2:duration=first:normalize=0",
+            &f("all.wav"),
+        ]);
+        let m = media(std::path::Path::new(&f("all.wav")));
+        let (d, cli, model) = (m.duration, cli.clone(), std::path::PathBuf::from(&models).join("ggml-tiny.bin"));
+        let options = serde_json::from_value(serde_json::json!({ "language": language })).unwrap();
+        let v = job(move |h| Ok(serde_json::to_value(ai::transcribe::transcribe(cli.as_ref(), &model, &m, 0, d, &options, h)?)?));
+        let l = v.as_array().or(v["cues"].as_array()).unwrap();
+        let heard = words(&l.iter().map(|c| c["text"].as_str().unwrap()).collect::<Vec<_>>().join(" "));
+        let said = words(&format!("{first} {second}"));
+        let right = said.iter().filter(|w| heard.contains(w)).count() as f64 / said.len() as f64;
+        println!("{language}: {:.0} % of the words, {} captions", right * 100.0, l.len());
+        // The smallest model makes mistakes, more of them in German.
+        assert!(right > if language == "en" { 0.85 } else { 0.6 }, "{language}: {right} {heard:?}");
+        // The first caption after the pause begins with the second part, not in the silence.
+        let next = l.iter().filter_map(|c| c["start"].as_i64()).find(|s| *s > pause).expect("captions after the pause");
+        assert!(
+            (next - pause - 4 * SEC).abs() < SEC * 3 / 2,
+            "{language}: starts {:.1} s after the first part",
+            (next - pause) as f64 / SEC as f64
+        );
+    }
+}
+
 /// Needs whisper.cpp: BAKUEDIT_TEST_WHISPER=<whisper-cli>, BAKUEDIT_TEST_MODELS=<folder with ggml-tiny.bin>, BAKUEDIT_TEST_SPEECH=<recording>
 #[test]
 fn writes_captions() {
