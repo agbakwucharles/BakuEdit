@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { call } from "@/lib/engine";
 import { bytes as size } from "@/lib/utils";
+import { askYes } from "@/stores/ask";
 import { isCancelled, job } from "@/stores/jobs";
 import { addMedia } from "@/stores/project";
 import { useSettings } from "@/stores/settings";
@@ -46,7 +47,7 @@ export async function fetchCatalog(): Promise<void> {
 }
 async function fetch(key: string, bytes: number, cmd: string): Promise<boolean> {
   const limit = useSettings.getState().confirmDownloads;
-  if (limit && bytes > limit * 1e6 && !window.confirm(`Download ${size(bytes)}?`)) return false;
+  if (limit && bytes > limit * 1e6 && !(await askYes(`Download ${size(bytes)}?`, "The file is checked and then stays on this computer.", "Download"))) return false;
   const set = (id?: number) => useLibrary.setState((s) => ({ loading: id === undefined ? Object.fromEntries(Object.entries(s.loading).filter(([k]) => k !== key)) : { ...s.loading, [key]: id } }));
   try {
     await job(cmd, { id: key.slice(key.indexOf(":") + 1) }, set);

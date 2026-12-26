@@ -147,3 +147,34 @@ input[type="range"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Previews of presets: one picture with all moments side by side, played while the pointer is on it */
+.sample {
+  background-size: calc(var(--frames) * 100%) 100%;
+  background-position-x: calc(var(--still, 8) / (var(--frames) - 1) * 100%);
+}
+@keyframes sample {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: calc(var(--frames) / (var(--frames) - 1) * 100%);
+  }
+}
+.tile:hover .sample,
+.tile:focus-visible .sample,
+.tile:focus-within .sample {
+  animation: sample 1.4s steps(var(--frames)) infinite;
+}
+.calm .sample {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sample {
+    animation: none !important;
+  }
+}
+.rows > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
+}

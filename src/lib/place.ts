@@ -21,3 +21,12 @@ export function pointOnCanvas(p: Project, c: Clip, m: Pick<Media, "width" | "hei
   const r = (get("rotation") * Math.PI) / 180;
   return [get("x") + ((ax - 0.5) * w + x * Math.cos(r) - y * Math.sin(r)) / cw, get("y") + ((ay - 0.5) * h + x * Math.sin(r) + y * Math.cos(r)) / ch];
 }
+/** The opposite of `pointOnCanvas`. `x` and `y` are offsets from the center of the canvas. */
+export function pointInSource(p: Project, c: Clip, m: Pick<Media, "width" | "height">, t: Ticks, x: number, y: number): [number, number] {
+  const [ox, oy] = pointOnCanvas(p, c, m, t, 0, 0);
+  const [ax, ay] = pointOnCanvas(p, c, m, t, 1, 0);
+  const [bx, by] = pointOnCanvas(p, c, m, t, 0, 1);
+  const { width: w, height: h } = p.settings;
+  const [ux, uy, vx, vy, dx, dy] = [(ax - ox) * w, (ay - oy) * h, (bx - ox) * w, (by - oy) * h, (x - ox) * w, (y - oy) * h];
+  return [(dx * ux + dy * uy) / Math.max(1e-6, ux * ux + uy * uy), (dx * vx + dy * vy) / Math.max(1e-6, vx * vx + vy * vy)];
+}
