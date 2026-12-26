@@ -35,12 +35,6 @@ export function stretch(p: Project, k: number): Project {
   };
   return { ...p, sequences: p.sequences.map((s) => ({ ...s, markers: s.markers?.map((m) => ({ ...m, time: n(m.time) })), tracks: s.tracks.map((t) => ({ ...t, clips: t.clips.map(clip) })) })) };
 }
-/** Puts a file into a slot. All clips of the slot show it. */
-export function fillSlot(p: Project, slot: string, m: Media): Project {
-  let out = p;
-  for (const s of p.sequences) for (const t of s.tracks) for (const c of t.clips) if (c.media === slot) out = ops.replace(out, s.id, c.id, m);
-  return { ...out, media: out.media.filter((x) => x.id !== slot || x.id === m.id) };
-}
 export interface Choices { name: string; slots: Record<string, Media>; texts: Record<string, string>; size: [number, number]; pace: number }
 export function fill(t: Template, o: Choices): Project {
   let p = structuredClone(t.project);
@@ -48,7 +42,7 @@ export function fill(t: Template, o: Choices): Project {
   p = { ...p, id: uid(), name: o.name.trim() || t.name, createdAt: now, modifiedAt: now, origin: { template: t.id, name: t.name, author: t.author, license: t.license }, settings: { ...p.settings, width: o.size[0], height: o.size[1] } };
   p = stretch(p, o.pace);
   for (const s of p.sequences) for (const k of s.tracks) for (const c of k.clips) if (c.text && o.texts[c.id] !== undefined) c.text.content = o.texts[c.id]!;
-  for (const [slot, m] of Object.entries(o.slots)) p = fillSlot(p, slot, m);
+  for (const [slot, m] of Object.entries(o.slots)) p = ops.fillSlot(p, slot, m);
   return p;
 }
 /** Opens the finished project. Sounds that the template names by reference come from the library when they are there. */
@@ -58,7 +52,7 @@ export async function start(t: Template, o: Choices & { beats: boolean }): Promi
   for (const m of p.media.filter((x) => x.asset && !x.path)) {
     if (!useLibrary.getState().assets.some((a) => a.id === m.asset!.id)) continue;
     const got = await takeAsset(m.asset!.id);
-    if (got) edit("Template sound", (x) => fillSlot(x, m.id, got));
+    if (got) edit("Template sound", (x) => ops.fillSlot(x, m.id, got));
   }
   if (!o.beats) return;
   for (const m of current().media.filter((x) => x.kind === "audio" && !x.placeholder && !x.beats)) await findBeats(m);

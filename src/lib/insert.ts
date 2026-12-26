@@ -147,6 +147,15 @@ function putPreset(c: Clip, b: Body): void {
   if (b.keyframes) c.keyframes = { ...c.keyframes, ...structuredClone(b.keyframes) };
 }
 
+/** Puts a file into an empty place of a template. All clips of that place show it. */
+export async function fillPlace(d: Dragged, clip: string): Promise<void> {
+  const m = d.kind === "asset" ? await takeAsset(d.id) : d.kind === "media" ? current().media.find((x) => x.id === d.ids[0]) : undefined;
+  if (!m) return;
+  edit(`Fill with ${m.name}`, (p, seq) => {
+    const slot = ops.findClip(ops.sequence(p, seq), clip)?.clip.media;
+    return slot ? ops.fillSlot(p, slot, m) : p;
+  });
+}
 /** Swaps the source of the selected clip. */
 export function replaceWith(m: Media): void {
   const f = useProject.getState().selection[0];

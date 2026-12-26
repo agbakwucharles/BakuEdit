@@ -117,6 +117,14 @@ impl Settings {
     }
 }
 
+/// The part of the export that the project fills. Another shape gets bars instead of a stretched picture.
+fn inner(p: &Project, s: &Settings) -> (u32, u32) {
+    let (pw, ph) = (p.settings.width as f64, p.settings.height as f64);
+    let k = (s.width as f64 / pw).min(s.height as f64 / ph);
+    let side = |full: u32, own: f64| if (own * k - full as f64).abs() < 2.5 { full } else { ((own * k / 2.0).round() as u32 * 2).max(2) };
+    (side(s.width, pw), side(s.height, ph))
+}
+
 /// Encoder name and its arguments
 fn video_encoder(s: &Settings, caps: &Capabilities, log: &mut Vec<String>) -> Result<(String, Vec<String>)> {
     let q = s.quality.clamp(1, 100) as f64 / 100.0;
@@ -335,8 +343,9 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     let mut log = vec![];
     let mut c = ffmpeg::base()?;
     let mut encoder = String::from("sound only");
+    let (iw, ih) = inner(&p, s);
     if s.has_video() {
-        c.args(["-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{}x{}", s.width, s.height), "-framerate", &format!("{}/{}", s.fps.num, s.fps.den), "-i", "pipe:0"]);
+        c.args(["-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{iw}x{ih}"), "-framerate", &format!("{}/{}", s.fps.num, s.fps.den), "-i", "pipe:0"]);
     }
     if with_sound {
         c.args(["-f", "f32le", "-ar", "48000", "-ac", "2", "-i"]).arg(ffmpeg::url(&mix));
@@ -349,15 +358,22 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
     }
     let sound_index = usize::from(s.has_video());
     if s.has_video() {
+        let pad = if (iw, ih) == (s.width, s.height) {
+            String::new()
+        } else {
+            let b = crate::model::color(&p.settings.background).map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8);
+            log.push(format!("The project has another shape. It is drawn at {iw}×{ih} with bars around it."));
+            format!("pad={}:{}:(ow-iw)/2:(oh-ih)/2:color=0x{:02x}{:02x}{:02x}@{},", s.width, s.height, b[0], b[1], b[2], if s.transparent { 0 } else { 1 })
+        };
         let color = "scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int";
         match s.format.as_str() {
             "gif" => {
                 encoder = "gif".into();
-                c.args(["-filter_complex", "[0:v]split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a", "-loop", "0"]);
+                c.args(["-filter_complex", &format!("[0:v]{pad}split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a"), "-loop", "0"]);
             }
             "png" => {
                 encoder = "png".into();
-                c.args(["-map", "0:v", "-pix_fmt", if s.transparent { "rgba" } else { "rgb24" }]);
+                c.args(["-map", "0:v", "-vf", &format!("{pad}format={}", if s.transparent { "rgba" } else { "rgb24" })]);
             }
             _ => {
                 let (name, args) = video_encoder(s, &caps, &mut log)?;
@@ -371,7 +387,7 @@ pub fn run(p: &Project, sequence: &str, s: &Settings, store: &Arc<Store>, memory
                     (n, _) if n.ends_with("_vaapi") => "nv12",
                     _ => "yuv420p",
                 };
-                let mut f = format!("{color},format={format}");
+                let mut f = format!("{pad}{color},format={format}");
                 if name.ends_with("_vaapi") {
                     c.args(["-vaapi_device", "/dev/dri/renderD128"]);
                     f.push_str(",hwupload");
@@ -466,6 +482,7 @@ fn pictures(p: &Project, sequence: &str, s: &Settings, from: Ticks, frames: i64,
     let mut r = Renderer::new(memory_mb << 20, false)?;
     h.log(format!("Graphics: {} ({}){}", r.gpu.name, r.gpu.backend, if r.gpu.software { ", software rendering" } else { "" }));
     c.stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped());
+    let (w, height) = inner(p, s);
     let mut child = Guard(c.spawn()?);
     let mut messages = Messages::collect(&mut child.0);
     let mut stdin = child.0.stdin.take().expect("piped");
@@ -506,7 +523,7 @@ fn pictures(p: &Project, sequence: &str, s: &Settings, from: Ticks, frames: i64,
             break;
         }
         let t = from + s.fps.frame_to_ticks(n);
-        match r.frame(p, sequence, t, s.width, s.height, &o) {
+        match r.frame(p, sequence, t, w, height, &o) {
             Ok((enc, tex)) => waiting.push_back(r.gpu.submit(enc, &tex, s.transparent)),
             Err(e) => {
                 result = Err(e);

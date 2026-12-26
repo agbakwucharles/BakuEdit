@@ -73,6 +73,12 @@ export async function takeAsset(id: string): Promise<Media | undefined> {
   return addMedia([m])[0];
 }
 
+/** The file of a color table from a pack */
+export async function takeLut(a: Asset): Promise<string | undefined> {
+  if (!a.path && !(await downloadAsset(a))) return undefined;
+  return useLibrary.getState().assets.find((x) => x.id === a.id)?.path ?? undefined;
+}
+
 let clock: ReturnType<typeof setInterval> | undefined;
 export async function audition(id: string, path?: string | null, from = 0): Promise<void> {
   try {

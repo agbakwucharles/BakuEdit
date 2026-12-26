@@ -179,3 +179,18 @@ fn cancelling_and_failing_leave_nothing_behind() {
     let bad = export::Settings { path: "/nowhere/at/all.mp4".into(), ..keep };
     assert!(l.export(&project(64, 36, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("a", "#fff", 0, SEC)])]), bad).is_err());
 }
+
+#[test]
+fn another_shape_gets_bars_and_no_distortion() {
+    // A full canvas of red in 16:9, exported as a square with a green background
+    let mut p = project(320, 180, rate(30, 1), &[], vec![track("v", TrackKind::Video, vec![solid("s", "#ff0000", 0, SEC / 2)])]);
+    p.settings.background = "#00ff00".into();
+    let lab = lab();
+    let r = lab.export(&p, settings("sq.mp4", 320, 320, rate(30, 1))).unwrap();
+    let f = decode(&r.path, 320, 320).remove(0);
+    assert!(near(px(&f, 320, 160, 160), [255, 0, 0, 255], 8), "{:?}", px(&f, 320, 160, 160));
+    for y in [10, 60, 260, 310] {
+        assert!(near(px(&f, 320, 160, y), [0, 255, 0, 255], 12), "{y} {:?}", px(&f, 320, 160, y));
+    }
+    assert!(near(px(&f, 320, 160, 80), [255, 0, 0, 255], 12) && near(px(&f, 320, 160, 240), [255, 0, 0, 255], 12), "the picture keeps its shape");
+}

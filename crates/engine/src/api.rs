@@ -65,6 +65,8 @@ pub struct EngineSettings {
     /// 0 for automatic
     pub workers: usize,
     pub memory_mb: usize,
+    /// See `gpu::prefer`. Counts from the next start.
+    pub gpu: String,
 }
 
 #[derive(Deserialize)]
@@ -134,6 +136,8 @@ pub enum Request {
     ProjectArchive { project: Project, path: String },
     ProjectUnarchive { path: String, folder: String },
     ProjectCredits { project: Project },
+    /// Writes the credits into a text file
+    ProjectCreditsSave { project: Project, path: String },
     ProjectCover { path: String },
 
     LibraryList,
@@ -210,6 +214,7 @@ impl Engine {
         let db = Db::open(&data.join("bakuedit.db"))?;
         let s: EngineSettings = db.get("settings")?.unwrap_or_default();
         ffmpeg::set_tools(Some(Path::new(&s.ffmpeg_dir)));
+        crate::gpu::prefer(&s.gpu);
         let cache_dir = if s.cache_dir.is_empty() { cache.to_path_buf() } else { PathBuf::from(&s.cache_dir) };
         std::fs::create_dir_all(&cache_dir)?;
         let cores = std::thread::available_parallelism().map_or(4, |n| n.get());
@@ -553,6 +558,13 @@ impl Engine {
             R::ProjectArchive { project, path } => self.job("archive", format!("Packing {}", project.name), move |_, h| to_value(project::archive(&project, Path::new(&path), h)?)),
             R::ProjectUnarchive { path, folder } => self.job("archive", "Unpacking a project".into(), move |_, h| to_value(project::unarchive(Path::new(&path), Path::new(&folder), h)?)),
             R::ProjectCredits { project } => to(library::attribution(&project)),
+            R::ProjectCreditsSave { project, path } => {
+                if !path.to_lowercase().ends_with(".txt") {
+                    return invalid("Credits are saved as a text file.");
+                }
+                std::fs::write(path, library::attribution(&project))?;
+                ok()
+            }
             R::ProjectCover { path } => Ok(Reply::Bytes(std::fs::read(self.cover_path(&path)).unwrap_or_default())),
 
             R::LibraryList => to(self.library().list()?),

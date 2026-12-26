@@ -71,7 +71,7 @@ export function PacksPanel() {
       </ul>
       <p className="shrink-0 border-t px-2.5 py-1.5 text-xs text-faint">
         {bytes(used)} on this computer.{" "}
-        {url ? (fetched ? `List from ${new Date(fetched * 1000).toLocaleDateString()}.` : "The online list was not loaded yet.") : <>No online library is set. <button type="button" className="underline" onClick={() => openSettings("library")}>Set one</button></>}
+        {url ? (fetched ? `List from ${new Date(fetched).toLocaleDateString()}.` : "The online list was not loaded yet.") : <>No online library is set. <button type="button" className="underline" onClick={() => openSettings("library")}>Set one</button></>}
       </p>
       {build && <Build onClose={() => setBuild(false)} />}
     </>

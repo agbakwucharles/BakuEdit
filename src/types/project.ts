@@ -64,6 +64,7 @@ export interface Track {
   duck?: Duck;
   clips: Clip[];
 }
+/** `attack` and `release` are seconds, `amountDb` is how much quieter the track becomes. */
 export interface Duck { source: string; thresholdDb: number; amountDb: number; attack: number; release: number }
 
 export type ClipKind = "media" | "text" | "caption" | "shape" | "solid" | "adjustment" | "sequence";

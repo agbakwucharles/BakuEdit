@@ -66,6 +66,19 @@ export async function openProject(path?: string): Promise<void> {
   if (o.missing.length) show("relink");
   else if (o.changed.length) toast(`${plural(o.changed.length, "file has", "files have")} changed since the project was saved.`, "warn");
 }
+/** Opens what the last automatic save kept. It still has to be saved. */
+export async function recoverProject(id: string): Promise<void> {
+  const o = await call<{ path: string; project: Project; missing: string[]; changed: string[] }>("projectRecover", { id });
+  begin(o.project, { file: o.path || null, missing: o.missing, changed: o.changed, dirty: true });
+  if (o.missing.length) show("relink");
+}
+/** Goes back to an earlier version of the open project. The file changes with the next save. */
+export async function openBackup(path: string): Promise<void> {
+  const { file } = useProject.getState();
+  const o = await call<{ project: Project; missing: string[]; changed: string[] }>("projectOpen", { path });
+  await call("projectForget", { path });
+  begin(o.project, { file, missing: o.missing, changed: o.changed, dirty: true });
+}
 async function unpack(path: string): Promise<void> {
   const folder = await pickFolder("Folder for the unpacked project");
   if (folder) await openProject(await job<string>("projectUnarchive", { path, folder }));

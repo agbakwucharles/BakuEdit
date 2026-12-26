@@ -91,6 +91,13 @@ pub struct Gpu {
 }
 
 static GPU: OnceLock<std::result::Result<Arc<Gpu>, String>> = OnceLock::new();
+static WISH: Mutex<String> = Mutex::new(String::new());
+
+/// Which adapter to use: empty for the fast one, `saving` for the one that needs less power, `software` for none.
+/// Only counts until the device is opened for the first time.
+pub fn prefer(wish: &str) {
+    *WISH.lock() = wish.into();
+}
 
 /// Lists every adapter, for the settings page.
 pub fn adapters() -> Vec<(String, String)> {
@@ -101,12 +108,13 @@ pub fn adapters() -> Vec<(String, String)> {
 impl Gpu {
     /// The shared device. `BAKUEDIT_SOFTWARE_GPU=1` asks for the software renderer of the system.
     pub fn get() -> Result<Arc<Gpu>> {
-        GPU.get_or_init(|| pollster::block_on(Gpu::open(std::env::var_os("BAKUEDIT_SOFTWARE_GPU").is_some())).map(Arc::new).map_err(|e| e.to_string())).clone().map_err(Error::Gpu)
+        GPU.get_or_init(|| pollster::block_on(Gpu::open(std::env::var_os("BAKUEDIT_SOFTWARE_GPU").is_some() || *WISH.lock() == "software")).map(Arc::new).map_err(|e| e.to_string())).clone().map_err(Error::Gpu)
     }
 
     async fn open(software: bool) -> Result<Gpu> {
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
-        let ask = |fallback| wgpu::RequestAdapterOptions { power_preference: wgpu::PowerPreference::HighPerformance, force_fallback_adapter: fallback, compatible_surface: None, apply_limit_buckets: false };
+        let power = if *WISH.lock() == "saving" { wgpu::PowerPreference::LowPower } else { wgpu::PowerPreference::HighPerformance };
+        let ask = |fallback| wgpu::RequestAdapterOptions { power_preference: power, force_fallback_adapter: fallback, compatible_surface: None, apply_limit_buckets: false };
         let adapter = match instance.request_adapter(&ask(software)).await {
             Ok(a) => a,
             Err(first) => instance.request_adapter(&ask(!software)).await.map_err(|_| {

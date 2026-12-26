@@ -578,6 +578,12 @@ export function replace(p: Project, seq: string, id: string, m: Media): Project 
     }
   });
 }
+/** Puts a file into a slot. All clips of the slot show it. */
+export function fillSlot(p: Project, slot: string, m: Media): Project {
+  let out = p;
+  for (const s of p.sequences) for (const t of s.tracks) for (const c of t.clips) if (c.media === slot) out = replace(out, s.id, c.id, m);
+  return { ...out, media: out.media.filter((x) => x.id !== slot || x.id === m.id) };
+}
 export function group(p: Project, seq: string, ids: Iterable<string>, on: boolean): Project {
   const g = uid();
   return update(p, seq, on ? ids : partners(sequence(p, seq), ids), (c) => {

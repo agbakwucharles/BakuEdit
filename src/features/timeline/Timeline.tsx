@@ -8,7 +8,7 @@ import { addTrackItems, clipMenu, laneMenu } from "@/features/timeline/menus";
 import { Ruler } from "@/features/timeline/Ruler";
 import { addMarker, command, fitTimeline, hint, remove, split } from "@/lib/commands";
 import { type Dragged, track as follow, useDrag, zone } from "@/lib/drag";
-import { insert, needsClip } from "@/lib/insert";
+import { fillPlace, insert, needsClip } from "@/lib/insert";
 import { timecode } from "@/lib/time";
 import { beatTimes } from "@/lib/tools";
 import { clamp, cn, plural } from "@/lib/utils";
@@ -264,6 +264,9 @@ function Lanes({ p, s }: { p: Project; s: Sequence }) {
         const c = t?.clips.find((k) => k.start <= raw && ops.end(k) > raw);
         return c && !t!.locked && t!.kind !== "audio" ? { time: c.start, track: t!.id, clip: c.id, length: c.duration } : null;
       }
+      // A file dropped onto an empty place of a template fills it.
+      const under = t && !t.locked && (d.kind === "asset" || (d.kind === "media" && d.ids.length === 1)) ? t.clips.find((k) => k.start <= raw && ops.end(k) > raw && ops.mediaOf(q, k)?.placeholder) : undefined;
+      if (under) return { time: under.start, track: t!.id, clip: under.id, length: under.duration, fill: true };
       const m = d.kind === "media" ? q.media.filter((k) => d.ids.includes(k.id)) : [];
       const len = m.reduce((n, k) => n + ops.clipFromMedia(q, k).duration, 0) || 4 * 705_600_000;
       const by = useUi.getState().snapping ? ops.snapBy([raw, raw + len], ops.snapPoints(q, now.id, new Set(), [usePlayer.getState().time]), toTime(8, useUi.getState().zoom)).by : 0;
@@ -278,7 +281,8 @@ function Lanes({ p, s }: { p: Project; s: Sequence }) {
       drop: (d, x, y) => {
         const g = place(d, x, y);
         setGhost(null);
-        if (g) insert(d, g).catch(report);
+        if (g?.clip && "fill" in g) fillPlace(d, g.clip).catch(report);
+        else if (g) insert(d, g).catch(report);
       },
       leave: () => setGhost(null),
     });
